@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجربة الحبات الناطة 3D</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui;background:#160f0c;color:#f6e8dc;padding:14px}
+h1{font-size:19px;margin-bottom:4px}p{color:#cdb9a6;font-size:13px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;padding:12px 6px;border-radius:14px;border:1.5px solid #3a2a22;background:#241a14;color:#f6e8dc;font-weight:800;font-size:14px;cursor:pointer}
+.tabs button.on{background:#d96b9b;border-color:#d96b9b;color:#fff}
+.stage{position:relative;height:480px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#3a2119,#160f0c 70%);border:1px solid #3a2a22}
+.floor{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(#d96b9b,#8a3a5c)}
+.bite{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 12px 20px rgba(0,0,0,.5),inset 0 -8px 14px rgba(0,0,0,.3);will-change:transform}
+.bite img{width:100%;height:100%;object-fit:cover;transform:scale(1.2)}
+.bite::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 88%,rgba(0,0,0,.3),rgba(0,0,0,0) 55%)}
+.replay{margin-top:10px;width:100%;padding:13px;border-radius:14px;border:0;background:#d96b9b;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.note{margin-top:10px;font-size:13px;color:#cdb9a6;line-height:1.7}
+canvas{display:block}
+</style></head><body>
+<h1>تجربة: الحبات تنط بـ3 طرق 🫧</h1>
+<p>جرب الثلاثة وخير الرقم اللي يعجبك — كاملين بحبات Bubbles الحقيقية.</p>
+<div class="tabs">
+<button data-m="1" class="on">1 — GSAP فيزياء</button>
+<button data-m="2">2 — Matter.js</button>
+<button data-m="3">3 — Three.js 3D</button>
+</div>
+<div class="stage" id="stage"><div class="floor"></div></div>
+<button class="replay" id="replay">عاود الطيحة ↻</button>
+<div class="note" id="note"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Physics2DPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+var stage=document.getElementById('stage'),note=document.getElementById('note');
+var imgs=['img/bite-mix.webp','img/bite-lotus.webp','img/bite-oreo.webp','img/bite-choco.webp','img/bite-coconut.webp','img/bite-bueno.webp'];
+var mode=1,raf=null,engine=null,renderer=null;
+var notes={
+1:'<b>1 — GSAP Physics2D + حدود ناطة:</b> جاذبية حقيقية، الحبة تنط على الأرض والحوائط وتفقد قوة كل نطة، مع انضغاط مرن عند اللمس. خفيف وسريع، نفس مكتبة الموقع.',
+2:'<b>2 — Matter.js (محرك فيزياء كامل):</b> الحبات يتصادمو مع بعضهم ويتكومو فوق بعضهم كيما الحقيقي. أنطق واقعية، وزن متوسط.',
+3:'<b>3 — Three.js كرات 3D حقيقية:</b> كل حبة كرة ثلاثية الأبعاد بتصويرتها، تدور في الفضاء بإضاءة ولمعة، وتنط بفيزياء مكتوبة. الأثقل والأجمل بصرياً.'};
+function clearStage(){
+  if(raf)cancelAnimationFrame(raf);raf=null;
+  if(engine){Matter.Engine.clear(engine);Matter.World.clear(engine.world);engine=null;}
+  if(renderer){renderer.dispose();renderer=null;}
+  stage.querySelectorAll('.bite,canvas').forEach(function(e){e.remove();});
+}
+function makeBites(n){
+  var out=[];
+  for(var i=0;i<n;i++){
+    var s=44+Math.random()*40;
+    var b=document.createElement('div');b.className='bite';
+    b.style.width=s+'px';b.style.height=s+'px';
+    b.innerHTML='<img src="'+imgs[i%imgs.length]+'" alt="">';
+    stage.appendChild(b);out.push({el:b,s:s});
+  }
+  return out;
+}
+/* Mode 1: GSAP physics with bounds bounce */
+function run1(){
+  clearStage();note.innerHTML=notes[1];
+  gsap.registerPlugin(Physics2DPlugin);
+  var W=stage.clientWidth,H=stage.clientHeight;
+  makeBites(14).forEach(function(o,i){
+    var x=Math.random()*(W-o.s),floor=H-10-o.s;
+    gsap.set(o.el,{x:x,y:-80-Math.random()*160});
+    var vy=0,vx=(Math.random()*160-80),y=-80-Math.random()*160,g=1500,last=performance.now();
+    function step(now){
+      var dt=Math.min(.033,(now-last)/1000);last=now;
+      vy+=g*dt;y+=vy*dt;x+=vx*dt;
+      if(y>=floor){y=floor;vy*=-0.72;vx*=0.92;
+        gsap.fromTo(o.el,{scaleY:.78,scaleX:1.15},{scaleY:1,scaleX:1,duration:.4,ease:'elastic.out(1,.4)'});
+        if(Math.abs(vy)<60)vy=0;}
+      if(x<0){x=0;vx*=-0.8;} if(x>W-o.s){x=W-o.s;vx*=-0.8;}
+      gsap.set(o.el,{x:x,y:y,rotation:'+='+(vx*dt*0.6)});
+      if(y<floor||Math.abs(vy)>0)raf=requestAnimationFrame(step);
+      else gsap.set(o.el,{y:floor});
+    }
+    setTimeout(function(){raf=requestAnimationFrame(step);},i*90);
+  });
+}
+/* Mode 2: Matter.js */
+function run2(){
+  clearStage();note.innerHTML=notes[2];
+  var W=stage.clientWidth,H=stage.clientHeight;
+  engine=Matter.Engine.create();
+  var world=engine.world;
+  Matter.World.add(world,[
+    Matter.Bodies.rectangle(W/2,H-5,W,10,{isStatic:true}),
+    Matter.Bodies.rectangle(-5,H/2,10,H,{isStatic:true}),
+    Matter.Bodies.rectangle(W+5,H/2,10,H,{isStatic:true})
+  ]);
+  var bodies=makeBites(14).map(function(o,i){
+    var b=Matter.Bodies.circle(40+Math.random()*(W-80),-40-i*70,o.s/2,{restitution:.72,friction:.3});
+    Matter.Body.setVelocity(b,{x:Math.random()*4-2,y:2});
+    Matter.World.add(world,b);
+    return {el:o.el,s:o.s,b:b};
+  });
+  function step(){
+    Matter.Engine.update(engine,1000/60);
+    bodies.forEach(function(o){
+      o.el.style.transform='translate('+(o.b.position.x-o.s/2)+'px,'+(o.b.position.y-o.s/2)+'px) rotate('+o.b.angle+'rad)';
+    });
+    raf=requestAnimationFrame(step);
+  }
+  step();
+}
+/* Mode 3: Three.js textured spheres */
+function run3(){
+  clearStage();note.innerHTML=notes[3];
+  var W=stage.clientWidth,H=stage.clientHeight;
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(45,W/H,.1,100);cam.position.z=14;
+  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  renderer.setSize(W,H);stage.appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  var key=new THREE.DirectionalLight(0xffe9d6,1.6);key.position.set(4,6,6);scene.add(key);
+  var rim=new THREE.PointLight(0xff9ec4,30);rim.position.set(-5,2,4);scene.add(rim);
+  var loader=new THREE.TextureLoader();
+  var spheres=[];
+  for(var i=0;i<12;i++){
+    var r=.55+Math.random()*.5;
+    var tex=loader.load(imgs[i%imgs.length]);
+    var m=new THREE.Mesh(new THREE.SphereGeometry(r,40,28),new THREE.MeshPhysicalMaterial({map:tex,roughness:.32,clearcoat:.9,clearcoatRoughness:.25}));
+    m.position.set((Math.random()*8-4),7+i*1.4,Math.random()*2-1);
+    scene.add(m);
+    spheres.push({m:m,r:r,vy:0,vx:(Math.random()*.06-.03),rx:Math.random()*.05,rz:Math.random()*.05});
+  }
+  var floorY=-3.6,last=performance.now();
+  function step(now){
+    var dt=Math.min(.033,(now-last)/1000);last=now;
+    spheres.forEach(function(o){
+      o.vy-=9.8*dt*1.6;o.m.position.y+=o.vy*dt;o.m.position.x+=o.vx;
+      o.m.rotation.x+=o.rx;o.m.rotation.z+=o.rz;
+      if(o.m.position.y<floorY+o.r){o.m.position.y=floorY+o.r;o.vy*=-0.68;o.rx*=.9;
+        o.m.scale.set(1.12,.82,1.12);setTimeout(function(){o.m.scale.set(1,1,1);},90);
+        if(Math.abs(o.vy)<.4)o.vy=0;}
+      if(o.m.position.x>5.4||o.m.position.x<-5.4)o.vx*=-1;
+    });
+    renderer.render(scene,cam);
+    raf=requestAnimationFrame(step);
+  }
+  raf=requestAnimationFrame(step);
+}
+var runners={1:run1,2:run2,3:run3};
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');mode=+b.dataset.m;runners[mode]();
+  };
+});
+document.getElementById('replay').onclick=function(){runners[mode]();};
+run1();
+</script></body></html>
