@@ -90,6 +90,10 @@ section{padding:64px 0}
 .strip .it{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 22px;min-width:150px;text-align:center}
 .strip .it b{font-family:var(--f-serif);font-size:19px;display:block}
 .strip .it span{font-size:12px;color:#d8c3ae}
+.strip .it .bite{width:88px;height:88px;border-radius:50%;margin:0 auto 10px;position:relative;overflow:hidden;box-shadow:0 14px 22px rgba(0,0,0,.45),inset 0 -10px 18px rgba(0,0,0,.25);animation:floaty 3s ease-in-out infinite}
+.strip .it .bite img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.strip .it .bite::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 88%,rgba(0,0,0,.28),rgba(0,0,0,0) 55%)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 .dot{width:34px;height:34px;border-radius:50%;margin:0 auto 8px}
 /* ===== Table ===== */
 table{width:100%;border-collapse:collapse;margin-top:22px;background:rgba(255,255,255,.04);border-radius:16px;overflow:hidden}
@@ -176,7 +180,7 @@ footer{padding:44px 0 110px;text-align:center;color:#b99f86}
     <h2 class="sec-title reveal">الأكثر <i>طلباً</i></h2>
     <p class="sec-sub reveal">العلب اللي يطلبوهم الزبونات أكثر — كل علبة 9 حبات مع 3 صوصات من اختيارك.</p>
     <div class="grid">
-      <article class="card reveal"><div class="ph"><img src="img/r-mix.webp" alt="Mix Box"></div><div class="bd"><span class="tag">الأكثر مبيعاً</span><h3>Mix Box</h3><p>كرز · ليمون · مانجو — ثلاثة أذواق في علبة وحدة.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Mix Box">زيد للسلة</button></div></div></article>
+      <article class="card reveal"><div class="ph"><img src="img/r-mix.webp" alt="Mix Box"></div><div class="bd"><span class="tag">الأكثر مبيعاً</span><h3>Mix Box</h3><p>فراولة · ليمون · شوكولاتة — ثلاثة أذواق في علبة وحدة.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Mix Box">زيد للسلة</button></div></div></article>
       <article class="card reveal"><div class="ph"><img src="img/r-lotus.webp" alt="Lotus"></div><div class="bd"><span class="tag">جديد</span><h3>Lotus</h3><p>كراميل اللوتس الذهبي مع فتات البسكويت.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Lotus">زيد للسلة</button></div></div></article>
       <article class="card reveal"><div class="ph"><img src="img/r-oreo.webp" alt="Oreo"></div><div class="bd"><span class="tag">كلاسيك</span><h3>Oreo</h3><p>فتات الأوريو الأسود والأبيض فوق تشيزكيك كريمي.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Oreo">زيد للسلة</button></div></div></article>
     </div>
@@ -194,7 +198,7 @@ footer{padding:44px 0 110px;text-align:center;color:#b99f86}
       <button class="fbtn" data-f="classic">كلاسيك</button>
     </div>
     <div class="grid" id="flavorGrid">
-      <article class="card fcard" data-cat="fruity"><div class="ph"><img src="img/r-mix9.webp" alt="Mix"></div><div class="bd"><h3>Mix</h3><p>كرز، ليمون، مانجو.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Mix">زيد للسلة</button></div></div></article>
+      <article class="card fcard" data-cat="fruity"><div class="ph"><img src="img/r-mix9.webp" alt="Mix"></div><div class="bd"><h3>Mix</h3><p>فراولة، ليمون، شوكولاتة.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Mix">زيد للسلة</button></div></div></article>
       <article class="card fcard" data-cat="classic"><div class="ph"><img src="img/r-lotus.webp" alt="Lotus"></div><div class="bd"><h3>Lotus</h3><p>كراميل اللوتس.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Lotus">زيد للسلة</button></div></div></article>
       <article class="card fcard" data-cat="choco"><div class="ph"><img src="img/r-oreo.webp" alt="Oreo"></div><div class="bd"><h3>Oreo</h3><p>أوريو مقرمش.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Oreo">زيد للسلة</button></div></div></article>
       <article class="card fcard" data-cat="choco"><div class="ph"><img src="img/r-choco.webp" alt="Chocolat"></div><div class="bd"><h3>Chocolat</h3><p>شوكولاتة غنية.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Chocolat">زيد للسلة</button></div></div></article>
@@ -269,7 +273,7 @@ footer{padding:44px 0 110px;text-align:center;color:#b99f86}
     <h2 class="sec-title reveal" style="margin-top:40px">الأذواق <i>والصوصات</i></h2>
     <table class="reveal">
       <tr><th>الذوق</th><th>الوصف</th><th>الثمن</th></tr>
-      <tr><td>Mix</td><td>كرز · ليمون · مانجو</td><td>في الخاص</td></tr>
+      <tr><td>Mix</td><td>فراولة · ليمون · شوكولاتة</td><td>في الخاص</td></tr>
       <tr><td>Lotus</td><td>كراميل اللوتس</td><td>في الخاص</td></tr>
       <tr><td>Bueno</td><td>بندق وشوكولاتة</td><td>في الخاص</td></tr>
       <tr><td>Oreo</td><td>أوريو مقرمش</td><td>في الخاص</td></tr>
@@ -418,9 +422,9 @@ try{Draggable.create('#strip',{type:'x',inertia:true,bounds:'.strip-wrap',edgeRe
 }
 
 /* ===== Strip content ===== */
-var flavors=[['Mix','#ff8fb8','كرز · ليمون · مانجو'],['Lotus','#d9a84e','كراميل ذهبي'],['Bueno','#b08968','بندق'],['Oreo','#3a3a3a','أوريو'],['Coconut','#f3e7da','جوز الهند'],['Chocolat','#6b3f2a','شوكولاتة']];
+var flavors=[['Mix','img/bite-mix.webp','فراولة · ليمون · شوكولاتة'],['Lotus','img/bite-lotus.webp','كراميل ذهبي'],['Bueno','img/bite-bueno.webp','بندق'],['Oreo','img/bite-oreo.webp','أوريو'],['Coconut','img/bite-coconut.webp','جوز الهند'],['Chocolat','img/bite-choco.webp','شوكولاتة']];
 var strip=document.getElementById('strip');
-strip.innerHTML=flavors.map(function(f){return '<div class="it"><div class="dot" style="background:radial-gradient(circle at 35% 30%,#fff,'+f[1]+' 65%)"></div><b>'+f[0]+'</b><span>'+f[2]+'</span></div>';}).join('');
+strip.innerHTML=flavors.map(function(f,i){return '<div class="it"><div class="bite" style="animation-delay:'+(i*0.35)+'s"><img src="'+f[1]+'" alt="'+f[0]+'"></div><b>'+f[0]+'</b><span>'+f[2]+'</span></div>';}).join('');
 
 /* ===== Build your box ===== */
 var sauces=['فراولة','كراميل','شوكولاتة','لوتس','فستق'];
