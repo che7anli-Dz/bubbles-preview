@@ -125,6 +125,13 @@ th{color:var(--caramel);font-size:13px;letter-spacing:1px}
 .occ-card .bd{padding:15px 17px 17px}
 .occ-card h3{font-size:18px;margin-bottom:5px}
 .occ-card p{color:#cdb9a6;font-size:14px;line-height:1.7}
+.ccard{background:#fff;border:1px solid #ecd9c8;border-radius:22px;overflow:hidden}
+.ccard .ph{aspect-ratio:1/1;overflow:hidden}
+.ccard .ph img{width:100%;height:100%;object-fit:cover}
+.ccard .bd{padding:16px 18px 18px}
+.ccard h3{font-size:18px;color:#3a2418}
+.ccard p{color:#7a5c48;font-size:14px;line-height:1.7;margin:5px 0 12px}
+.ccard .row{display:flex;justify-content:space-between;align-items:center}
 .week{display:inline-block;background:linear-gradient(135deg,#d96b9b,#c25a86);color:#fff;font-weight:800;font-size:13.5px;padding:8px 16px;border-radius:999px;margin-top:14px}
 /* ===== Steps / FAQ ===== */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:26px}
@@ -237,14 +244,15 @@ footer{padding:44px 0 110px;text-align:center;color:#b99f86}
   </div>
 </section>
 
-<section class="light">
-  <div class="wrap split">
-    <img src="img/r-boxes.webp" alt="تغليف Bubbles" class="reveal">
-    <div>
-      <div class="sec-tag reveal">وزيد عندنا</div>
-      <h2 class="sec-title reveal">كوكيز <i>Bubbles</i></h2>
-      <p class="sec-sub reveal">كل علبة تخرج بتغليفها الفيروزي وشرائط وردية وستيكر Bubbles — واجدة تهديها كما هي. ومع التشيزكيك، Bubbles تدير تاني كوكيز صنعت بحب في براقي.</p>
-      <div class="hero-cta reveal"><a class="btn btn-dark" href="https://ig.me/m/sweetts00" target="_blank" rel="noopener">اطلب في إنستغرام</a></div>
+<section class="light" id="cookies">
+  <div class="wrap">
+    <div class="sec-tag reveal">وزيد عندنا</div>
+    <h2 class="sec-title reveal">كوكيز <i>Bubbles</i></h2>
+    <p class="sec-sub reveal">خط الكوكيز تاعها — كوكيز طري محشي، يتصنع بالطلب في براقي ويوصل بتغليف Sweetts.</p>
+    <div class="grid">
+      <article class="ccard reveal"><div class="ph"><img src="img/r-cookies-cake.webp" alt="كيكة كوكيز دوبل شوكولا"></div><div class="bd"><span class="tag">الأكثر طلباً</span><h3>كيكة كوكيز دوبل شوكولا</h3><p>كيكة كوكيز بحشوة الشوكولا — تكفي 4 أشخاص، والكتابة فوقها حسب طلبك.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="كيكة كوكيز دوبل شوكولا">زيد للسلة</button></div></div></article>
+      <article class="ccard reveal"><div class="ph"><img src="img/r-cookies-plats.webp" alt="كوكيز بلات"></div><div class="bd"><span class="tag">محشي</span><h3>كوكيز بلات دوبل شوكولا</h3><p>كوكيز مسطح بحشوة الشوكولا وكريمة البندق — وكاين تاني بالفستق.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="كوكيز بلات دوبل شوكولا">زيد للسلة</button></div></div></article>
+      <article class="ccard reveal"><div class="ph"><img src="img/r-crunchy-box.webp" alt="كرانشي كوكيز"></div><div class="bd"><span class="tag">جديد</span><h3>علبة كرانشي كوكيز</h3><p>حبات كرانشي مغطاة بالشوكولا في علبة — تتاكل بالملعقة.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="علبة كرانشي كوكيز">زيد للسلة</button></div></div></article>
     </div>
   </div>
 </section>
