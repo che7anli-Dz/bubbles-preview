@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bubbles — Cheesecake Bubbles · Baraki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Tajawal:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens (Components + Variants / Inspect) ===== */
+:root{
+--ink:#241611;--ink2:#1a0f0b;--cream:#f7efe6;--cream2:#fdf6f0;--pink:#e58fb2;--pinkD:#c25a86;--caramel:#d9a84e;--teal:#2e7d74;--gold:#c99b6d;
+--r-card:22px;--r-pill:999px;--pad:20px;--shadow:0 14px 34px rgba(20,10,5,.28);
+--f-serif:'Playfair Display','Amiri',serif;--f-body:'Tajawal',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);background:var(--ink2);color:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+/* ===== Buttons (variants) ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--r-pill);padding:13px 26px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;min-height:44px}
+.btn-pink{background:var(--pinkD);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--cream);border-color:rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.btn-dark{background:var(--ink);color:var(--cream)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:var(--r-pill);padding:8px 16px;font-size:13px}
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,15,11,.55),rgba(26,15,11,.05) 40%,rgba(26,15,11,.88) 88%)}
+#fallZone{position:absolute;inset:0;pointer-events:none;z-index:3}
+.fall-bub{position:absolute;border-radius:50%;will-change:transform,opacity}
+.hero-in{position:relative;z-index:4;padding:0 var(--pad) 34px;max-width:1080px;margin:0 auto;width:100%}
+.hero-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad)}
+.logo{font-family:var(--f-serif);font-weight:900;font-size:22px;letter-spacing:1px}
+.logo i{color:var(--pink);font-style:italic}
+.hero h1{font-family:var(--f-serif);font-weight:900;font-size:clamp(88px,24vw,210px);line-height:.82;letter-spacing:-3px;text-transform:uppercase;margin-inline:-14px;white-space:nowrap}
+.hero h1 .it{font-style:italic;color:var(--pink);text-transform:none}
+.hero-sub{font-size:17px;color:#f3e2d3;margin:14px 0 6px;max-width:520px}
+.rot{color:var(--caramel);font-weight:900}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.floatbub{position:absolute;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 16px 34px rgba(0,0,0,.35);z-index:4}
+.floatbub img{width:100%;height:100%;object-fit:cover}
+/* ===== Marquee ===== */
+.marquee{background:var(--pinkD);color:#fff;overflow:hidden;padding:10px 0;font-weight:700;font-size:14px}
+.marquee-track{display:inline-block;white-space:nowrap;animation:mq 18s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* ===== Sections ===== */
+section{padding:64px 0}
+.sec-tag{color:var(--caramel);font-size:13px;letter-spacing:2px;font-weight:700}
+.sec-title{font-family:var(--f-serif);font-size:clamp(30px,7vw,46px);font-weight:900;margin:6px 0 8px}
+.sec-title i{color:var(--pink)}
+.sec-sub{color:#d8c3ae;max-width:560px}
+/* ===== Cards ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{background:var(--cream2);color:var(--ink);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow)}
+.card .ph{aspect-ratio:1/1;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:16px}
+.card h3{font-family:var(--f-serif);font-size:21px}
+.card p{color:#7a5c48;font-size:14px;margin:4px 0 12px}
+.card .row{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:11px;background:#fbe9f1;color:var(--pinkD);border-radius:var(--r-pill);padding:3px 10px;font-weight:700}
+.price{font-weight:900;color:var(--pinkD)}
+.add{border:none;background:var(--ink);color:var(--cream);border-radius:var(--r-pill);padding:9px 18px;font-weight:700;cursor:pointer;min-height:40px}
+/* ===== Filter ===== */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.fbtn{border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--cream);border-radius:var(--r-pill);padding:9px 18px;cursor:pointer;font-family:var(--f-body);font-weight:700;min-height:40px}
+.fbtn.on{background:var(--pinkD);border-color:var(--pinkD);color:#fff}
+/* ===== Build your box ===== */
+.builder{background:var(--cream2);color:var(--ink);border-radius:26px;padding:26px;margin-top:26px}
+.builder h3{font-family:var(--f-serif);font-size:24px;margin-bottom:4px}
+.pick-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pick{border:2px solid #ecd9c8;background:#fff;border-radius:var(--r-pill);padding:9px 16px;cursor:pointer;font-weight:700;font-family:var(--f-body);min-height:42px}
+.pick.on{border-color:var(--pinkD);background:#fbe9f1;color:var(--pinkD)}
+.pick:disabled{opacity:.4;cursor:not-allowed}
+.sum{background:#fff;border:1px dashed #e3c9b2;border-radius:16px;padding:14px;margin-top:14px;font-size:15px}
+/* ===== Light section ===== */
+.light{background:var(--cream);color:var(--ink)}
+.light .sec-sub{color:#7a5c48}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:720px){.split{grid-template-columns:1fr}}
+.split img{border-radius:var(--r-card);box-shadow:var(--shadow)}
+/* ===== Drag strip ===== */
+.strip-wrap{overflow:hidden;margin-top:24px}
+.strip{display:flex;gap:12px;width:max-content;cursor:grab;padding:4px 2px 14px}
+.strip:active{cursor:grabbing}
+.strip .it{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 22px;min-width:150px;text-align:center}
+.strip .it b{font-family:var(--f-serif);font-size:19px;display:block}
+.strip .it span{font-size:12px;color:#d8c3ae}
+.dot{width:34px;height:34px;border-radius:50%;margin:0 auto 8px}
+/* ===== Table ===== */
+table{width:100%;border-collapse:collapse;margin-top:22px;background:rgba(255,255,255,.04);border-radius:16px;overflow:hidden}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid rgba(255,255,255,.09);font-size:15px}
+th{color:var(--caramel);font-size:13px;letter-spacing:1px}
+/* ===== Why / DrawSVG ===== */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:26px}
+.why .w{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-card);padding:22px}
+.why .w h3{font-family:var(--f-serif);font-size:20px;margin:10px 0 6px}
+.why .w p{color:#d8c3ae;font-size:14px}
+.drawbox{display:flex;justify-content:center;margin:8px 0 4px}
+.sizes{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.size-btn{flex:1;min-width:92px;border:1.5px solid #e5cfc0;background:#fff;color:#3a2418;border-radius:16px;padding:10px 6px;text-align:center;cursor:pointer;font-family:inherit}
+.size-btn b{display:block;font-size:21px}
+.size-btn span{font-size:12px;color:#7a5c48}
+.size-btn.on{border-color:#d96b9b;background:#fdeef4}
+.extra{display:flex;align-items:center;gap:10px;border:1.5px dashed #e5cfc0;border-radius:16px;padding:11px 13px;cursor:pointer;margin-top:12px;background:#fff}
+.extra.on{border-color:#d96b9b;background:#fdeef4}
+.extra .dot{width:22px;height:22px;border-radius:50%;border:2px solid #d96b9b;display:grid;place-items:center;font-size:13px;color:#d96b9b;flex:none}
+.extra.on .dot{background:#d96b9b;color:#fff}
+.oform{display:grid;gap:8px;margin-top:14px}
+.oform label{font-size:13px;color:#7a5c48;font-weight:700}
+.oform input,.oform select,.oform textarea{width:100%;background:#fff;border:1.5px solid #e5cfc0;border-radius:13px;padding:12px 13px;color:#3a2418;font-family:inherit;font-size:15px}
+.prep{background:#fdeef4;border:1px solid #f3c3d5;border-radius:14px;padding:11px 13px;font-size:13.5px;margin-top:12px;color:#7c2d4e}
+.occ{display:grid;gap:14px;margin-top:18px}
+.occ-card{border-radius:22px;overflow:hidden;border:1px solid #3a2a22;background:#241a14}
+.occ-card .ph{aspect-ratio:16/9;overflow:hidden}
+.occ-card .ph img{width:100%;height:100%;object-fit:cover}
+.occ-card .bd{padding:15px 17px 17px}
+.occ-card h3{font-size:18px;margin-bottom:5px}
+.occ-card p{color:#cdb9a6;font-size:14px;line-height:1.7}
+.week{display:inline-block;background:linear-gradient(135deg,#d96b9b,#c25a86);color:#fff;font-weight:800;font-size:13.5px;padding:8px 16px;border-radius:999px;margin-top:14px}
+/* ===== Steps / FAQ ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:26px}
+.step{background:var(--cream2);color:var(--ink);border-radius:var(--r-card);padding:22px}
+.step .n{font-family:var(--f-serif);font-size:34px;color:var(--pinkD);font-weight:900}
+details{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:#d8c3ae;margin-top:8px;font-size:14px}
+/* ===== Cart bar / footer ===== */
+.cartbar{position:fixed;bottom:14px;left:14px;right:14px;z-index:50;background:var(--cream);color:var(--ink);border-radius:20px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.cartbar.show{display:flex}
+footer{padding:44px 0 110px;text-align:center;color:#b99f86}
+.reveal{opacity:0;transform:translateY(26px)}
+.no-anim .reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <video class="hero-bg" id="heroBg" autoplay muted loop playsinline poster="img/r-mix9.webp"><source src="img/hero.mp4" type="video/mp4"></video>
+  <div class="hero-shade"></div>
+  <div id="fallZone"></div>
+  <div class="hero-top">
+    <div class="logo">BUBBLES <i>🎀</i></div>
+    <a class="chip" href="https://www.instagram.com/sweetts00" target="_blank" rel="noopener">@sweetts00</a>
+  </div>
+  <div class="floatbub" data-par="30" style="width:92px;height:92px;top:16%;inset-inline-start:6%"><img src="img/float1.webp" alt=""></div>
+  <div class="floatbub" data-par="-46" style="width:64px;height:64px;top:30%;inset-inline-end:8%"><img src="img/float2.webp" alt=""></div>
+  <div class="floatbub" data-par="22" style="width:54px;height:54px;top:52%;inset-inline-end:16%"><img src="img/float3.webp" alt=""></div>
+  <div class="hero-in">
+    <div class="sec-tag">BARAKI · ALGER — صنعت بحب</div>
+    <h1><span id="splitTitle">BUBBLES</span><br><span class="it">cheesecake</span></h1>
+    <p class="hero-sub">حبات تشيزكيك صغار تذوب في الفم، بأذواق <span class="rot" id="rotWord">Mix</span> وصوصات تختارهم بنفسك. علبة 9 حبات + 3 صوصات، والتوصيل متوفر في العاصمة.</p>
+    <div class="hero-cta">
+      <a class="btn btn-pink" href="#builder">ابنِ علبتك</a>
+      <a class="btn btn-ghost" href="#flavors">شوف الأذواق</a>
+    </div>
+    <div class="week">⭐ ذوق الأسبوع: Lotus — كراميل اللوتس الذهبي</div>
+    <div class="hero-chips">
+      <span class="chip">📍 براقي — العاصمة</span>
+      <span class="chip">🛵 توصيل متوفر</span>
+      <span class="chip">🎀 تغليف هدايا</span>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><span class="marquee-track">توصيل متوفر في العاصمة · صنعت بحب في براقي · علبة 9 حبات + 3 صوصات · توصيل متوفر في العاصمة · صنعت بحب في براقي · علبة 9 حبات + 3 صوصات ·&nbsp;</span></div>
+
+<section id="featured">
+  <div class="wrap">
+    <div class="sec-tag reveal">مختارات</div>
+    <h2 class="sec-title reveal">الأكثر <i>طلباً</i></h2>
+    <p class="sec-sub reveal">العلب اللي يطلبوهم الزبونات أكثر — كل علبة 9 حبات مع 3 صوصات من اختيارك.</p>
+    <div class="grid">
+      <article class="card reveal"><div class="ph"><img src="img/r-mix.webp" alt="Mix Box"></div><div class="bd"><span class="tag">الأكثر مبيعاً</span><h3>Mix Box</h3><p>كرز · ليمون · مانجو — ثلاثة أذواق في علبة وحدة.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Mix Box">زيد للسلة</button></div></div></article>
+      <article class="card reveal"><div class="ph"><img src="img/r-lotus.webp" alt="Lotus"></div><div class="bd"><span class="tag">جديد</span><h3>Lotus</h3><p>كراميل اللوتس الذهبي مع فتات البسكويت.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Lotus">زيد للسلة</button></div></div></article>
+      <article class="card reveal"><div class="ph"><img src="img/r-oreo.webp" alt="Oreo"></div><div class="bd"><span class="tag">كلاسيك</span><h3>Oreo</h3><p>فتات الأوريو الأسود والأبيض فوق تشيزكيك كريمي.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Oreo">زيد للسلة</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="flavors" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-tag reveal">الأذواق</div>
+    <h2 class="sec-title reveal">كل <i>الأذواق</i></h2>
+    <div class="filters reveal" id="filters">
+      <button class="fbtn on" data-f="all">الكل</button>
+      <button class="fbtn" data-f="fruity">فواكه</button>
+      <button class="fbtn" data-f="choco">شوكولاتة</button>
+      <button class="fbtn" data-f="classic">كلاسيك</button>
+    </div>
+    <div class="grid" id="flavorGrid">
+      <article class="card fcard" data-cat="fruity"><div class="ph"><img src="img/r-mix9.webp" alt="Mix"></div><div class="bd"><h3>Mix</h3><p>كرز، ليمون، مانجو.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Mix">زيد للسلة</button></div></div></article>
+      <article class="card fcard" data-cat="classic"><div class="ph"><img src="img/r-lotus.webp" alt="Lotus"></div><div class="bd"><h3>Lotus</h3><p>كراميل اللوتس.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Lotus">زيد للسلة</button></div></div></article>
+      <article class="card fcard" data-cat="choco"><div class="ph"><img src="img/r-oreo.webp" alt="Oreo"></div><div class="bd"><h3>Oreo</h3><p>أوريو مقرمش.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Oreo">زيد للسلة</button></div></div></article>
+      <article class="card fcard" data-cat="choco"><div class="ph"><img src="img/r-choco.webp" alt="Chocolat"></div><div class="bd"><h3>Chocolat</h3><p>شوكولاتة غنية.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Chocolat">زيد للسلة</button></div></div></article>
+      <article class="card fcard" data-cat="classic"><div class="ph"><img src="img/r-coconut.webp" alt="Coconut"></div><div class="bd"><h3>Coconut</h3><p>جوز الهند الأبيض.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Coconut">زيد للسلة</button></div></div></article>
+      <article class="card fcard" data-cat="choco"><div class="ph"><img src="img/r-bueno.webp" alt="Bueno"></div><div class="bd"><h3>Bueno</h3><p>بندق وشوكولاتة.</p><div class="row"><span class="price">الثمن في الخاص</span><button class="add" data-add="Bueno">زيد للسلة</button></div></div></article>
+    </div>
+
+    <div class="builder reveal" id="builder">
+      <h3>ابنِ علبتك بنفسك 🎀</h3>
+      <p style="color:#7a5c48">اختار حجم العلبة، ومبعد 3 أذواق و3 صوصات.</p>
+      <div style="font-weight:700;margin-top:16px">حجم العلبة:</div>
+      <div class="sizes" id="sizes">
+        <button class="size-btn" data-size="6"><b>6</b><span>حبات — تجربة</span></button>
+        <button class="size-btn on" data-size="9"><b>9</b><span>حبات — الأكثر طلباً</span></button>
+        <button class="size-btn" data-size="12"><b>12</b><span>حبات — للضيافة</span></button>
+      </div>
+      <div style="font-weight:700;margin-top:14px">الأذواق (3):</div>
+      <div class="pick-row" id="flavorPicks"></div>
+      <div style="font-weight:700">الصوصات (3):</div>
+      <div class="pick-row" id="saucePicks"></div>
+      <div class="extra" id="extraSauce"><span class="dot">+</span><div><b>صوص إضافية</b> <span style="color:#7a5c48;font-size:13px">— صوص رابعة (الثمن في الخاص)</span></div></div>
+      <div class="oform">
+        <label>الاسم</label><input id="oName" type="text" placeholder="اسمك">
+        <label>رقم الهاتف</label><input id="oPhone" type="tel" placeholder="05 / 06 / 07..." dir="ltr" style="text-align:left">
+        <label>تاريخ الاستلام</label><input id="oDate" type="date">
+        <label>المناسبة</label><select id="oOcc"><option>بلا مناسبة — غير هكذاك</option><option>عيد ميلاد 🎂</option><option>هدية 🎀</option><option>ضيافة وزيارات</option><option>مناسبة أخرى</option></select>
+        <label>ملاحظة (اختياري)</label><textarea id="oNote" rows="2" placeholder="مثال: اكتبي «مبروك» على العلبة"></textarea>
+      </div>
+      <div class="prep">⏰ التحضير عادة من يوم ليومين — اطلب قبل باش تضمن علبتك، خاصة في نهاية الأسبوع.</div>
+      <div class="sum" id="boxSum">مازال ما اخترت والو — اضغط على الأذواق والصوصات.</div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-pink" id="orderBox">اطلب هاذ العلبة</button>
+        <button class="btn btn-dark" id="resetBox">عاود من الأول</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap split">
+    <img src="img/r-boxes.webp" alt="تغليف Bubbles" class="reveal">
+    <div>
+      <div class="sec-tag reveal">وزيد عندنا</div>
+      <h2 class="sec-title reveal">كوكيز <i>Bubbles</i></h2>
+      <p class="sec-sub reveal">كل علبة تخرج بتغليفها الفيروزي وشرائط وردية وستيكر Bubbles — واجدة تهديها كما هي. ومع التشيزكيك، Bubbles تدير تاني كوكيز صنعت بحب في براقي.</p>
+      <div class="hero-cta reveal"><a class="btn btn-dark" href="https://ig.me/m/sweetts00" target="_blank" rel="noopener">اطلب في إنستغرام</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-tag reveal">علاش Bubbles</div>
+    <h2 class="sec-title reveal">صنعت <i>بحب</i></h2>
+    <div class="drawbox reveal">
+      <svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+        <path id="drawPath" d="M75 12 C95 12 112 28 112 48 C112 66 96 80 75 80 C54 80 38 66 38 48 C38 28 55 12 75 12 Z M75 80 L75 96 M58 96 L92 96" stroke="#e58fb2" stroke-width="3" stroke-linecap="round"/>
+        <path id="morphShape" d="M75 30 C82 30 88 36 88 43 C88 50 82 56 75 56 C68 56 62 50 62 43 C62 36 68 30 75 30 Z" fill="#d9a84e"/>
+      </svg>
+    </div>
+    <div class="why">
+      <div class="w reveal"><h3>طازج كل يوم</h3><p>الحبات تتصنع بالطلب، ماشي مخزنة — توصلّك في نهارها.</p></div>
+      <div class="w reveal"><h3>تغليف هدايا</h3><p>علب فيروزية بشرائط وردية وستيكر Bubbles — واجدة تهديها.</p></div>
+      <div class="w reveal"><h3>توصيل في العاصمة</h3><p>التوصيل متوفر في الجزائر العاصمة، والطلب يمشي في إنستغرام.</p></div>
+    </div>
+
+    <div class="strip-wrap reveal">
+      <div style="font-weight:700;margin-bottom:6px">اسحب وشوف الأذواق ↔</div>
+      <div class="strip" id="strip"></div>
+    </div>
+
+    <h2 class="sec-title reveal" style="margin-top:40px">الأذواق <i>والصوصات</i></h2>
+    <table class="reveal">
+      <tr><th>الذوق</th><th>الوصف</th><th>الثمن</th></tr>
+      <tr><td>Mix</td><td>كرز · ليمون · مانجو</td><td>في الخاص</td></tr>
+      <tr><td>Lotus</td><td>كراميل اللوتس</td><td>في الخاص</td></tr>
+      <tr><td>Bueno</td><td>بندق وشوكولاتة</td><td>في الخاص</td></tr>
+      <tr><td>Oreo</td><td>أوريو مقرمش</td><td>في الخاص</td></tr>
+      <tr><td>Coconut</td><td>جوز الهند</td><td>في الخاص</td></tr>
+      <tr><td>Chocolat</td><td>شوكولاتة غنية</td><td>في الخاص</td></tr>
+      <tr><td colspan="3" style="color:#d8c3ae">الصوصات: فراولة · كراميل · شوكولاتة · لوتس · فستق — العلبة 9 حبات + 3 صوصات</td></tr>
+    </table>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-tag reveal">مناسبات</div>
+    <h2 class="sec-title reveal">علبة لكل <i>لحظة</i></h2>
+    <p class="sec-sub reveal">من عيد ميلاد لهدية بلا سبب — العلبة توصل واجدة بتغليفها.</p>
+    <div class="occ">
+      <article class="occ-card reveal"><div class="ph"><img src="img/r-mix.webp" alt="عيد ميلاد"></div><div class="bd"><h3>🎂 أعياد الميلاد</h3><p>علبة Mix بألوان الفواكه تفرّح الطاولة — زيد ملاحظتك في الطلب ونكتبوها على العلبة.</p></div></article>
+      <article class="occ-card reveal"><div class="ph"><img src="img/r-boxes.webp" alt="هدايا"></div><div class="bd"><h3>🎀 الهدايا</h3><p>تغليف فيروزي بشرائط وردية وستيكر Bubbles — تهديها كما هي، بلا ما تعاود تغلف.</p></div></article>
+      <article class="occ-card reveal"><div class="ph"><img src="img/r-mix9.webp" alt="ضيافة"></div><div class="bd"><h3>☕ الضيافة والزيارات</h3><p>علبة 12 حبة بصوصاتها — تحطها في الوسط وكل واحد يختار ذوقو.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-tag reveal">الطلب</div>
+    <h2 class="sec-title reveal">كيفاش <i>تطلب؟</i></h2>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>ابنِ علبتك</h3><p>اختار 3 أذواق و3 صوصات في الموقع.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>ابعث الطلب</h3><p>الطلب يوصلك جاهز في رسالة إنستغرام.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>التوصيل</h3><p>تأكيد في الخاص والتوصيل في العاصمة.</p></div>
+    </div>
+    <div style="margin-top:34px">
+      <details class="reveal"><summary>وين توصلو؟</summary><p>التوصيل متوفر في الجزائر العاصمة. ثمن التوصيل يتحدد في الخاص حسب البلدية.</p></details>
+      <details class="reveal"><summary>كيفاش نخلص؟</summary><p>التفاصيل تتأكد في رسالة إنستغرام عند الطلب.</p></details>
+      <details class="reveal"><summary>نقدر نهدي علبة؟</summary><p>إيه — التغليف واجد للهدايا بعلبة فيروزية وشريط وردي وستيكر Bubbles.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="font-size:26px">BUBBLES <i>🎀</i></div>
+  <p style="margin-top:8px">Baraki · Alger — <a href="https://www.instagram.com/sweetts00" target="_blank" rel="noopener">@sweetts00</a> · TikTok @sweettss00</p>
+  <p style="margin-top:6px;font-size:13px">Cheesecake Bubbles & Cookies — صنعت بحب</p>
+</footer>
+
+<div class="cartbar" id="cartbar">
+  <div><b id="cartTxt">السلة فارغة</b></div>
+  <a class="btn btn-pink" id="cartOrder" href="https://ig.me/m/sweetts00" target="_blank" rel="noopener">اطلب في إنستغرام</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Physics2DPlugin.min.js"></script>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hasGsap=typeof gsap!=='undefined';
+if(!hasGsap||reduced){document.body.classList.add('no-anim');}
+else{
+[ScrollTrigger,SplitText,TextPlugin,DrawSVGPlugin,MorphSVGPlugin,Flip,Draggable,InertiaPlugin,CustomEase,Physics2DPlugin].forEach(function(p){try{if(p)gsap.registerPlugin(p);}catch(e){}});
+try{CustomEase.create('bubbleBounce','M0,0 C0.2,0.7 0.35,1 0.55,0.92 C0.75,0.85 0.9,1 1,1');}catch(e){}
+
+/* ===== Falling bubbles intro (Physics2D + CustomEase) — first 4 seconds ===== */
+(function(){
+  var zone=document.getElementById('fallZone');
+  setTimeout(function(){if(zone&&zone.parentNode)zone.remove();},4600);
+  try{
+  var colors=['#e58fb2','#f6c9d8','#d9a84e','#7fd8c9','#fff3f8','#c25a86'];
+  var W=zone.clientWidth,H=zone.clientHeight;
+  var bubbles=[];
+  for(var i=0;i<26;i++){
+    var b=document.createElement('div');b.className='fall-bub';
+    var s=14+Math.random()*38;
+    b.style.width=s+'px';b.style.height=s+'px';
+    b.style.background='radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), '+colors[i%colors.length]+' 62%)';
+    b.style.left=(Math.random()*92)+'%';b.style.top=(-60-Math.random()*160)+'px';
+    b.style.opacity='.92';
+    zone.appendChild(b);bubbles.push(b);
+  }
+  bubbles.forEach(function(b,i){
+    var floorY=H-40-Math.random()*70;
+    gsap.to(b,{physics2D:{velocity:60+Math.random()*140,angle:90+ (Math.random()*24-12),gravity:520},duration:2.6,delay:i*0.05,ease:'none'});
+    gsap.to(b,{y:floorY,duration:1.5+Math.random()*0.7,delay:i*0.05,ease:'bubbleBounce'});
+    gsap.to(b,{x:'+='+(Math.random()*70-35),duration:2.4,delay:i*0.05,ease:'sine.out'});
+  });
+  gsap.to(bubbles,{opacity:0,y:'+=26',duration:.7,delay:3.4,stagger:.02,onComplete:function(){if(zone.parentNode)zone.remove();}});
+  }catch(e){if(zone.parentNode)zone.remove();}
+})();
+
+/* ===== SplitText hero title ===== */
+try{
+  var split=new SplitText('#splitTitle',{type:'chars'});
+  gsap.from(split.chars,{y:80,opacity:0,rotate:6,duration:.8,stagger:.05,ease:'bubbleBounce',delay:.15});
+}catch(e){gsap.from('#splitTitle',{y:40,opacity:0,duration:.8});}
+gsap.from('.hero .it',{opacity:0,x:-30,duration:.9,delay:.5,ease:'power3.out'});
+gsap.to('#heroBg',{scale:1.14,duration:9,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+/* ===== TextPlugin rotating flavors ===== */
+var words=['Mix','Lotus','Bueno','Oreo','Coconut','Chocolat'];
+var wi=0;
+setInterval(function(){wi=(wi+1)%words.length;gsap.to('#rotWord',{duration:.45,text:words[wi],ease:'none'});},2200);
+
+/* ===== Parallax floating pieces ===== */
+gsap.utils.toArray('.floatbub').forEach(function(el){
+  gsap.to(el,{y:parseFloat(el.dataset.par),ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  gsap.to(el,{y:'+=' + 10,duration:2.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+});
+/* ===== Scroll reveals ===== */
+gsap.utils.toArray('.reveal').forEach(function(el){
+  gsap.to(el,{opacity:1,y:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1;el.style.transform='none';});},4000);
+
+/* ===== DrawSVG + MorphSVG ===== */
+gsap.fromTo('#drawPath',{drawSVG:'0%'},{drawSVG:'100%',duration:2,ease:'power2.inOut',scrollTrigger:{trigger:'#drawPath',start:'top 85%'}});
+var heart='M75 56 C62 47 56 40 56 33 C56 26 61 22 67 22 C71 22 74 24 75 27 C76 24 79 22 83 22 C89 22 94 26 94 33 C94 40 88 47 75 56 Z';
+var circ='M75 30 C82 30 88 36 88 43 C88 50 82 56 75 56 C68 56 62 50 62 43 C62 36 68 30 75 30 Z';
+var morphTl=gsap.timeline({repeat:-1,yoyo:true,repeatDelay:1.2,scrollTrigger:{trigger:'#morphShape',start:'top 90%'}});
+morphTl.to('#morphShape',{morphSVG:heart,duration:1,ease:'bubbleBounce'}).to('#morphShape',{morphSVG:circ,duration:1,ease:'bubbleBounce'},'+=0.6');
+
+/* ===== Flip filter ===== */
+document.getElementById('filters').addEventListener('click',function(e){
+  var btn=e.target.closest('.fbtn');if(!btn)return;
+  document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on');});
+  btn.classList.add('on');
+  var f=btn.dataset.f;
+  var cards=gsap.utils.toArray('.fcard');
+  if(typeof Flip==='undefined'){cards.forEach(function(c){c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});return;}
+  var state=Flip.getState(cards);
+  cards.forEach(function(c){c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';});
+  Flip.from(state,{duration:.55,ease:'power2.inOut',stagger:.04,absolute:true,onEnter:function(els){return gsap.fromTo(els,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.4});},onLeave:function(els){return gsap.to(els,{opacity:0,scale:.9,duration:.3});}});
+});
+
+/* ===== Draggable strip ===== */
+try{Draggable.create('#strip',{type:'x',inertia:true,bounds:'.strip-wrap',edgeResistance:.85});}catch(e){document.querySelector('.strip-wrap').style.overflowX='auto';}
+}
+
+/* ===== Strip content ===== */
+var flavors=[['Mix','#ff8fb8','كرز · ليمون · مانجو'],['Lotus','#d9a84e','كراميل ذهبي'],['Bueno','#b08968','بندق'],['Oreo','#3a3a3a','أوريو'],['Coconut','#f3e7da','جوز الهند'],['Chocolat','#6b3f2a','شوكولاتة']];
+var strip=document.getElementById('strip');
+strip.innerHTML=flavors.map(function(f){return '<div class="it"><div class="dot" style="background:radial-gradient(circle at 35% 30%,#fff,'+f[1]+' 65%)"></div><b>'+f[0]+'</b><span>'+f[2]+'</span></div>';}).join('');
+
+/* ===== Build your box ===== */
+var sauces=['فراولة','كراميل','شوكولاتة','لوتس','فستق'];
+var selF=[],selS=[],boxSize=9,extraSauce=false;
+var od=document.getElementById('oDate');
+if(od){var md=new Date(Date.now()+86400000);od.min=md.toISOString().slice(0,10);od.value=od.min;}
+document.getElementById('sizes').addEventListener('click',function(e){
+  var b=e.target.closest('.size-btn');if(!b)return;
+  document.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('on');});
+  b.classList.add('on');boxSize=parseInt(b.dataset.size,10);refresh();
+});
+document.getElementById('extraSauce').addEventListener('click',function(){
+  extraSauce=!extraSauce;this.classList.toggle('on',extraSauce);
+  this.querySelector('.dot').textContent=extraSauce?'✓':'+';refresh();
+});
+function picks(el,items,sel,max){
+  el.innerHTML=items.map(function(n){return '<button class="pick" data-n="'+n+'">'+n+'</button>';}).join('');
+  el.addEventListener('click',function(e){
+    var b=e.target.closest('.pick');if(!b)return;
+    var n=b.dataset.n,i=sel.indexOf(n);
+    if(i>-1){sel.splice(i,1);b.classList.remove('on');}
+    else if(sel.length<max){sel.push(n);b.classList.add('on');}
+    refresh();
+  });
+}
+picks(document.getElementById('flavorPicks'),flavors.map(function(f){return f[0];}),selF,3);
+picks(document.getElementById('saucePicks'),sauces,selS,3);
+function refresh(){
+  var s=document.getElementById('boxSum');
+  if(!selF.length&&!selS.length){s.textContent='مازال ما اخترت والو — اضغط على الأذواق والصوصات.';return;}
+  s.innerHTML='علبة '+boxSize+' حبات: <b>'+(selF.join(' · ')||'—')+'</b> مع صوصات: <b>'+(selS.join(' · ')||'—')+'</b>'+(extraSauce?' + صوص إضافية':'')+(selF.length===3&&selS.length===3?' ✅ واجدة للطلب':' (كمل 3 و3)');
+}
+document.getElementById('resetBox').onclick=function(){selF.length=0;selS.length=0;document.querySelectorAll('.pick.on').forEach(function(x){x.classList.remove('on');});refresh();};
+document.getElementById('orderBox').onclick=function(){
+  if(selF.length!==3||selS.length!==3){document.getElementById('boxSum').textContent='كمل الاختيار: 3 أذواق و3 صوصات قبل الطلب.';return;}
+  addToCart('علبة '+boxSize+' حبات ('+selF.join('، ')+') + صوصات ('+selS.join('، ')+')'+(extraSauce?' + صوص إضافية':''));
+};
+
+/* ===== Cart ===== */
+var cart=[];
+function addToCart(name){
+  cart.push(name);
+  var bar=document.getElementById('cartbar');bar.classList.add('show');
+  document.getElementById('cartTxt').textContent='السلة: '+cart.join(' + ');
+  var nm=(document.getElementById('oName')||{}).value||'',ph=(document.getElementById('oPhone')||{}).value||'',dt=(document.getElementById('oDate')||{}).value||'',oc=(document.getElementById('oOcc')||{}).value||'',nt=(document.getElementById('oNote')||{}).value||'';
+  var det=(nm.trim()?'\nالاسم: '+nm.trim():'')+(ph.trim()?'\nالهاتف: '+ph.trim():'')+(dt?'\nتاريخ الاستلام: '+dt:'')+(oc?'\nالمناسبة: '+oc:'')+(nt.trim()?'\nملاحظة: '+nt.trim():'');
+  var msg=encodeURIComponent('سلام Bubbles 🎀 بغيت نطلب: '+cart.join(' + ')+det+'\nواش الثمن والتوصيل؟');
+  document.getElementById('cartOrder').href='https://ig.me/m/sweetts00?text='+msg;
+}
+document.querySelectorAll('[data-add]').forEach(function(b){b.onclick=function(){addToCart(b.dataset.add);};});
+})();
+</script>
+</body>
+</html>
