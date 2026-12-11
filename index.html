@@ -392,10 +392,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <p>اختار الحجم والأذواق والصوصات، عمّر معلوماتك، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
     </div>
     <div class="builder rv" id="builderCard">
-      <div id="boxesWrap" style="display:none">
-        <h3>علباتك في الطلبية</h3>
-        <div class="chips" id="boxesList"></div>
-      </div>
       <h3>1 — العلبة <span style="font-size:14px;color:var(--mutd)">(اختيارية — تقدر تطلب بلا علبة)</span></h3>
       <div class="chips" id="sizeChips">
         <button type="button" class="chip on" data-size="0">بلا علبة</button>
@@ -415,6 +411,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <h3>3 — الصوصات</h3>
       <div class="chips" id="sauceChips"></div>
       <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
+      </div>
+      <div id="boxesWrap" style="display:none">
+        <h3>علباتك في الطلبية</h3>
+        <div class="chips" id="boxesList"></div>
       </div>
       <div class="err" id="buildErr"></div>
       <button class="order-btn" type="button" id="addBoxBtn" style="display:none;background:transparent;color:var(--burg);border:1.5px solid var(--burg);margin-bottom:12px">زيد علبة أخرى +</button>
@@ -755,16 +755,24 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var ss=SAUCES.filter(function(s){return b.sauces[s];});
     return "علبة "+(i+1)+" ("+b.size+" حبات): "+parts.join("، ")+" — "+(ss.length?ss.join("، "):"بلا صوص")+(b.extra?" + صوص إضافية":"");
   }
+  function orderedBoxes(){
+    var mine=boxes.filter(function(b){return b.src==="builder";});
+    var cards=boxes.filter(function(b){return b.src!=="builder";});
+    return mine.concat(cards);
+  }
   function summaryText(){
     var ck=COOKIES.filter(function(c){return cookies[c.n]>0;}).map(function(c){return c.n+" ×"+cookies[c.n];});
     var lines=["طلبية Bubbles 🎀"];
-    var all=boxes.slice();
+    var mine=boxes.filter(function(b){return b.src==="builder";});
+    var cards=boxes.filter(function(b){return b.src!=="builder";});
+    var all=mine.slice();
     if(currentComplete()){
       var p={},s={};
       FLAVORS.forEach(function(x){p[x.n]=picks[x.n];});
       SAUCES.forEach(function(x){s[x]=sauces[x];});
-      all.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked});
+      all.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked,src:"builder"});
     }
+    all=all.concat(cards);
     all.forEach(function(b,i){lines.push(boxLine(b,i));});
     if(ck.length)lines.push("الكوكيز: "+ck.join("، "));
     if($("fName").value.trim())lines.push("الاسم: "+$("fName").value.trim());
@@ -821,10 +829,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var bw=$("boxesWrap"), bl=$("boxesList");
     bw.style.display=boxes.length?"":"none";
     bl.innerHTML="";
-    boxes.forEach(function(b,i){
+    orderedBoxes().forEach(function(b){
       var chip=document.createElement("span");chip.className="chip on";
       chip.innerHTML=boxLabel(b)+' <button type="button" aria-label="نحي العلبة" style="background:none;border:none;color:var(--gold2);font-size:16px;font-weight:800;padding:0 2px">×</button>';
-      chip.querySelector("button").addEventListener("click",function(){boxes.splice(i,1);render();});
+      chip.querySelector("button").addEventListener("click",function(){boxes.splice(boxes.indexOf(b),1);render();});
       bl.appendChild(chip);
     });
     $("addBoxBtn").style.display=currentComplete()?"":"none";
@@ -858,7 +866,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var p={},s={};
     FLAVORS.forEach(function(x){p[x.n]=(x.n===f?9:0);});
     SAUCES.forEach(function(x){s[x]=(FLAVOR_SAUCE[f]||[]).indexOf(x)>-1;});
-    boxes.push({size:9,picks:p,sauces:s,extra:false});
+    boxes.push({size:9,picks:p,sauces:s,extra:false,src:"card"});
   }
   function removeFlavorBox(f){
     for(var i=boxes.length-1;i>=0;i--){if(boxes[i].size===9&&boxes[i].picks[f]===9){boxes.splice(i,1);return;}}
@@ -868,7 +876,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var p={},s={};
     FLAVORS.forEach(function(x){p[x.n]=picks[x.n];});
     SAUCES.forEach(function(x){s[x]=sauces[x];});
-    boxes.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked});
+    boxes.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked,src:"builder"});
     size=0;
     FLAVORS.forEach(function(x){picks[x.n]=0;});
     SAUCES.forEach(function(x){sauces[x]=false;});
