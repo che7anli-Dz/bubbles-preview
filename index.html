@@ -614,17 +614,13 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="cbox" style="max-width:480px">
     <div class="brandlock center" style="margin-bottom:8px"><span class="lchip"><img src="img/logo-profile.webp" alt="Bubbles"></span><span><span class="bln">BUBBLES</span><div class="bls">CHEESECAKE · BARAKI</div></span></div>
     <h3 style="text-align:center"><span data-i18n="readyTitle">طلبك جاهز 🎀</span></h3>
-    <ol class="ready-steps">
-      <li><span data-i18n="readyS1">انسخ الطلب بالزر الذهبي</span></li>
-      <li><span data-i18n="readyS2">افتح محادثة Bubbles في إنستغرام</span></li>
-      <li><span data-i18n="readyS3">الصق الطلب في المحادثة واضغط إرسال — وسيصلك التأكيد هناك</span></li>
-    </ol>
-    <textarea id="readyText" readonly rows="7"></textarea>
-    <div class="err" id="copyMsg" style="color:#2e7d32"></div>
-    <button class="op-btn" id="copyBtn" type="button" style="width:100%;margin-top:6px"><span data-i18n="copyOrder">نسخ الطلب</span></button>
-    <a class="op-btn" id="openDmBtn" href="https://ig.me/m/sweetts00" target="_blank" rel="noopener" style="width:100%;margin-top:8px;background:var(--burg);color:var(--cream);text-decoration:none"><span data-i18n="openDm">افتح محادثة Bubbles في إنستغرام</span></a>
-    <button class="op-btn ghost" id="readyClose" type="button" style="width:100%;margin-top:8px"><span data-i18n="closeWord">إغلاق</span></button>
-    <p style="font-size:12.5px;color:#8a6a4a;text-align:center;margin-top:8px"><span data-i18n="copyManual">إذا لم يُنسخ، اضغط مطوّلاً على النص وانسخه يدوياً</span></p>
+    <p id="copiedLine" style="text-align:center;color:#2e7d32;font-weight:700;font-size:15.5px;margin:8px 0 14px"><span data-i18n="copiedLine">تم نسخ طلبك ✓ — افتح المحادثة والصقه هناك واضغط إرسال</span></p>
+    <a class="op-btn" id="openDmBtn" href="https://ig.me/m/sweetts00" target="_blank" rel="noopener" style="width:100%;padding:16px;font-size:17px;background:var(--burg);color:var(--cream);text-decoration:none"><span data-i18n="openChat">افتح محادثة مع Bubbles</span></a>
+    <div id="readyTextWrap" style="display:none;margin-top:12px">
+      <textarea id="readyText" readonly rows="7"></textarea>
+      <p style="font-size:12.5px;color:#8a6a4a;text-align:center;margin-top:6px"><span data-i18n="copyManual">إذا لم يُنسخ، اضغط مطوّلاً على النص وانسخه يدوياً</span></p>
+    </div>
+    <button class="op-btn ghost" id="readyClose" type="button" style="width:100%;margin-top:10px"><span data-i18n="closeWord">إغلاق</span></button>
   </div>
 </div>
 
@@ -736,7 +732,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     uploading:"جارٍ رفع الصورة…",uploaded:"رُفعت الصورة — اضغطي حفظ لتثبيتها",uploadFail:"فشل الرفع — حاولي مرة أخرى",
     newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor",
     readyTitle:"طلبك جاهز 🎀",readyS1:"انسخ الطلب بالزر الذهبي",readyS2:"افتح محادثة Bubbles في إنستغرام",readyS3:"الصق الطلب في المحادثة واضغط إرسال — وسيصلك التأكيد هناك",
-    copyOrder:"نسخ الطلب",copiedOk:"تم النسخ ✓ الصقه في المحادثة",openDm:"افتح محادثة Bubbles في إنستغرام",closeWord:"إغلاق",copyManual:"إذا لم يُنسخ، اضغط مطوّلاً على النص وانسخه يدوياً"
+    copyOrder:"نسخ الطلب",copiedOk:"تم النسخ ✓ الصقه في المحادثة",openDm:"افتح محادثة Bubbles في إنستغرام",closeWord:"إغلاق",copyManual:"إذا لم يُنسخ، اضغط مطوّلاً على النص وانسخه يدوياً",
+    copiedLine:"تم نسخ طلبك ✓ — افتح المحادثة والصقه هناك واضغط إرسال",openChat:"افتح محادثة مع Bubbles"
   },
   fr:{
     orderNow:"Commander",navCollection:"Collection",navHow:"Comment commander",navBox:"Votre boîte",navCookies:"Cookies",navWhy:"Pourquoi nous",navFaq:"Questions",
@@ -793,7 +790,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     uploading:"Envoi de la photo…",uploaded:"Photo envoyée — touchez Enregistrer pour confirmer",uploadFail:"Échec de l'envoi — réessayez",
     newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor",
     readyTitle:"Votre commande est prête 🎀",readyS1:"Copiez la commande avec le bouton doré",readyS2:"Ouvrez la conversation Bubbles sur Instagram",readyS3:"Collez la commande dans la conversation et envoyez — la confirmation arrivera là-bas",
-    copyOrder:"Copier la commande",copiedOk:"Copié ✓ collez-le dans la conversation",openDm:"Ouvrir la conversation Bubbles sur Instagram",closeWord:"Fermer",copyManual:"Si la copie échoue, touchez longuement le texte pour le copier manuellement"
+    copyOrder:"Copier la commande",copiedOk:"Copié ✓ collez-le dans la conversation",openDm:"Ouvrir la conversation Bubbles sur Instagram",closeWord:"Fermer",copyManual:"Si la copie échoue, touchez longuement le texte pour le copier manuellement",
+    copiedLine:"Votre commande est copiée ✓ — ouvrez la conversation, collez-la et envoyez",openChat:"Ouvrir la conversation avec Bubbles"
   },
   en:{
     orderNow:"Order now",navCollection:"Collection",navHow:"How to order",navBox:"Your box",navCookies:"Cookies",navWhy:"Why us",navFaq:"Questions",
@@ -850,7 +848,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     uploading:"Uploading photo…",uploaded:"Photo uploaded — tap Save to confirm",uploadFail:"Upload failed — try again",
     newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor",
     readyTitle:"Your order is ready 🎀",readyS1:"Copy the order with the gold button",readyS2:"Open the Bubbles conversation on Instagram",readyS3:"Paste the order in the conversation and send — confirmation will come there",
-    copyOrder:"Copy the order",copiedOk:"Copied ✓ paste it in the conversation",openDm:"Open the Bubbles conversation on Instagram",closeWord:"Close",copyManual:"If copying fails, long-press the text to copy it manually"
+    copyOrder:"Copy the order",copiedOk:"Copied ✓ paste it in the conversation",openDm:"Open the Bubbles conversation on Instagram",closeWord:"Close",copyManual:"If copying fails, long-press the text to copy it manually",
+    copiedLine:"Your order is copied ✓ — open the conversation, paste it and send",openChat:"Open chat with Bubbles"
   }};
   var SAUCE_NAMES={
     "صوص شوكولاتة":{fr:"Sauce chocolat",en:"Chocolate sauce"},"صوص فراولة":{fr:"Sauce fraise",en:"Strawberry sauce"},
@@ -1268,25 +1267,31 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   });
 
   function copyOrderText(){
-    var ta=$("readyText");
-    function done(){$("copyMsg").textContent=t("copiedOk");}
-    function fallback(){
-      ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
-      try{if(document.execCommand("copy"))done();}catch(e){}
+    var txt=$("readyText").value;
+    function reveal(){
+      $("readyTextWrap").style.display="block";
+      var ta=$("readyText");ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+      try{document.execCommand("copy");}catch(e){}
     }
+    var tmp=document.createElement("textarea");
+    tmp.value=txt;tmp.style.position="fixed";tmp.style.opacity="0";tmp.style.top="0";
+    document.body.appendChild(tmp);tmp.focus();tmp.select();tmp.setSelectionRange(0,txt.length);
+    var ok=false;
+    try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(tmp);
+    if(ok)return;
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
-    }else fallback();
+      navigator.clipboard.writeText(txt).catch(reveal);
+    }else reveal();
   }
   function openReady(){
     $("readyText").value=summaryText();
-    $("copyMsg").textContent="";
+    $("readyTextWrap").style.display="none";
     $("infoModal").classList.remove("show");
     $("readyModal").classList.add("show");
     document.body.style.overflow="hidden";
     copyOrderText();
   }
-  $("copyBtn").addEventListener("click",copyOrderText);
   $("readyClose").addEventListener("click",function(){
     $("readyModal").classList.remove("show");
     document.body.style.overflow="";
