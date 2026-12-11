@@ -375,6 +375,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 .op-tgl{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--burg);cursor:pointer}
 .op-var{display:flex;gap:8px;align-items:end}
 .op-var .grow{flex:1}
+.op-row.draft{border:2px dashed var(--gold);background:#fff8ea}
+.draft-tag{grid-column:1/-1;color:#a37f2c;font-weight:800;font-size:14px}
 .op-add{width:100%;border:2px dashed var(--gold);background:transparent;color:var(--burg);font-family:inherit;font-weight:800;font-size:15px;padding:14px;cursor:pointer;margin-bottom:14px}
 .op-note{color:var(--mutd);font-size:13.5px;margin:4px 0 14px}
 .op-toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--burg3);color:var(--gold2);padding:12px 22px;font-weight:800;font-size:15px;z-index:200;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -764,7 +766,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     ownerTitle:"👑 لوحة المالكة",codeHint:"أدخلي رمز المالكة لتعديل القائمة والأسعار والصور.",codeGo:"دخول",cancel:"إلغاء",
     tabFlavors:"النكهات",tabBoxes:"العلب والأسعار",tabCookies:"الكوكيز",tabSettings:"الإعدادات",
     opFlavorsNote:"لكل نكهة: غيّري الاسم، أخفيها عند نفادها، أو غيّري صورة العلبة بالضغط عليها. تظهر التعديلات في الموقع مباشرة بعد الحفظ.",
-    addFlavor:"+ إضافة نكهة جديدة",addCookie:"+ إضافة منتج كوكيز",addedCookie:"تمت إضافة المنتج — عدّليه ثم احفظي",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"سعر كل علبة وعدد الصلصات المرافقة لها.",
+    addFlavor:"+ إضافة نكهة جديدة",addCookie:"+ إضافة منتج كوكيز",addedCookie:"تمت إضافة المنتج — عدّليه ثم احفظي",draftNote:"إطار جديد — عمّري المعطيات ثم اضغطي حفظ",fillName:"عمّري الاسم أولاً",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"سعر كل علبة وعدد الصلصات المرافقة لها.",
     opCookiesNote:"منتجات الكوكيز: الأسعار حسب النوع، والوصف، والصورة بالضغط عليها.",opSettingsNote:"إعدادات عامة للموقع.",
     setExtraL:"سعر الصلصة الإضافية (دج) — 0 = بدون زيادة",setIgL:"حساب إنستغرام (بدون @)",setNoteL:"ملاحظة التوصيل",setSave:"حفظ الإعدادات",
     nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية",available:"متوفر في الموقع",save:"حفظ",changeBowl:"تغيير صورة العلبة",changeBite:"تغيير صورة الحبة",delFlavor:"حذف النكهة",nPhotos:"{n} تصاور",photosLabel:"التصاور (حتى 5 — الأولى هي الرئيسية)",addPhoto:"زيد تصويرة",mainPhoto:"رئيسية",
@@ -822,7 +824,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     ownerTitle:"👑 Espace propriétaire",codeHint:"Entrez le code propriétaire pour modifier le menu, les prix et les photos.",codeGo:"Entrer",cancel:"Annuler",
     tabFlavors:"Parfums",tabBoxes:"Boîtes et prix",tabCookies:"Cookies",tabSettings:"Réglages",
     opFlavorsNote:"Pour chaque parfum : changez le nom, masquez-le en cas de rupture, ou changez la photo de la boîte en la touchant. Les changements apparaissent sur le site dès l'enregistrement.",
-    addFlavor:"+ Ajouter un parfum",addCookie:"+ Ajouter un produit cookie",addedCookie:"Produit ajouté — modifiez-le puis enregistrez",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"Le prix de chaque boîte et le nombre de sauces incluses.",
+    addFlavor:"+ Ajouter un parfum",addCookie:"+ Ajouter un produit cookie",addedCookie:"Produit ajouté — modifiez-le puis enregistrez",draftNote:"Nouveau cadre — remplissez les informations puis enregistrez",fillName:"Remplissez d'abord le nom",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"Le prix de chaque boîte et le nombre de sauces incluses.",
     opCookiesNote:"Produits cookies : prix par type, description, et photo en la touchant.",opSettingsNote:"Réglages généraux du site.",
     setExtraL:"Prix de la sauce supplémentaire (DA) — 0 = sans supplément",setIgL:"Compte Instagram (sans @)",setNoteL:"Note de livraison",setSave:"Enregistrer les réglages",
     nameAr:"Nom en arabe",nameEn:"Nom en anglais",available:"Visible sur le site",save:"Enregistrer",changeBowl:"Changer la photo de la boîte",changeBite:"Changer la photo de la bouchée",delFlavor:"Supprimer le parfum",nPhotos:"{n} photos",photosLabel:"Photos (5 max — la première est la principale)",addPhoto:"Ajouter une photo",mainPhoto:"Principale",
@@ -880,7 +882,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     ownerTitle:"👑 Owner panel",codeHint:"Enter the owner code to edit the menu, prices and photos.",codeGo:"Enter",cancel:"Cancel",
     tabFlavors:"Flavors",tabBoxes:"Boxes & prices",tabCookies:"Cookies",tabSettings:"Settings",
     opFlavorsNote:"For each flavor: change the name, hide it when sold out, or change the box photo by tapping it. Changes appear on the site right after saving.",
-    addFlavor:"+ Add a new flavor",addCookie:"+ Add a cookie product",addedCookie:"Product added — edit it, then save",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"The price of each box and how many sauces come with it.",
+    addFlavor:"+ Add a new flavor",addCookie:"+ Add a cookie product",addedCookie:"Product added — edit it, then save",draftNote:"New frame — fill in the details, then save",fillName:"Fill in the name first",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"The price of each box and how many sauces come with it.",
     opCookiesNote:"Cookie products: prices per type, description, and photo by tapping it.",opSettingsNote:"General site settings.",
     setExtraL:"Extra sauce price (DZD) — 0 = no extra charge",setIgL:"Instagram account (without @)",setNoteL:"Delivery note",setSave:"Save settings",
     nameAr:"Name in Arabic",nameEn:"Name in English",available:"Visible on the site",save:"Save",changeBowl:"Change box photo",changeBite:"Change bite photo",delFlavor:"Delete flavor",nPhotos:"{n} photos",photosLabel:"Photos (up to 5 — first is the main one)",addPhoto:"Add photo",mainPhoto:"Main",
@@ -1596,15 +1598,17 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       wrap.appendChild(add);
     }
   }
+  var DRAFT_F=null,DRAFT_C=null;
   function renderOwnerFlavors(){
     var w=$("opFlavors");w.innerHTML="";
     if(!ALL_FLAVORS)ALL_FLAVORS=FLAVORS.map(function(f,i){return {id:f.id,ar:f.n,lat:f.lat,img:f.img,bowl:f.bowl,sort:i+1,active:true};});
-    (ALL_FLAVORS||[]).forEach(function(f){
-      var row=document.createElement("div");row.className="op-row"+(f.active?"":" off");
+    (DRAFT_F?[DRAFT_F].concat(ALL_FLAVORS||[]):(ALL_FLAVORS||[])).forEach(function(f){
+      var isDraft=(f===DRAFT_F);
+      var row=document.createElement("div");row.className="op-row"+(f.active?"":" off")+(isDraft?" draft":"");
       row.innerHTML='<img class="op-thumb" src="'+esc(f.bowl||f.img)+'" alt="">'+
-        '<div class="op-fields">'+
-        '<div><label>'+t("nameAr")+'</label><input data-k="ar" value="'+esc(f.ar)+'"></div>'+
-        '<div><label>'+t("nameEn")+'</label><input data-k="lat" value="'+esc(f.lat)+'" dir="ltr" style="text-align:right"></div>'+
+        '<div class="op-fields">'+(isDraft?'<div class="draft-tag">'+t("draftNote")+'</div>':"")+
+        '<div><label>'+t("nameAr")+'</label><input data-k="ar" value="'+esc(f.ar)+'"'+(isDraft?' placeholder="'+t("newFlavorAr")+'"':"")+'></div>'+
+        '<div><label>'+t("nameEn")+'</label><input data-k="lat" value="'+esc(f.lat)+'" dir="ltr" style="text-align:right"'+(isDraft?' placeholder="'+t("newFlavorLat")+'"':"")+'></div>'+
         '<div class="op-actions"><label class="op-tgl"><input type="checkbox" data-k="active" '+(f.active?"checked":"")+'> '+t("available")+'</label>'+
         '<button class="op-btn" type="button" data-act="save">'+t("save")+'</button>'+
         '<button class="op-btn ghost" type="button" data-act="photo">'+t("changeBowl")+'</button>'+
@@ -1622,11 +1626,15 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         f.ar=row.querySelector('[data-k="ar"]').value.trim();
         f.lat=row.querySelector('[data-k="lat"]').value.trim();
         f.active=row.querySelector('[data-k="active"]').checked;
+        if(isDraft&&!f.ar){toast(t("fillName"));row.querySelector('[data-k="ar"]').focus();return;}
+        if(isDraft)f.sort=((ALL_FLAVORS&&ALL_FLAVORS.length)?Math.min.apply(null,ALL_FLAVORS.map(function(x){return x.sort||0;}))-1:1);
         rpc("bub_upsert_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_row:f}).then(function(){
+          if(isDraft)DRAFT_F=null;
           toast(t("saved"));loadMenu().then(renderOwnerFlavors);
         }).catch(function(){toast(t("saveFail"));});
       });
       row.querySelector('[data-act="del"]').addEventListener("click",function(){
+        if(isDraft){DRAFT_F=null;renderOwnerFlavors();return;}
         if(!confirm(t("delConfirm",{f:f.ar})))return;
         rpc("bub_delete_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_id:f.id}).then(function(){
           toast(t("deleted"));loadMenu().then(renderOwnerFlavors);
@@ -1636,11 +1644,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     });
   }
   $("addFlavor").addEventListener("click",function(){
-    var id="f"+Date.now().toString(36);
-    var nf={id:id,ar:T.ar.newFlavorAr,lat:T.ar.newFlavorLat,img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",photos:[],sort:((ALL_FLAVORS&&ALL_FLAVORS.length)?Math.min.apply(null,ALL_FLAVORS.map(function(x){return x.sort||0;}))-1:1),active:true};
-    rpc("bub_upsert_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_row:nf}).then(function(){
-      toast(t("addedFlavor"));loadMenu().then(renderOwnerFlavors);
-    }).catch(function(){toast(t("addFail"));});
+    if(!DRAFT_F)DRAFT_F={id:"f"+Date.now().toString(36),ar:"",lat:"",img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",photos:[],sort:0,active:true};
+    renderOwnerFlavors();
+    var inp=document.querySelector("#opFlavors .op-row.draft [data-k=\"ar\"]");
+    if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();}
   });
   function renderOwnerBoxes(){
     var w=$("opBoxes");w.innerHTML="";
@@ -1664,20 +1671,21 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function renderOwnerCookies(){
     var w=$("opCookies");w.innerHTML="";
     if(!ALL_COOKIES)ALL_COOKIES=COOKIES.map(function(c,i){return {id:c.id,ar:c.n,lat:c.lat,descr:c.descr,img:c.img,variants:c.variants,sort:i+1,active:true};});
-    (ALL_COOKIES||[]).forEach(function(c){
-      var row=document.createElement("div");row.className="op-row"+(c.active?"":" off");
+    (DRAFT_C?[DRAFT_C].concat(ALL_COOKIES||[]):(ALL_COOKIES||[])).forEach(function(c){
+      var isDraft=(c===DRAFT_C);
+      var row=document.createElement("div");row.className="op-row"+(c.active?"":" off")+(isDraft?" draft":"");
       var vars=c.variants.map(function(v,i){
         return '<div class="op-var full"><div class="grow"><label>'+t("variant",{i:i+1})+'</label><input data-vn="'+i+'" value="'+esc(v.v)+'" placeholder="'+t("variantPh")+'"></div>'+
           '<div class="grow"><label>'+t("priceL")+'</label><input data-vp="'+i+'" type="number" min="0" step="50" value="'+v.p+'"></div>'+
           '<button class="op-btn danger" type="button" data-vdel="'+i+'">'+t("del")+'</button></div>';
       }).join("");
       row.innerHTML='<img class="op-thumb" src="'+esc(c.img)+'" alt="">'+
-        '<div class="op-fields">'+
-        '<div><label>'+t("nameAr")+'</label><input data-k="ar" value="'+esc(c.ar)+'"></div>'+
+        '<div class="op-fields">'+(isDraft?'<div class="draft-tag">'+t("draftNote")+'</div>':"")+
+        '<div><label>'+t("nameAr")+'</label><input data-k="ar" value="'+esc(c.ar)+'"'+(isDraft?' placeholder="'+t("newCookieAr")+'"':"")+'></div>'+
         '<div><label>'+t("nameEn")+'</label><input data-k="lat" value="'+esc(c.lat)+'" dir="ltr" style="text-align:right"></div>'+
         '<div class="full"><label>'+t("descrL")+'</label><input data-k="descr" value="'+esc(c.descr)+'"></div>'+
         vars+
-        '<div class="op-actions"><button class="op-btn ghost" type="button" data-act="vadd">'+t("addVariant")+'</button>'+
+        '<div class="op-actions">'+(isDraft?'<button class="op-btn danger" type="button" data-act="cancel">'+t("cancel")+'</button>':"")+'<button class="op-btn ghost" type="button" data-act="vadd">'+t("addVariant")+'</button>'+
         '<label class="op-tgl"><input type="checkbox" data-k="active" '+(c.active?"checked":"")+'> '+t("available")+'</label>'+
         '<button class="op-btn" type="button" data-act="save">'+t("save")+'</button>'+
         '<button class="op-btn ghost" type="button" data-act="photo">'+t("changePhoto")+'</button></div>'+
@@ -1704,13 +1712,18 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
           renderOwnerCookies();
         });
       });
+      var cancelBtn=row.querySelector('[data-act="cancel"]');
+      if(cancelBtn)cancelBtn.addEventListener("click",function(){DRAFT_C=null;renderOwnerCookies();});
       row.querySelector('[data-act="save"]').addEventListener("click",function(){
         c.ar=row.querySelector('[data-k="ar"]').value.trim();
+        if(isDraft&&!c.ar){toast(t("fillName"));row.querySelector('[data-k="ar"]').focus();return;}
+        if(isDraft)c.sort=((ALL_COOKIES&&ALL_COOKIES.length)?Math.min.apply(null,ALL_COOKIES.map(function(x){return x.sort||0;}))-1:1);
         c.lat=row.querySelector('[data-k="lat"]').value.trim();
         c.descr=row.querySelector('[data-k="descr"]').value.trim();
         c.active=row.querySelector('[data-k="active"]').checked;
         c.variants=readVars();
         rpc("bub_upsert_cookie",{p_project:"bubbles",p_code:OWNER_CODE,p_row:c}).then(function(){
+          if(isDraft)DRAFT_C=null;
           toast(t("saved"));loadMenu().then(renderOwnerCookies);
         }).catch(function(){toast(t("saveFail"));});
       });
@@ -1718,12 +1731,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     });
   }
   document.getElementById("addCookie").addEventListener("click",function(){
-    var id="c"+Date.now().toString(36);
-    var ms=(ALL_COOKIES&&ALL_COOKIES.length)?Math.min.apply(null,ALL_COOKIES.map(function(x){return x.sort||0;}))-1:1;
-    var nc={id:id,ar:T.ar.newCookieAr,lat:T.ar.newCookieLat,descr:"",img:"img/r-crumbl.webp",photos:[],variants:[{v:"",p:0}],sort:ms,active:true};
-    rpc("bub_upsert_cookie",{p_project:"bubbles",p_code:OWNER_CODE,p_row:nc}).then(function(){
-      toast(t("addedCookie"));loadMenu().then(renderOwnerCookies);
-    }).catch(function(){toast(t("addFail"));});
+    if(!DRAFT_C)DRAFT_C={id:"c"+Date.now().toString(36),ar:"",lat:"",descr:"",img:"img/r-crumbl.webp",photos:[],variants:[{v:"",p:0}],sort:0,active:true};
+    renderOwnerCookies();
+    var inp=document.querySelector("#opCookies .op-row.draft [data-k=\"ar\"]");
+    if(inp){inp.scrollIntoView({behavior:"smooth",block:"center"});inp.focus();}
   });
   function renderOwnerSettings(){
     $("setExtra").value=SETTINGS.extra_sauce_price||0;
