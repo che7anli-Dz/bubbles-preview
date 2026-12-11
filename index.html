@@ -260,8 +260,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap hrow">
     <a class="logo" href="#top"><span class="ln">BUBBLES</span><span class="ls">CHEESECAKE · BARAKI</span></a>
     <nav class="main">
+      <a href="#build">علبتك</a>
       <a href="#collection">المجموعة</a>
-      <a href="#build">اطلب دروك</a>
+      <a href="#cookies">الجهة المقرمشة</a>
       <a href="#craft">صناعتنا</a>
       <a href="#why">علاش حنا</a>
       <a href="#faq">الأسئلة</a>
@@ -329,6 +330,48 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
 <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
 
+<!-- BUILDER -->
+<section class="cream" id="build">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="tag">Your Box</span>
+      <h2>علبتك</h2>
+      <div class="rule"></div>
+      <p>اختار الحجم والأذواق والصوصات، عمّر معلوماتك، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
+    </div>
+    <div class="builder rv" id="builderCard">
+      <h3>1 — العلبة <span style="font-size:14px;color:var(--mutd)">(اختيارية — تقدر تطلب بلا علبة)</span></h3>
+      <div class="chips" id="sizeChips">
+        <button type="button" class="chip on" data-size="0">بلا علبة</button>
+        <button type="button" class="chip" data-size="6">6 حبات</button>
+        <button type="button" class="chip" data-size="9">9 حبات</button>
+        <button type="button" class="chip" data-size="12">12 حبة</button>
+      </div>
+      <div id="boxBlock" style="display:none">
+      <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اضغط على الحبة ولا اسحبها للعلبة)</span></h3>
+      <div class="fbgrid" id="flavChips"></div>
+      <div class="boxzone" id="boxZone">
+        <div class="bz-t">علبتك 🎀</div>
+        <div class="bz-h">اسحب الحبة وارميها هنا — ولا اضغط عليها برك</div>
+        <div class="slots" id="boxSlots"></div>
+      </div>
+      <p class="count-note" id="countNote"></p>
+      <h3>3 — الصوصات</h3>
+      <div class="chips" id="sauceChips"></div>
+      <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
+      </div>
+      <div id="boxesWrap" style="display:none">
+        <h3>علباتك في الطلبية</h3>
+        <div class="chips" id="boxesList"></div>
+      </div>
+      <div class="err" id="buildErr"></div>
+      <button class="order-btn" type="button" id="addBoxBtn" style="display:none;background:transparent;color:var(--burg);border:1.5px solid var(--burg);margin-bottom:12px">زيد علبة أخرى +</button>
+      <button class="order-btn" type="button" id="toInfoBtn">أكد الطلبية ←</button>
+      <p class="hint">معلوماتك تتطلب غير كي تأكد الطلبية.</p>
+    </div>
+  </div>
+</section>
+
 <!-- COLLECTION -->
 <section class="cream" id="collection">
   <div class="wrap">
@@ -371,6 +414,32 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   </div>
 </section>
 
+<!-- COOKIES -->
+<section class="cream" id="cookies" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="tag">Cookies</span>
+      <h2>الجهة المقرمشة</h2>
+      <div class="rule"></div>
+      <p>إلى جانب البابلز، كوكيز دوبل شوكولا يتصنع بالطلب — بلات، كيكة، ولا علبة كرانشي.</p>
+    </div>
+    <div class="grid">
+      <article class="pcard rv">
+        <div class="ph"><span class="badge">الأكثر طلباً</span><img src="img/r-cookies-cake.webp" alt="كيكة كوكيز دوبل شوكولا"></div>
+        <div class="bd"><h3>كيكة كوكيز دوبل شوكولا</h3><div class="latname">Cookies Cake</div><p>تكفي 4 أشخاص، الكتابة حسب الطلب — وكاينة نسخة عيد الميلاد.</p><div class="price">الثمن في الخاص</div><button class="ord" type="button" data-cookie="كيكة كوكيز دوبل شوكولا">اطلبها</button></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ph"><img src="img/r-cookies-plats.webp" alt="كوكيز بلات دوبل شوكولا"></div>
+        <div class="bd"><h3>كوكيز بلات دوبل شوكولا</h3><div class="latname">Cookies Plats</div><p>حشوة شوكولا وكريمة بندق — وكاين بالفستق.</p><div class="price">الثمن في الخاص</div><button class="ord" type="button" data-cookie="كوكيز بلات دوبل شوكولا">اطلبها</button></div>
+      </article>
+      <article class="pcard rv">
+        <div class="ph"><span class="badge">لأول مرة في الجزائر</span><img src="img/r-crunchy-box.webp" alt="علبة كرانشي كوكيز"></div>
+        <div class="bd"><h3>علبة كرانشي كوكيز</h3><div class="latname">Crunchy Box</div><p>قرمشة في علبة — تجربة جديدة عند زبوناتنا.</p><div class="price">الثمن في الخاص</div><button class="ord" type="button" data-cookie="علبة كرانشي كوكيز">اطلبها</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- CRAFT -->
 <div class="craft" id="craft">
   <video src="img/hero.mp4" poster="img/r-mix9.webp" autoplay muted loop playsinline></video>
@@ -381,48 +450,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     <p>كل حبة تتصنع بالطلب: تشيز كيك أبيض، دوّامة ذوق من فوق، وقاعدة بسكويت ذهبية — والصوص تزيدها كمال.</p>
   </div>
 </div>
-
-<!-- BUILDER -->
-<section class="cream" id="build">
-  <div class="wrap">
-    <div class="shead rv">
-      <span class="tag">Your Box</span>
-      <h2>اطلب دروك</h2>
-      <div class="rule"></div>
-      <p>اختار الحجم والأذواق والصوصات، عمّر معلوماتك، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
-    </div>
-    <div class="builder rv" id="builderCard">
-      <h3>1 — العلبة <span style="font-size:14px;color:var(--mutd)">(اختيارية — تقدر تطلب بلا علبة)</span></h3>
-      <div class="chips" id="sizeChips">
-        <button type="button" class="chip on" data-size="0">بلا علبة</button>
-        <button type="button" class="chip" data-size="6">6 حبات</button>
-        <button type="button" class="chip" data-size="9">9 حبات</button>
-        <button type="button" class="chip" data-size="12">12 حبة</button>
-      </div>
-      <div id="boxBlock" style="display:none">
-      <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اضغط على الحبة ولا اسحبها للعلبة)</span></h3>
-      <div class="fbgrid" id="flavChips"></div>
-      <div class="boxzone" id="boxZone">
-        <div class="bz-t">علبتك 🎀</div>
-        <div class="bz-h">اسحب الحبة وارميها هنا — ولا اضغط عليها برك</div>
-        <div class="slots" id="boxSlots"></div>
-      </div>
-      <p class="count-note" id="countNote"></p>
-      <h3>3 — الصوصات</h3>
-      <div class="chips" id="sauceChips"></div>
-      <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
-      </div>
-      <div id="boxesWrap" style="display:none">
-        <h3>علباتك في الطلبية</h3>
-        <div class="chips" id="boxesList"></div>
-      </div>
-      <div class="err" id="buildErr"></div>
-      <button class="order-btn" type="button" id="addBoxBtn" style="display:none;background:transparent;color:var(--burg);border:1.5px solid var(--burg);margin-bottom:12px">زيد علبة أخرى +</button>
-      <button class="order-btn" type="button" id="toInfoBtn">أكد الطلبية ←</button>
-      <p class="hint">معلوماتك تتطلب غير كي تأكد الطلبية.</p>
-    </div>
-  </div>
-</section>
 
 <!-- CUSTOMER INFO MODAL -->
 <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-label="معلومات الزبون">
@@ -458,32 +485,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     </form>
   </div>
 </div>
-
-<!-- COOKIES -->
-<section class="cream" id="cookies" style="padding-top:0">
-  <div class="wrap">
-    <div class="shead rv">
-      <span class="tag">Cookies</span>
-      <h2>الجهة المقرمشة</h2>
-      <div class="rule"></div>
-      <p>إلى جانب البابلز، كوكيز دوبل شوكولا يتصنع بالطلب — بلات، كيكة، ولا علبة كرانشي.</p>
-    </div>
-    <div class="grid">
-      <article class="pcard rv">
-        <div class="ph"><span class="badge">الأكثر طلباً</span><img src="img/r-cookies-cake.webp" alt="كيكة كوكيز دوبل شوكولا"></div>
-        <div class="bd"><h3>كيكة كوكيز دوبل شوكولا</h3><div class="latname">Cookies Cake</div><p>تكفي 4 أشخاص، الكتابة حسب الطلب — وكاينة نسخة عيد الميلاد.</p><div class="price">الثمن في الخاص</div><button class="ord" type="button" data-cookie="كيكة كوكيز دوبل شوكولا">اطلبها</button></div>
-      </article>
-      <article class="pcard rv">
-        <div class="ph"><img src="img/r-cookies-plats.webp" alt="كوكيز بلات دوبل شوكولا"></div>
-        <div class="bd"><h3>كوكيز بلات دوبل شوكولا</h3><div class="latname">Cookies Plats</div><p>حشوة شوكولا وكريمة بندق — وكاين بالفستق.</p><div class="price">الثمن في الخاص</div><button class="ord" type="button" data-cookie="كوكيز بلات دوبل شوكولا">اطلبها</button></div>
-      </article>
-      <article class="pcard rv">
-        <div class="ph"><span class="badge">لأول مرة في الجزائر</span><img src="img/r-crunchy-box.webp" alt="علبة كرانشي كوكيز"></div>
-        <div class="bd"><h3>علبة كرانشي كوكيز</h3><div class="latname">Crunchy Box</div><p>قرمشة في علبة — تجربة جديدة عند زبوناتنا.</p><div class="price">الثمن في الخاص</div><button class="ord" type="button" data-cookie="علبة كرانشي كوكيز">اطلبها</button></div>
-      </article>
-    </div>
-  </div>
-</section>
 
 <!-- WHY -->
 <section id="why">
