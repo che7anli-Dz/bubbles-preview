@@ -413,8 +413,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
       </div>
       <div class="err" id="buildErr"></div>
-      <button class="order-btn" type="button" id="toInfoBtn">كمّل الطلبية ←</button>
-      <p class="hint">معلوماتك تتطلب غير في الخطوة الأخيرة — بعد ما تكمّل اختيارك.</p>
+      <button class="order-btn" type="button" id="toInfoBtn">أكد الطلبية ←</button>
+      <p class="hint">معلوماتك تتطلب غير كي تأكد الطلبية.</p>
     </div>
   </div>
 </section>
@@ -581,7 +581,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
 <div class="cartbar" id="cartbar">
   <span class="ct" id="cartText"></span>
-  <button type="button" id="cartGo">كمّل الطلبية</button>
+  <button type="button" id="cartGo">أكد الطلبية</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -810,7 +810,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   render();
 
   /* pick buttons preselect flavor */
-  /* flavor card = full box of that flavor with its sauce, straight to customer info */
+  /* flavor card = full box of that flavor with its sauce, added to the cart — info frame only on «أكد الطلبية» */
   document.querySelectorAll("[data-pick]").forEach(function(a){
     a.addEventListener("click",function(e){
       e.preventDefault();
@@ -820,8 +820,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       FLAVORS.forEach(function(x){picks[x.n]=(x.n===f?9:0);});
       SAUCES.forEach(function(s){sauces[s]=(FLAVOR_SAUCE[f]||[]).indexOf(s)>-1;});
       document.querySelectorAll("#sauceChips .chip").forEach(function(ch){ch.classList.toggle("on",!!sauces[ch.dataset.s]);});
+      document.querySelectorAll("[data-pick]").forEach(function(x){x.classList.remove("added");x.textContent="اطلب علبة كاملة";});
+      a.classList.add("added");a.textContent="العلبة في السلة ✓";
       render();
-      openInfo();
+      if(window.gsap){gsap.fromTo(a,{scale:.94},{scale:1,duration:.4,ease:"bubblePop"});gsap.fromTo("#cartbar",{y:10},{y:0,duration:.4,ease:"silk"});}
     });
   });
 
