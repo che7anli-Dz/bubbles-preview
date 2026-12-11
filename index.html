@@ -371,7 +371,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <p>اختار الحجم والأذواق والصوصات، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
     </div>
     <div class="builder rv" id="builderCard">
-      <h3>1 — العلبة <span style="font-size:14px;color:var(--mutd)">(اختيارية — تقدر تطلب بلا علبة)</span></h3>
+      <h3>1 — العلبة</h3>
       <div class="chips" id="sizeChips"></div>
       <p class="sauce-note">طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀</p>
       <div id="boxBlock" style="display:none">
@@ -574,7 +574,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     {n:"كرانشي كوكيز",variants:[{v:"",p:800}]},
     {n:"كرامبل كوكيز",variants:[{v:"",p:350}]},
     {n:"كوكي باي",variants:[{v:"",p:600}]}];
-  var size=0, picks={}, sauces={}, cookies={}, boxes=[];
+  var size=5, picks={}, sauces={}, cookies={}, boxes=[];
   FLAVORS.forEach(function(f){picks[f.n]=0;});
   SAUCES.forEach(function(s){sauces[s]=false;});
   var cookieVar={};
@@ -608,7 +608,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   /* builder — flavor circles: tap or drag+throw into the box */
   var flavChips=$("flavChips");
   function addPick(f,fromEl){
-    if(size===0){flashBuildErr("اختار حجم العلبة أولاً — ولا اطلب الكوكيز بلا علبة");return false;}
+    if(size===0){flashBuildErr("اختار حجم العلبة أولاً");return false;}
     if(totalPicks()>=size){flashBuildErr("العلبة تعمرت — نحّي حبة من العلبة ولا كبّر الحجم");return false;}
     picks[f.n]++;render();
     if(window.gsap&&fromEl){
@@ -657,21 +657,18 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   });
   (function(){
     var wrap=$("sizeChips");
-    var opts=[{s:0,label:"بلا علبة",sub:"كوكيز برك"}];
+    var opts=[];
     Object.keys(BOXES).forEach(function(k){opts.push({s:+k,label:k+" حبات · "+BOXES[k].p+" دج",sub:"+ "+BOXES[k].s+" صوص"});});
     opts.forEach(function(o){
-      var b=document.createElement("button");b.type="button";b.className="chip"+(o.s===0?" on":"");b.dataset.size=o.s;
+      var b=document.createElement("button");b.type="button";b.className="chip"+(o.s===5?" on":"");b.dataset.size=o.s;
       b.innerHTML=o.label+'<span class="sub">'+o.sub+'</span>';
       b.addEventListener("click",function(){
         size=o.s;
         document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x===b);});
-        if(size===0){FLAVORS.forEach(function(f){picks[f.n]=0;});}
-        else{
-          while(totalPicks()>size){for(var k in picks){if(picks[k]>0&&totalPicks()>size)picks[k]--;}}
-          var cap=BOXES[size].s, kept=0;
-          SAUCES.forEach(function(x){if(sauces[x]){kept++;if(kept>cap)sauces[x]=false;}});
-          document.querySelectorAll("#sauceChips .chip").forEach(function(ch){ch.classList.toggle("on",!!sauces[ch.dataset.s]);});
-        }
+        while(totalPicks()>size){for(var k in picks){if(picks[k]>0&&totalPicks()>size)picks[k]--;}}
+        var cap=BOXES[size].s, kept=0;
+        SAUCES.forEach(function(x){if(sauces[x]){kept++;if(kept>cap)sauces[x]=false;}});
+        document.querySelectorAll("#sauceChips .chip").forEach(function(ch){ch.classList.toggle("on",!!sauces[ch.dataset.s]);});
         render();
       });
       wrap.appendChild(b);
@@ -711,7 +708,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
   /* customer info modal: opens only on «كمّل الطلبية» */
   function openInfo(){
-    if(size>0&&totalPicks()>0&&!currentComplete()){flashBuildErr("كمّل العلبة: اخترت "+totalPicks()+" من "+size+" حبات — ولا اختار «بلا علبة»");return;}
+    if(size>0&&totalPicks()>0&&!currentComplete()){flashBuildErr("كمّل العلبة: اخترت "+totalPicks()+" من "+size+" حبات");return;}
     if(currentComplete())commitCurrent();
     if(boxes.length===0&&cookieTotal()===0){flashBuildErr("اختار علبة ولا كوكيز أولاً، ومبعد أكد الطلبية");return;}
     render();
@@ -866,11 +863,11 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     FLAVORS.forEach(function(x){p[x.n]=picks[x.n];});
     SAUCES.forEach(function(x){s[x]=sauces[x];});
     boxes.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked,src:"builder"});
-    size=0;
+    size=5;
     FLAVORS.forEach(function(x){picks[x.n]=0;});
     SAUCES.forEach(function(x){sauces[x]=false;});
     $("extraSauce").checked=false;
-    document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x.dataset.size==="0");});
+    document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x.dataset.size==="5");});
     document.querySelectorAll("#sauceChips .chip").forEach(function(ch){ch.classList.remove("on");});
     return true;
   }
