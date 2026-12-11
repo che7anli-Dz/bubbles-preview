@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لمسات تشهية — Bubbles</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#3a0a14;--deep:#20050a;--cream:#f6ecdd;--paper:#fdfaf4;--gold:#c9a24b;--gold2:#e8c87a;--ink:#2a1210;--mutd:#664646}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:Amiri,serif;padding:26px 14px 60px}
+h1{text-align:center;font-size:26px;margin:0 0 6px}
+.sub{text-align:center;color:#d8c3a5;margin:0 0 26px;font-size:16px}
+.opt{max-width:520px;margin:0 auto 44px}
+.opt h2{font-size:20px;color:var(--gold2);margin:0 0 4px}
+.opt p{color:#d8c3a5;margin:0 0 12px;font-size:15px}
+.stage{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 14px 16px;overflow:hidden}
+.tag{color:#a37f2c;font-weight:800;letter-spacing:.14em;font-size:13px;text-align:center}
+.h2c{text-align:center;font-size:26px;color:var(--burg);margin:4px 0 6px}
+.lead{text-align:center;color:var(--mutd);margin:0 0 14px;font-size:16px}
+.cta{display:block;margin:14px auto 0;background:var(--gold);color:var(--deep);border:none;border-radius:30px;padding:11px 30px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
+/* 1 inside section */
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.trio figure{margin:0;text-align:center}
+.trio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:2px solid var(--gold)}
+.trio figcaption{font-weight:800;color:var(--burg);margin-top:5px;font-size:15px}
+/* 2 hero strip */
+.hero{background:linear-gradient(160deg,#3a0a14,#20050a);border-radius:12px;padding:20px 14px 16px;text-align:center;color:var(--cream)}
+.hero .t{font-size:27px;font-weight:800}
+.hero .t b{color:var(--gold2)}
+.hero .s{color:#e6d2ba;margin:6px 0 12px}
+.mq{overflow:hidden;border-radius:12px}
+.mq .track{display:flex;gap:10px;width:max-content;animation:mq 16s linear infinite}
+.mq img{width:150px;height:110px;object-fit:cover;border-radius:10px;border:2px solid var(--gold)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* 3 flip card */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border:1px solid #e3d3b8;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:10px;box-shadow:0 10px 22px rgba(58,10,20,.12)}
+.card .ph{position:relative;aspect-ratio:1;cursor:pointer}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.card .ph .open{opacity:0}
+.card.flipped .ph .open{opacity:1}
+.card .hint{position:absolute;bottom:8px;inset-inline:0;margin:auto;width:max-content;background:rgba(32,5,10,.85);color:var(--gold2);border:1px solid var(--gold);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:800;z-index:2}
+.card h3{margin:8px 0 2px;color:var(--burg);font-size:19px}
+.card .pr{color:#a37f2c;font-weight:800}
+/* 4 gallery */
+.gal{max-width:340px;margin:0 auto;background:var(--deep);border:1px solid var(--gold);outline:1px solid rgba(201,162,75,.4);outline-offset:5px;padding:16px;text-align:center}
+.gal .brand{font-family:serif;letter-spacing:.35em;color:var(--gold2);font-size:13px}
+.gal .t{color:var(--cream);font-size:22px;font-weight:800;margin:4px 0 10px}
+.gal .frame{border:1px solid var(--gold);padding:5px;background:#000}
+.gal .frame img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.gal .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.gal .nav{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:20px;cursor:pointer}
+.gal .cnt{color:var(--gold2);font-weight:800}
+.gal .dots{display:flex;gap:7px;justify-content:center;margin-top:8px}
+.gal .dots i{width:8px;height:8px;border-radius:50%;background:rgba(201,162,75,.35);cursor:pointer}
+.gal .dots i.on{background:var(--gold2)}
+</style></head>
+<body>
+<h1>لمسات تشهية — الحبة من الداخل</h1>
+<p class="sub">من ريلها: الحبة المقضومة تبين القلب المليان — هاذو 4 لمسات تطبق في الموقع</p>
+
+<div class="opt"><h2>1 — قسم «من الداخل»</h2><p>قسم جديد في الموقع: 3 حبات مقضومة بقلوبها + كلام يشهي + زر طلب.</p>
+<div class="stage">
+<div class="tag">TASTE THE HEART</div>
+<div class="h2c">قلبها مليان… شوفيه بعينيك</div>
+<p class="lead">كل حبة فيها قلب كريمي يذوب في الفم — فستق، توت، شوكولاتة… اختاري ذوقك وخلي الباقي علينا.</p>
+<div class="trio">
+<figure><img src="img-hq/open/open-pistachio.webp"><figcaption>قلب الفستق</figcaption></figure>
+<figure><img src="img-hq/open/open-berry.webp"><figcaption>قلب التوت</figcaption></figure>
+<figure><img src="img-hq/open/open-chocolate.webp"><figcaption>قلب الشوكولاتة</figcaption></figure>
+</div>
+<button class="cta" type="button">اطلبي علبتك</button>
+</div></div>
+
+<div class="opt"><h2>2 — شريط متحرك في الهيرو</h2><p>تحت عنوان الهيرو، شريط صور مقضومة يتحرك ببطء — أول ما تشوفو الزبونة.</p>
+<div class="stage"><div class="hero">
+<div class="t">حبات صغيرة… <b>فرحة كبيرة</b></div>
+<div class="s">تشيز كيك بابلز بـ18 ذوق — وقلبها مليان</div>
+<div class="mq"><div class="track">
+<img src="img-hq/open/open-pistachio.webp"><img src="img-hq/open/open-strawberry.webp"><img src="img-hq/open/open-berry.webp"><img src="img-hq/open/open-chocolate.webp">
+<img src="img-hq/open/open-pistachio.webp"><img src="img-hq/open/open-strawberry.webp"><img src="img-hq/open/open-berry.webp"><img src="img-hq/open/open-chocolate.webp">
+</div></div>
+<button class="cta" type="button">اطلبي الآن</button>
+</div></div></div>
+
+<div class="opt"><h2>3 — الكارتة تنقلب للداخل</h2><p>في المجموعة، الضغط على تصويرة النكهة يبدلها للحبة المقضومة — الزبونة تشوف القلب قبل ما تطلب. جرّب اضغط:</p>
+<div class="stage"><div class="cards">
+<div class="card"><div class="ph"><img src="img/bowl-pistachio.webp"><img class="open" src="img-hq/open/open-pistachio.webp"><span class="hint">شوفي قلبها 👆</span></div><h3>فستق</h3><div class="pr">علبة 5 · 800 دج</div></div>
+<div class="card"><div class="ph"><img src="img/bowl-strawberry.webp"><img class="open" src="img-hq/open/open-strawberry.webp"><span class="hint">شوفي قلبها 👆</span></div><h3>فراولة</h3><div class="pr">علبة 5 · 800 دج</div></div>
+</div></div></div>
+
+<div class="opt"><h2>4 — المعرض يبين الداخل</h2><p>في معرض تصاور النكهة، التصويرة الثانية هي المقضومة — تنقل بالأسهم:</p>
+<div class="stage"><div class="gal">
+<div class="brand">BUBBLES</div><div class="t">فستق</div>
+<div class="frame"><img id="galImg" src="img/bowl-pistachio.webp"></div>
+<div class="row"><button class="nav" id="galPrev" type="button">‹</button><span class="cnt" id="galCnt">1 / 2</span><button class="nav" id="galNext" type="button">›</button></div>
+<div class="dots" id="galDots"><i class="on"></i><i></i></div>
+</div></div></div>
+
+<script>
+document.querySelectorAll('.card .ph').forEach(function(ph){
+  ph.addEventListener('click',function(){ph.closest('.card').classList.toggle('flipped');});
+});
+var PH=['img/bowl-pistachio.webp','img-hq/open/open-pistachio.webp'],gi=0;
+function gshow(){
+  document.getElementById('galImg').src=PH[gi];
+  document.getElementById('galCnt').textContent=(gi+1)+' / 2';
+  document.querySelectorAll('#galDots i').forEach(function(d,j){d.classList.toggle('on',j===gi);});
+}
+document.getElementById('galNext').addEventListener('click',function(){gi=(gi+1)%2;gshow();});
+document.getElementById('galPrev').addEventListener('click',function(){gi=(gi+1)%2;gshow();});
+document.querySelectorAll('#galDots i').forEach(function(d,j){d.addEventListener('click',function(){gi=j;gshow();});});
+</script>
+</body></html>
