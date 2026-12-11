@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كارتات المجموعة بتصاور العلب — Bubbles</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#3d0a14;--burg3:#2a060d;--gold:#c9a24b;--gold2:#e3c07a;--cream:#f7f0e3;--paper:#fdfaf3;--ink:#33181c;--line:#d9c9ae}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--burg3);font-family:'Tajawal',sans-serif;color:var(--cream);padding:26px 14px 60px}
+h1{font-family:'Amiri',serif;text-align:center;font-size:30px}
+.sub{text-align:center;color:#e6d2ba;margin:8px auto 26px;max-width:520px;font-size:15px}
+.opt{max-width:430px;margin:0 auto 34px}
+.opt h2{font-family:'Amiri',serif;font-size:24px;color:var(--gold2);margin-bottom:4px}
+.opt p{color:#e6d2ba;font-size:14.5px;margin-bottom:12px}
+.stage{background:var(--cream);padding:18px 14px 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+h3{font-family:'Amiri',serif;color:var(--burg)}
+.lat{color:#a37f2c;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.price{font-weight:800;color:var(--burg);font-size:13.5px}
+/* 1 classic framed */
+.c1{background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(61,10,20,.08)}
+.c1 img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.c1 .bd{padding:13px 10px 15px;text-align:center}
+.c1 h3{font-size:19px}
+.c1 .price{margin-top:7px}
+.c1 button{margin-top:11px;background:var(--burg);color:var(--gold2);border:none;padding:9px 16px;font-family:inherit;font-weight:700;font-size:13px;width:100%}
+/* 2 gold double frame */
+.c2{background:var(--paper);border:1.5px solid var(--gold);padding:7px}
+.c2 .in{border:1px solid var(--line)}
+.c2 img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.c2 .bd{padding:12px 8px 14px;text-align:center}
+.c2 h3{font-size:19px}
+.c2 .price{margin-top:6px;color:#a37f2c}
+.c2 button{margin-top:10px;background:transparent;border:1.5px solid var(--burg);color:var(--burg);padding:8px 14px;font-family:inherit;font-weight:700;font-size:12.5px}
+/* 3 full photo overlay */
+.c3{position:relative;aspect-ratio:.8;overflow:hidden}
+.c3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c3 .sh{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(32,5,10,.85))}
+.c3 .bd{position:absolute;inset:auto 0 0 0;padding:14px 12px;text-align:center}
+.c3 h3{color:var(--cream);font-size:20px}
+.c3 .lat{color:var(--gold2)}
+.c3 .price{color:var(--gold2);margin-top:5px}
+.c3 button{margin-top:10px;background:var(--gold);color:var(--burg3);border:none;padding:9px 16px;font-family:inherit;font-weight:800;font-size:13px;width:100%}
+/* 4 minimal */
+.c4 img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.c4 .bd{padding:11px 2px 4px}
+.c4 h3{font-size:19px}
+.c4 .row{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.c4 .price{color:#a37f2c}
+.c4 button{background:none;border:none;color:var(--burg);font-family:inherit;font-weight:800;font-size:13px;padding:0;border-bottom:2px solid var(--gold)}
+</style>
+</head>
+<body>
+<h1>المجموعة بتصاور العلب</h1>
+<p class="sub">كل ذوق بتصويرة علبة كاملة كيما تصويرة الموهيتو اللي بعثتها — اختار شكل الإطار بالرقم.</p>
+
+<div class="opt" id="opt1">
+  <h2>1 — كارت كلاسيكية بإطار</h2>
+  <p>كارت بيضاء بإطار رقيق وظل خفيف، والزر غامق بعرض الكارت.</p>
+  <div class="stage"><div class="grid">
+    <div class="c1"><img src="img/bowl-strawberry.webp"><div class="bd"><h3>بابلز فراولة</h3><div class="lat">Strawberry Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+    <div class="c1"><img src="img/bowl-mojito.webp"><div class="bd"><h3>بابلز موهيتو</h3><div class="lat">Mojito Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+    <div class="c1"><img src="img/bowl-lotus.webp"><div class="bd"><h3>بابلز لوتس</h3><div class="lat">Lotus Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+    <div class="c1"><img src="img/bowl-blueberry.webp"><div class="bd"><h3>بابلز توت أزرق</h3><div class="lat">Blueberry Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+  </div></div>
+</div>
+
+<div class="opt" id="opt2">
+  <h2>2 — إطار ذهبي مزدوج</h2>
+  <p>إطار ذهبي برا وإطار رقيق داخل — شكل فاخر كيما إطارات الموقع.</p>
+  <div class="stage"><div class="grid">
+    <div class="c2"><div class="in"><img src="img/bowl-strawberry.webp"><div class="bd"><h3>بابلز فراولة</h3><div class="lat">Strawberry Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div></div>
+    <div class="c2"><div class="in"><img src="img/bowl-mojito.webp"><div class="bd"><h3>بابلز موهيتو</h3><div class="lat">Mojito Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div></div>
+    <div class="c2"><div class="in"><img src="img/bowl-lotus.webp"><div class="bd"><h3>بابلز لوتس</h3><div class="lat">Lotus Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div></div>
+    <div class="c2"><div class="in"><img src="img/bowl-blueberry.webp"><div class="bd"><h3>بابلز توت أزرق</h3><div class="lat">Blueberry Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div></div>
+  </div></div>
+</div>
+
+<div class="opt" id="opt3">
+  <h2>3 — تصويرة كاملة والاسم فوقها</h2>
+  <p>تصويرة العلبة تملا الكارت، والاسم والسعر فوقها لتحتا بتدرّج غامق.</p>
+  <div class="stage"><div class="grid">
+    <div class="c3"><img src="img/bowl-strawberry.webp"><div class="sh"></div><div class="bd"><h3>بابلز فراولة</h3><div class="lat">Strawberry Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+    <div class="c3"><img src="img/bowl-mojito.webp"><div class="sh"></div><div class="bd"><h3>بابلز موهيتو</h3><div class="lat">Mojito Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+    <div class="c3"><img src="img/bowl-lotus.webp"><div class="sh"></div><div class="bd"><h3>بابلز لوتس</h3><div class="lat">Lotus Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+    <div class="c3"><img src="img/bowl-blueberry.webp"><div class="sh"></div><div class="bd"><h3>بابلز توت أزرق</h3><div class="lat">Blueberry Bubbles</div><div class="price">علبة 10 حبات · 1500 دج</div><button>اطلب علبة كاملة</button></div></div>
+  </div></div>
+</div>
+
+<div class="opt" id="opt4">
+  <h2>4 — بسيطة بلا إطار</h2>
+  <p>تصويرة العلبة وكتبة تحتها برك، والسعر والزر في سطر واحد.</p>
+  <div class="stage"><div class="grid">
+    <div class="c4"><img src="img/bowl-strawberry.webp"><div class="bd"><h3>بابلز فراولة</h3><div class="lat">Strawberry Bubbles</div><div class="row"><span class="price">1500 دج</span><button>اطلب علبة كاملة</button></div></div></div>
+    <div class="c4"><img src="img/bowl-mojito.webp"><div class="bd"><h3>بابلز موهيتو</h3><div class="lat">Mojito Bubbles</div><div class="row"><span class="price">1500 دج</span><button>اطلب علبة كاملة</button></div></div></div>
+    <div class="c4"><img src="img/bowl-lotus.webp"><div class="bd"><h3>بابلز لوتس</h3><div class="lat">Lotus Bubbles</div><div class="row"><span class="price">1500 دج</span><button>اطلب علبة كاملة</button></div></div></div>
+    <div class="c4"><img src="img/bowl-blueberry.webp"><div class="bd"><h3>بابلز توت أزرق</h3><div class="lat">Blueberry Bubbles</div><div class="row"><span class="price">1500 دج</span><button>اطلب علبة كاملة</button></div></div></div>
+  </div></div>
+</div>
+
+</body>
+</html>
