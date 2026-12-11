@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bubbles 🎀 — تشيز كيك بابلز | براقي</title>
-<meta name="description" content="Cheesecake Bubbles وكوكيز دوبل شوكولا يتصنعو بالطلب في براقي — كوّن علبتك واطلب في إنستغرام.">
+<meta name="description" content="Cheesecake Bubbles وكوكيز دوبل شوكولا يتصنعو بالطلب في براقي — اطلب دروك واطلب في إنستغرام.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
@@ -250,14 +250,14 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     <a class="logo" href="#top"><span class="ln">BUBBLES</span><span class="ls">CHEESECAKE · BARAKI</span></a>
     <nav class="main">
       <a href="#collection">المجموعة</a>
-      <a href="#build">كوّن علبتك</a>
+      <a href="#build">اطلب دروك</a>
       <a href="#craft">صناعتنا</a>
       <a href="#why">علاش حنا</a>
       <a href="#faq">الأسئلة</a>
     </nav>
     <div class="hcta">
       <a class="igbtn" href="https://instagram.com/sweetts00" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-      <a class="pill-outline" href="#build">كوّن علبتك</a>
+      <a class="pill-outline" href="#build">اطلب دروك</a>
     </div>
   </div>
 </header>
@@ -272,7 +272,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         <p class="h-sub">تشيز كيك بابلز بدوّامات ملونة فوق قاعدة بسكويت ذهبية، مع صوصاتها — من مطبخنا في براقي لباب دارك.</p>
         <div class="h-btns">
           <a class="btn-o" href="#collection">اكتشف المجموعة ←</a>
-          <a class="btn-g" href="#build">كوّن علبتك</a>
+          <a class="btn-g" href="#build">اطلب دروك</a>
         </div>
       </div>
       <div class="h-visual">
@@ -287,7 +287,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         <p class="h-sub">دوّامة لوتس كريمية فوق تشيز كيك أبيض — الذوق اللي زبوناتنا يعاودو يطلبوه.</p>
         <div class="h-btns">
           <a class="btn-o" href="#collection">اكتشف المجموعة ←</a>
-          <a class="btn-g" href="#build">كوّن علبتك</a>
+          <a class="btn-g" href="#build">اطلب دروك</a>
         </div>
       </div>
       <div class="h-visual">
@@ -302,7 +302,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         <p class="h-sub">تكفي 4 أشخاص، والكتابة عليها حسب طلبك — لأول مرة في الجزائر علبة كرانشي كوكيز.</p>
         <div class="h-btns">
           <a class="btn-o" href="#collection">اكتشف المجموعة ←</a>
-          <a class="btn-g" href="#build">كوّن علبتك</a>
+          <a class="btn-g" href="#build">اطلب دروك</a>
         </div>
       </div>
       <div class="h-visual">
@@ -376,17 +376,19 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap">
     <div class="shead rv">
       <span class="tag">Your Box</span>
-      <h2>كوّن علبتك</h2>
+      <h2>اطلب دروك</h2>
       <div class="rule"></div>
       <p>اختار الحجم والأذواق والصوصات، عمّر معلوماتك، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
     </div>
     <div class="builder rv" id="builderCard">
-      <h3>1 — حجم العلبة</h3>
+      <h3>1 — العلبة <span style="font-size:14px;color:var(--mutd)">(اختيارية — تقدر تطلب بلا علبة)</span></h3>
       <div class="chips" id="sizeChips">
+        <button type="button" class="chip on" data-size="0">بلا علبة</button>
         <button type="button" class="chip" data-size="6">6 حبات</button>
-        <button type="button" class="chip on" data-size="9">9 حبات</button>
+        <button type="button" class="chip" data-size="9">9 حبات</button>
         <button type="button" class="chip" data-size="12">12 حبة</button>
       </div>
+      <div id="boxBlock" style="display:none">
       <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اضغط على الحبة ولا اسحبها للعلبة)</span></h3>
       <div class="fbgrid" id="flavChips"></div>
       <div class="boxzone" id="boxZone">
@@ -398,7 +400,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <h3>3 — الصوصات</h3>
       <div class="chips" id="sauceChips"></div>
       <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
-      <h3>4 — معلومات الطلبية</h3>
+      </div>
+      <h3 id="infoStep">2 — معلومات الطلبية</h3>
       <form id="orderForm" novalidate>
         <div class="frow">
           <div><label for="fName">الاسم</label><input id="fName" type="text" placeholder="اسمك" autocomplete="name"></div>
@@ -466,7 +469,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="wrow rv"><span class="no">01</span><div><h3>يتصنع بالطلب</h3><p>ما كاش مخزون قديم — علبتك تتصنع كي تطلبها، والتحضير عادة من يوم ليومين.</p></div></div>
       <div class="wrow rv"><span class="no">02</span><div><h3>أذواق حقيقية</h3><p>ستة أذواق بدوّاماتهم الخاصة وصوصات تزيد الطعم — كل ذوق عندو حبته.</p></div></div>
       <div class="wrow rv"><span class="no">03</span><div><h3>التوصيل متوفر</h3><p>نوصلوك لباب الدار — أسعار التوصيل عند شركة التوصيل.</p></div></div>
-      <div class="wrow rv"><span class="no">04</span><div><h3>طلب ساهل</h3><p>كوّن علبتك هنا، والطلبية تروح لإنستغرام في ضغطة وحدة.</p></div></div>
+      <div class="wrow rv"><span class="no">04</span><div><h3>طلب ساهل</h3><p>اطلب دروك هنا، والطلبية تروح لإنستغرام في ضغطة وحدة.</p></div></div>
     </div>
     <div class="pathbox rv" id="pathbox">
       <svg viewBox="0 0 400 300" width="100%" height="auto" aria-hidden="true">
@@ -519,7 +522,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="faq-item rv"><button class="faq-q" type="button">كيفاش نعرف الثمن؟<span class="pl">+</span></button><div class="faq-a"><p>الأثمان تتأكد في الخاص على إنستغرام — ابعثلنا علبتك من هنا ونردولك بالثمن والتوصيل.</p></div></div>
       <div class="faq-item rv"><button class="faq-q" type="button">شحال ياخذ التحضير؟<span class="pl">+</span></button><div class="faq-a"><p>عادة من يوم ليومين، خاطر كلش يتصنع بالطلب. اختار تاريخ التوصيل في الطلبية وخلي الباقي علينا.</p></div></div>
       <div class="faq-item rv"><button class="faq-q" type="button">التوصيل كيفاش يتحسب؟<span class="pl">+</span></button><div class="faq-a"><p>التوصيل متوفر لباب الدار، وأسعارو عند شركة التوصيل حسب البلدية — تتأكد معاك في الخاص.</p></div></div>
-      <div class="faq-item rv"><button class="faq-q" type="button">نقدر نبدل ذوق في العلبة؟<span class="pl">+</span></button><div class="faq-a"><p>أكيد — كوّن علبتك بالأذواق اللي تحب، وكل حبة تتحسب في الحجم اللي اخترتو.</p></div></div>
+      <div class="faq-item rv"><button class="faq-q" type="button">نقدر نبدل ذوق في العلبة؟<span class="pl">+</span></button><div class="faq-a"><p>أكيد — اطلب دروك بالأذواق اللي تحب، وكل حبة تتحسب في الحجم اللي اخترتو.</p></div></div>
     </div>
   </div>
 </section>
@@ -533,7 +536,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="rule"></div>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="no">1</div><h3>كوّن علبتك</h3><p>اختار الحجم والأذواق والصوصات من هنا.</p></div>
+      <div class="step rv"><div class="no">1</div><h3>اطلب دروك</h3><p>اختار الحجم والأذواق والصوصات من هنا.</p></div>
       <div class="step rv"><div class="no">2</div><h3>ابعث الطلبية</h3><p>ضغطة وحدة توصلك لإنستغرام والطلبية واجدة.</p></div>
       <div class="step rv"><div class="no">3</div><h3>استلم وذوق</h3><p>نحضروها بالطلب وتوصلك لباب الدار.</p></div>
     </div>
@@ -548,7 +551,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     <div class="flinks">
       <a href="https://instagram.com/sweetts00" target="_blank" rel="noopener">إنستغرام @sweetts00</a>
       <a href="https://tiktok.com/@sweettss00" target="_blank" rel="noopener">تيك توك @sweettss00</a>
-      <a href="#build">كوّن علبتك</a>
+      <a href="#build">اطلب دروك</a>
     </div>
   </div>
 </footer>
@@ -570,7 +573,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   var FLAVORS=[{n:"ميكس",lat:"Mix",img:"img/bite-mix.webp"},{n:"لوتس",lat:"Lotus",img:"img/bite-lotus.webp"},{n:"أوريو",lat:"Oreo",img:"img/bite-oreo.webp"},{n:"شوكولاتة",lat:"Chocolat",img:"img/bite-choco.webp"},{n:"جوز الهند",lat:"Coconut",img:"img/bite-coconut.webp"},{n:"بوينو",lat:"Bueno",img:"img/bite-bueno.webp"}];
   var SAUCES=["صوص شوكولاتة","صوص مانجو","صوص فراولة","صوص كراميل","صوص لوتس"];
   var COOKIES=[{n:"كيكة كوكيز دوبل شوكولا"},{n:"كوكيز بلات دوبل شوكولا"},{n:"علبة كرانشي كوكيز"}];
-  var size=9, picks={}, sauces={}, cookies={};
+  var size=0, picks={}, sauces={}, cookies={};
   FLAVORS.forEach(function(f){picks[f.n]=0;});
   SAUCES.forEach(function(s){sauces[s]=false;});
   COOKIES.forEach(function(c){cookies[c.n]=0;});
@@ -604,6 +607,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   /* builder — flavor circles: tap or drag+throw into the box */
   var flavChips=$("flavChips");
   function addPick(f,fromEl){
+    if(size===0){flashErr("اختار حجم العلبة أولاً — ولا اطلب الكوكيز بلا علبة");return false;}
     if(totalPicks()>=size){flashErr("العلبة تعمرت — نحّي حبة من العلبة ولا كبّر الحجم");return false;}
     picks[f.n]++;render();
     if(window.gsap&&fromEl){
@@ -675,7 +679,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     b.addEventListener("click",function(){
       size=parseInt(b.dataset.size,10);
       document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x===b);});
-      while(totalPicks()>size){for(var k in picks){if(picks[k]>0&&totalPicks()>size)picks[k]--;}}
+      if(size===0){FLAVORS.forEach(function(f){picks[f.n]=0;});}
+      else{while(totalPicks()>size){for(var k in picks){if(picks[k]>0&&totalPicks()>size)picks[k]--;}}}
       render();
     });
   });
@@ -741,6 +746,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       slots.appendChild(d);
     }
     var t=totalPicks(), ct=cookieTotal();
+    $("boxBlock").style.display=size>0?"":"none";
+    $("infoStep").textContent=(size>0?"4":"2")+" — معلومات الطلبية";
     $("countNote").textContent="اخترت "+t+" من "+size+" حبات"+(t<size?" — زيد "+(size-t)+" باش تكمل العلبة":" — العلبة كاملة 🎀");
     document.querySelectorAll("[data-cookie-qty]").forEach(function(qc){
       var n=cookies[qc.dataset.cookieQty];
@@ -756,8 +763,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var bar=$("cartbar");
     if(t>0||ct>0){
       bar.classList.add("show");
-      var txt="علبتك: <b>"+t+"/"+size+"</b> حبات";
-      if(ct>0)txt+=" + كوكيز <b>×"+ct+"</b>";
+      var txt;
+      if(size>0){txt="علبتك: <b>"+t+"/"+size+"</b> حبات";if(ct>0)txt+=" + كوكيز <b>×"+ct+"</b>";}
+      else txt="طلبتك: كوكيز <b>×"+ct+"</b>";
       $("cartText").innerHTML=txt;
     }
     else bar.classList.remove("show");
@@ -768,7 +776,12 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   document.querySelectorAll("[data-pick]").forEach(function(a){
     a.addEventListener("click",function(){
       var f=a.dataset.pick;
-      if(picks[f]===0&&totalPicks()<size){picks[f]=1;render();}
+      if(size===0){
+        size=9;
+        document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x.dataset.size==="9");});
+      }
+      if(picks[f]===0&&totalPicks()<size){picks[f]=1;}
+      render();
     });
   });
 
