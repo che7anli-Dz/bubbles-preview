@@ -62,7 +62,8 @@ nav.main a:hover{opacity:1;color:var(--gold2)}
 .hcta{display:flex;align-items:center;gap:10px}
 .pill-outline{border:1px solid var(--gold);color:var(--cream);padding:9px 20px;font-size:13.5px;font-weight:700;letter-spacing:.04em;transition:.3s;background:transparent;white-space:nowrap}
 .pill-outline:hover{background:var(--gold);color:var(--burg3)}
-.igbtn{width:40px;height:40px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font-size:17px}
+.igbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);border-radius:30px;padding:8px 15px;color:var(--gold2);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.igbtn svg{width:17px;height:17px;flex:none}
 .langsw{display:flex;border:1px solid var(--line)}
 .langsw button{background:transparent;border:none;color:var(--cream);font-family:inherit;font-weight:700;font-size:12.5px;padding:9px 10px;cursor:pointer;opacity:.75}
 .langsw button.on{background:var(--gold);color:var(--burg3);opacity:1}
@@ -97,7 +98,7 @@ html[dir="ltr"] body{font-family:'Inter',system-ui,sans-serif}
 .h-float{position:absolute;border-radius:50%;object-fit:cover;border:2px solid rgba(201,162,75,.5);box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:3}
 .hf1{width:84px;height:84px;top:16%;left:6%}
 .hf2{width:62px;height:62px;bottom:20%;left:14%}
-@media(max-width:860px){.slide{grid-template-columns:1fr;padding-top:110px}.h-visual{width:min(340px,84vw);margin-top:8px}.hf1{width:60px;height:60px;top:9%;left:3%}.hf2{display:none}.pill-outline{padding:8px 14px;font-size:12.5px}.igbtn{width:36px;height:36px}}
+@media(max-width:860px){.slide{grid-template-columns:1fr;padding-top:110px}.h-visual{width:min(340px,84vw);margin-top:8px}.hf1{width:60px;height:60px;top:9%;left:3%}.hf2{display:none}.pill-outline{padding:8px 14px;font-size:12.5px}.igbtn{padding:6px 11px;font-size:13px}.igbtn svg{width:15px;height:15px}}
 
 /* marquee */
 .marquee{border-block:1px solid var(--line);background:var(--burg3);overflow:hidden;padding:13px 0}
@@ -408,7 +409,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <a href="#faq"><span data-i18n="navFaq">الأسئلة</span></a>
     </nav>
     <div class="hcta">
-      <a class="igbtn" href="https://instagram.com/sweetts00" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+      <a class="igbtn" href="https://instagram.com/sweetts00" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg><span data-i18n="igLabel">إنستغرام</span></a>
       <div class="langsw" role="group" aria-label="Language"><button type="button" data-lang="ar" class="on">عربي</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
       <a class="pill-outline" href="#build"><span data-i18n="orderNow">اطلب الآن</span></a>
     </div>
@@ -750,7 +751,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     errCompleteBox:"أكمل العلبة: اخترت {t} من {s} حبات",errChooseFirst:"اختر علبة أو كوكيز أولاً، ثم أكّد الطلب",
     errChooseToSend:"اختر علبة أو كوكيز لإرسال الطلب",errName:"املأ الاسم لنعرف لمن الطلب",errPhone:"رقم الهاتف غير صحيح — تحقق منه",errDate:"اختر تاريخ التوصيل",
     cartBoxes:"علبك: <b>{n}</b>",cartBuilding:"علبة قيد التكوين: <b>{t}/{s}</b>",cartCookies:"كوكيز <b>×{n}</b>",
-    sumTitle:"طلب Bubbles 🎀",sumBox:"علبة {i} ({s} حبات): {parts} — {sauces}{extra} — {p} دج",sumNoSauce:"بدون صلصة",sumExtra:" + صلصة إضافية",
+    igLabel:"إنستغرام",sumTitle:"طلب Bubbles 🎀",sumBox:"علبة {i} ({s} حبات): {parts} — {sauces}{extra} — {p} دج",sumNoSauce:"بدون صلصة",sumExtra:" + صلصة إضافية",
     sumTotal:"المجموع: {p} دج (التوصيل وحدو)",sumName:"الاسم: {v}",sumPhone:"الهاتف: {v}",sumDate:"تاريخ التوصيل: {v}",sumOcc:"المناسبة: {v}",sumNote:"ملاحظة: {v}",
     mixBox:"علبة مختلطة {s}",boxOf:"علبة {f} {s}",removeBox:"إزالة العلبة",addBite:"أضف حبة {f}",removeBite:"اضغط لإزالة حبة {f}",
     ownerTitle:"👑 لوحة المالكة",codeHint:"أدخلي رمز المالكة لتعديل القائمة والأسعار والصور.",codeGo:"دخول",cancel:"إلغاء",
@@ -808,7 +809,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     errCompleteBox:"Complétez la boîte : {t} sur {s} pièces choisies",errChooseFirst:"Choisissez d'abord une boîte ou des cookies, puis confirmez",
     errChooseToSend:"Choisissez une boîte ou des cookies pour envoyer la commande",errName:"Remplissez le nom pour savoir à qui est la commande",errPhone:"Numéro de téléphone incorrect — vérifiez-le",errDate:"Choisissez la date de livraison",
     cartBoxes:"Vos boîtes : <b>{n}</b>",cartBuilding:"Boîte en cours : <b>{t}/{s}</b>",cartCookies:"Cookies <b>×{n}</b>",
-    sumTitle:"Commande Bubbles 🎀",sumBox:"Boîte {i} ({s} pièces) : {parts} — {sauces}{extra} — {p} DA",sumNoSauce:"sans sauce",sumExtra:" + sauce supplémentaire",
+    igLabel:"Instagram",sumTitle:"Commande Bubbles 🎀",sumBox:"Boîte {i} ({s} pièces) : {parts} — {sauces}{extra} — {p} DA",sumNoSauce:"sans sauce",sumExtra:" + sauce supplémentaire",
     sumTotal:"Total : {p} DA (livraison en sus)",sumName:"Nom : {v}",sumPhone:"Téléphone : {v}",sumDate:"Date de livraison : {v}",sumOcc:"Occasion : {v}",sumNote:"Note : {v}",
     mixBox:"Boîte mixte {s}",boxOf:"Boîte {f} {s}",removeBox:"Retirer la boîte",addBite:"Ajouter une pièce {f}",removeBite:"Toucher pour retirer une pièce {f}",
     ownerTitle:"👑 Espace propriétaire",codeHint:"Entrez le code propriétaire pour modifier le menu, les prix et les photos.",codeGo:"Entrer",cancel:"Annuler",
@@ -866,7 +867,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     errCompleteBox:"Complete the box: you picked {t} of {s} pieces",errChooseFirst:"Choose a box or cookies first, then confirm the order",
     errChooseToSend:"Choose a box or cookies to send the order",errName:"Fill in the name so we know whose order it is",errPhone:"Phone number is not valid — please check it",errDate:"Choose the delivery date",
     cartBoxes:"Your boxes: <b>{n}</b>",cartBuilding:"Box in progress: <b>{t}/{s}</b>",cartCookies:"Cookies <b>×{n}</b>",
-    sumTitle:"Bubbles order 🎀",sumBox:"Box {i} ({s} pieces): {parts} — {sauces}{extra} — {p} DZD",sumNoSauce:"no sauce",sumExtra:" + extra sauce",
+    igLabel:"Instagram",sumTitle:"Bubbles order 🎀",sumBox:"Box {i} ({s} pieces): {parts} — {sauces}{extra} — {p} DZD",sumNoSauce:"no sauce",sumExtra:" + extra sauce",
     sumTotal:"Total: {p} DZD (delivery separate)",sumName:"Name: {v}",sumPhone:"Phone: {v}",sumDate:"Delivery date: {v}",sumOcc:"Occasion: {v}",sumNote:"Note: {v}",
     mixBox:"Mixed box {s}",boxOf:"{f} box {s}",removeBox:"Remove box",addBite:"Add a {f} piece",removeBite:"Tap to remove a {f} piece",
     ownerTitle:"👑 Owner panel",codeHint:"Enter the owner code to edit the menu, prices and photos.",codeGo:"Enter",cancel:"Cancel",
