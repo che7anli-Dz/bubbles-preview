@@ -392,6 +392,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <p>اختار الحجم والأذواق والصوصات، عمّر معلوماتك، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
     </div>
     <div class="builder rv" id="builderCard">
+      <div id="boxesWrap" style="display:none">
+        <h3>علباتك في الطلبية</h3>
+        <div class="chips" id="boxesList"></div>
+      </div>
       <h3>1 — العلبة <span style="font-size:14px;color:var(--mutd)">(اختيارية — تقدر تطلب بلا علبة)</span></h3>
       <div class="chips" id="sizeChips">
         <button type="button" class="chip on" data-size="0">بلا علبة</button>
@@ -413,6 +417,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
       </div>
       <div class="err" id="buildErr"></div>
+      <button class="order-btn" type="button" id="addBoxBtn" style="display:none;background:transparent;color:var(--burg);border:1.5px solid var(--burg);margin-bottom:12px">زيد علبة أخرى +</button>
       <button class="order-btn" type="button" id="toInfoBtn">أكد الطلبية ←</button>
       <p class="hint">معلوماتك تتطلب غير كي تأكد الطلبية.</p>
     </div>
@@ -597,7 +602,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   var SAUCES=["صوص شوكولاتة","صوص مانجو","صوص فراولة","صوص كراميل","صوص لوتس","صوص جوز الهند","صوص بوينو"];
   var FLAVOR_SAUCE={"لوتس":["صوص لوتس"],"ميكس":["صوص شوكولاتة","صوص مانجو","صوص فراولة"],"شوكولاتة":["صوص شوكولاتة"],"أوريو":["صوص شوكولاتة"],"جوز الهند":["صوص جوز الهند"],"بوينو":["صوص بوينو"]};
   var COOKIES=[{n:"كيكة كوكيز دوبل شوكولا"},{n:"كوكيز بلات دوبل شوكولا"},{n:"علبة كرانشي كوكيز"}];
-  var size=0, picks={}, sauces={}, cookies={};
+  var size=0, picks={}, sauces={}, cookies={}, boxes=[];
   FLAVORS.forEach(function(f){picks[f.n]=0;});
   SAUCES.forEach(function(s){sauces[s]=false;});
   COOKIES.forEach(function(c){cookies[c.n]=0;});
@@ -734,8 +739,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
   /* customer info modal: opens only on «كمّل الطلبية» */
   function openInfo(){
-    if(size>0&&totalPicks()>0&&totalPicks()<size){flashBuildErr("كمّل العلبة: اخترت "+totalPicks()+" من "+size+" حبات — ولا اختار «بلا علبة»");return;}
-    if(totalPicks()===0&&cookieTotal()===0){flashBuildErr("اختار علبة ولا كوكيز أولاً، ومبعد كمّل الطلبية");return;}
+    if(size>0&&totalPicks()>0&&!currentComplete()){flashBuildErr("كمّل العلبة: اخترت "+totalPicks()+" من "+size+" حبات — ولا اختار «بلا علبة»");return;}
+    if(currentComplete())commitCurrent();
+    if(boxes.length===0&&cookieTotal()===0){flashBuildErr("اختار علبة ولا كوكيز أولاً، ومبعد أكد الطلبية");return;}
     render();
     $("infoModal").classList.add("show");document.body.classList.add("lock");
   }
@@ -744,16 +750,22 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   $("cartGo").addEventListener("click",openInfo);
   document.querySelectorAll("[data-close]").forEach(function(el){el.addEventListener("click",closeInfo);});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeInfo();});
+  function boxLine(b,i){
+    var parts=FLAVORS.filter(function(f){return b.picks[f.n]>0;}).map(function(f){return f.n+" ×"+b.picks[f.n];});
+    var ss=SAUCES.filter(function(s){return b.sauces[s];});
+    return "علبة "+(i+1)+" ("+b.size+" حبات): "+parts.join("، ")+" — "+(ss.length?ss.join("، "):"بلا صوص")+(b.extra?" + صوص إضافية":"");
+  }
   function summaryText(){
-    var parts=FLAVORS.filter(function(f){return picks[f.n]>0;}).map(function(f){return f.n+" ×"+picks[f.n];});
-    var ss=SAUCES.filter(function(s){return sauces[s];});
     var ck=COOKIES.filter(function(c){return cookies[c.n]>0;}).map(function(c){return c.n+" ×"+cookies[c.n];});
     var lines=["طلبية Bubbles 🎀"];
-    if(totalPicks()>0){
-      lines.push("الحجم: "+size+" حبات");
-      lines.push("الأذواق: "+parts.join("، "));
-      lines.push("الصوصات: "+(ss.length?ss.join("، "):"بلا صوص")+($("extraSauce").checked?" + صوص إضافية":""));
+    var all=boxes.slice();
+    if(currentComplete()){
+      var p={},s={};
+      FLAVORS.forEach(function(x){p[x.n]=picks[x.n];});
+      SAUCES.forEach(function(x){s[x]=sauces[x];});
+      all.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked});
     }
+    all.forEach(function(b,i){lines.push(boxLine(b,i));});
     if(ck.length)lines.push("الكوكيز: "+ck.join("، "));
     if($("fName").value.trim())lines.push("الاسم: "+$("fName").value.trim());
     if($("fPhone").value.trim())lines.push("التيليفون: "+$("fPhone").value.trim());
@@ -796,13 +808,35 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       b.textContent=n>0?("تزادت في الطلبية ×"+n+" — زيد وحدة"):"اطلبها";
       b.classList.toggle("added",n>0);
     });
+    document.querySelectorAll("[data-box-qty]").forEach(function(qc){
+      var n=flavorBoxCount(qc.dataset.boxQty);
+      qc.querySelector(".qv").textContent=n;
+      qc.classList.toggle("show",n>0);
+    });
+    document.querySelectorAll("[data-pick]").forEach(function(a){
+      var n=flavorBoxCount(a.dataset.pick);
+      a.textContent=n>0?("تزادت ×"+n+" علبة — زيد وحدة"):"اطلب علبة كاملة";
+      a.classList.toggle("added",n>0);
+    });
+    var bw=$("boxesWrap"), bl=$("boxesList");
+    bw.style.display=boxes.length?"":"none";
+    bl.innerHTML="";
+    boxes.forEach(function(b,i){
+      var chip=document.createElement("span");chip.className="chip on";
+      chip.innerHTML=boxLabel(b)+' <button type="button" aria-label="نحي العلبة" style="background:none;border:none;color:var(--gold2);font-size:16px;font-weight:800;padding:0 2px">×</button>';
+      chip.querySelector("button").addEventListener("click",function(){boxes.splice(i,1);render();});
+      bl.appendChild(chip);
+    });
+    $("addBoxBtn").style.display=currentComplete()?"":"none";
     $("summary").textContent=summaryText();
     var bar=$("cartbar");
-    if(t>0||ct>0){
+    var nb=boxes.length+(currentComplete()?1:0);
+    if(nb>0||t>0||ct>0){
       bar.classList.add("show");
-      var txt;
-      if(size>0){txt="علبتك: <b>"+t+"/"+size+"</b> حبات";if(ct>0)txt+=" + كوكيز <b>×"+ct+"</b>";}
-      else txt="طلبتك: كوكيز <b>×"+ct+"</b>";
+      var txt="";
+      if(nb>0)txt="علباتك: <b>"+nb+"</b>";
+      else if(t>0)txt="علبة قيد التكوين: <b>"+t+"/"+size+"</b>";
+      if(ct>0)txt+=(txt?" + ":"طلبتك: ")+"كوكيز <b>×"+ct+"</b>";
       $("cartText").innerHTML=txt;
     }
     else bar.classList.remove("show");
@@ -810,29 +844,62 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   render();
 
   /* pick buttons preselect flavor */
-  /* flavor card = full box of that flavor with its sauce, added to the cart — info frame only on «أكد الطلبية» */
+  /* boxes: the order can hold several boxes; flavor cards add full boxes with a qty control */
+  function currentComplete(){return size>0&&totalPicks()===size;}
+  function boxLabel(b){
+    var fl=FLAVORS.filter(function(f){return b.picks[f.n]>0;});
+    if(fl.length===1)return "علبة "+fl[0].n+" "+b.size;
+    return "علبة ميكس "+b.size;
+  }
+  function flavorBoxCount(f){
+    return boxes.filter(function(b){return b.size===9&&b.picks[f]===9;}).length;
+  }
+  function addFlavorBox(f){
+    var p={},s={};
+    FLAVORS.forEach(function(x){p[x.n]=(x.n===f?9:0);});
+    SAUCES.forEach(function(x){s[x]=(FLAVOR_SAUCE[f]||[]).indexOf(x)>-1;});
+    boxes.push({size:9,picks:p,sauces:s,extra:false});
+  }
+  function removeFlavorBox(f){
+    for(var i=boxes.length-1;i>=0;i--){if(boxes[i].size===9&&boxes[i].picks[f]===9){boxes.splice(i,1);return;}}
+  }
+  function commitCurrent(){
+    if(!currentComplete())return false;
+    var p={},s={};
+    FLAVORS.forEach(function(x){p[x.n]=picks[x.n];});
+    SAUCES.forEach(function(x){s[x]=sauces[x];});
+    boxes.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked});
+    size=0;
+    FLAVORS.forEach(function(x){picks[x.n]=0;});
+    SAUCES.forEach(function(x){sauces[x]=false;});
+    $("extraSauce").checked=false;
+    document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x.dataset.size==="0");});
+    document.querySelectorAll("#sauceChips .chip").forEach(function(ch){ch.classList.remove("on");});
+    return true;
+  }
   document.querySelectorAll("[data-pick]").forEach(function(a){
+    var f=a.dataset.pick;
+    var qc=document.createElement("div");qc.className="cqty";qc.dataset.boxQty=f;
+    qc.innerHTML='<button type="button" class="qb" data-dec aria-label="نقص علبة">−</button><span class="qv">0</span><button type="button" class="qb" data-inc aria-label="زيد علبة">+</button>';
+    qc.querySelector("[data-inc]").addEventListener("click",function(){addFlavorBox(f);render();});
+    qc.querySelector("[data-dec]").addEventListener("click",function(){removeFlavorBox(f);render();});
+    a.parentNode.insertBefore(qc,a.nextSibling);
     a.addEventListener("click",function(e){
       e.preventDefault();
-      var f=a.dataset.pick;
-      size=9;
-      document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x.dataset.size==="9");});
-      FLAVORS.forEach(function(x){picks[x.n]=(x.n===f?9:0);});
-      SAUCES.forEach(function(s){sauces[s]=(FLAVOR_SAUCE[f]||[]).indexOf(s)>-1;});
-      document.querySelectorAll("#sauceChips .chip").forEach(function(ch){ch.classList.toggle("on",!!sauces[ch.dataset.s]);});
-      document.querySelectorAll("[data-pick]").forEach(function(x){x.classList.remove("added");x.textContent="اطلب علبة كاملة";});
-      a.classList.add("added");a.textContent="العلبة في السلة ✓";
-      render();
+      addFlavorBox(f);render();
       if(window.gsap){gsap.fromTo(a,{scale:.94},{scale:1,duration:.4,ease:"bubblePop"});gsap.fromTo("#cartbar",{y:10},{y:0,duration:.4,ease:"silk"});}
     });
+  });
+  $("addBoxBtn").addEventListener("click",function(){
+    if(commitCurrent()){render();if(window.gsap)gsap.fromTo("#cartbar",{y:10},{y:0,duration:.4,ease:"silk"});}
   });
 
   /* order */
   $("orderForm").addEventListener("submit",function(e){
     e.preventDefault();
     var phone=$("fPhone").value.replace(/[\s-]/g,"");
-    if(totalPicks()>0&&totalPicks()<size){flashErr("كمّل العلبة: اخترت "+totalPicks()+" من "+size+" حبات — ولا نحي الحبات واطلب الكوكيز وحدو");return;}
-    if(totalPicks()===0&&cookieTotal()===0){flashErr("اختار حبات ولا كوكيز باش تبعث الطلبية");return;}
+    if(currentComplete())commitCurrent();
+    if(boxes.length===0&&cookieTotal()===0){flashErr("اختار علبة ولا كوكيز باش تبعث الطلبية");return;}
     if(!$("fName").value.trim()){flashErr("عمّر الاسم باش نعرفو لمن الطلبية");return;}
     if(!/^(\+213|0)(5|6|7)[0-9]{8}$/.test(phone)){flashErr("رقم التيليفون ماشي صحيح — تأكد منو");return;}
     if(!$("fDate").value){flashErr("اختار تاريخ التوصيل");return;}
