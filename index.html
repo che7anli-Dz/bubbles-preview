@@ -690,6 +690,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     </div>
     <div class="op-sec" id="sec-cookies">
       <p class="op-note"><span data-i18n="opCookiesNote">منتجات الكوكيز: الأسعار حسب النوع، الوصف، والتصويرة بالضغط عليها.</span></p>
+      <button class="op-add" id="addCookie" type="button"><span data-i18n="addCookie">+ زيد منتج كوكيز</span></button>
       <div id="opCookies"></div>
     </div>
     <div class="op-sec" id="sec-settings">
@@ -763,7 +764,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     ownerTitle:"👑 لوحة المالكة",codeHint:"أدخلي رمز المالكة لتعديل القائمة والأسعار والصور.",codeGo:"دخول",cancel:"إلغاء",
     tabFlavors:"النكهات",tabBoxes:"العلب والأسعار",tabCookies:"الكوكيز",tabSettings:"الإعدادات",
     opFlavorsNote:"لكل نكهة: غيّري الاسم، أخفيها عند نفادها، أو غيّري صورة العلبة بالضغط عليها. تظهر التعديلات في الموقع مباشرة بعد الحفظ.",
-    addFlavor:"+ إضافة نكهة جديدة",opBoxesNote:"سعر كل علبة وعدد الصلصات المرافقة لها.",
+    addFlavor:"+ إضافة نكهة جديدة",addCookie:"+ إضافة منتج كوكيز",addedCookie:"تمت إضافة المنتج — عدّليه ثم احفظي",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"سعر كل علبة وعدد الصلصات المرافقة لها.",
     opCookiesNote:"منتجات الكوكيز: الأسعار حسب النوع، والوصف، والصورة بالضغط عليها.",opSettingsNote:"إعدادات عامة للموقع.",
     setExtraL:"سعر الصلصة الإضافية (دج) — 0 = بدون زيادة",setIgL:"حساب إنستغرام (بدون @)",setNoteL:"ملاحظة التوصيل",setSave:"حفظ الإعدادات",
     nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية",available:"متوفر في الموقع",save:"حفظ",changeBowl:"تغيير صورة العلبة",changeBite:"تغيير صورة الحبة",delFlavor:"حذف النكهة",nPhotos:"{n} تصاور",photosLabel:"التصاور (حتى 5 — الأولى هي الرئيسية)",addPhoto:"زيد تصويرة",mainPhoto:"رئيسية",
@@ -821,7 +822,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     ownerTitle:"👑 Espace propriétaire",codeHint:"Entrez le code propriétaire pour modifier le menu, les prix et les photos.",codeGo:"Entrer",cancel:"Annuler",
     tabFlavors:"Parfums",tabBoxes:"Boîtes et prix",tabCookies:"Cookies",tabSettings:"Réglages",
     opFlavorsNote:"Pour chaque parfum : changez le nom, masquez-le en cas de rupture, ou changez la photo de la boîte en la touchant. Les changements apparaissent sur le site dès l'enregistrement.",
-    addFlavor:"+ Ajouter un parfum",opBoxesNote:"Le prix de chaque boîte et le nombre de sauces incluses.",
+    addFlavor:"+ Ajouter un parfum",addCookie:"+ Ajouter un produit cookie",addedCookie:"Produit ajouté — modifiez-le puis enregistrez",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"Le prix de chaque boîte et le nombre de sauces incluses.",
     opCookiesNote:"Produits cookies : prix par type, description, et photo en la touchant.",opSettingsNote:"Réglages généraux du site.",
     setExtraL:"Prix de la sauce supplémentaire (DA) — 0 = sans supplément",setIgL:"Compte Instagram (sans @)",setNoteL:"Note de livraison",setSave:"Enregistrer les réglages",
     nameAr:"Nom en arabe",nameEn:"Nom en anglais",available:"Visible sur le site",save:"Enregistrer",changeBowl:"Changer la photo de la boîte",changeBite:"Changer la photo de la bouchée",delFlavor:"Supprimer le parfum",nPhotos:"{n} photos",photosLabel:"Photos (5 max — la première est la principale)",addPhoto:"Ajouter une photo",mainPhoto:"Principale",
@@ -879,7 +880,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     ownerTitle:"👑 Owner panel",codeHint:"Enter the owner code to edit the menu, prices and photos.",codeGo:"Enter",cancel:"Cancel",
     tabFlavors:"Flavors",tabBoxes:"Boxes & prices",tabCookies:"Cookies",tabSettings:"Settings",
     opFlavorsNote:"For each flavor: change the name, hide it when sold out, or change the box photo by tapping it. Changes appear on the site right after saving.",
-    addFlavor:"+ Add a new flavor",opBoxesNote:"The price of each box and how many sauces come with it.",
+    addFlavor:"+ Add a new flavor",addCookie:"+ Add a cookie product",addedCookie:"Product added — edit it, then save",newCookieAr:"منتج جديد",newCookieLat:"New Product",opBoxesNote:"The price of each box and how many sauces come with it.",
     opCookiesNote:"Cookie products: prices per type, description, and photo by tapping it.",opSettingsNote:"General site settings.",
     setExtraL:"Extra sauce price (DZD) — 0 = no extra charge",setIgL:"Instagram account (without @)",setNoteL:"Delivery note",setSave:"Save settings",
     nameAr:"Name in Arabic",nameEn:"Name in English",available:"Visible on the site",save:"Save",changeBowl:"Change box photo",changeBite:"Change bite photo",delFlavor:"Delete flavor",nPhotos:"{n} photos",photosLabel:"Photos (up to 5 — first is the main one)",addPhoto:"Add photo",mainPhoto:"Main",
@@ -1636,7 +1637,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
   $("addFlavor").addEventListener("click",function(){
     var id="f"+Date.now().toString(36);
-    var nf={id:id,ar:T.ar.newFlavorAr,lat:T.ar.newFlavorLat,img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",photos:[],sort:(ALL_FLAVORS?ALL_FLAVORS.length:0)+1,active:true};
+    var nf={id:id,ar:T.ar.newFlavorAr,lat:T.ar.newFlavorLat,img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",photos:[],sort:((ALL_FLAVORS&&ALL_FLAVORS.length)?Math.min.apply(null,ALL_FLAVORS.map(function(x){return x.sort||0;}))-1:1),active:true};
     rpc("bub_upsert_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_row:nf}).then(function(){
       toast(t("addedFlavor"));loadMenu().then(renderOwnerFlavors);
     }).catch(function(){toast(t("addFail"));});
@@ -1716,6 +1717,14 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       w.appendChild(row);
     });
   }
+  document.getElementById("addCookie").addEventListener("click",function(){
+    var id="c"+Date.now().toString(36);
+    var ms=(ALL_COOKIES&&ALL_COOKIES.length)?Math.min.apply(null,ALL_COOKIES.map(function(x){return x.sort||0;}))-1:1;
+    var nc={id:id,ar:T.ar.newCookieAr,lat:T.ar.newCookieLat,descr:"",img:"img/cookie-crumbl.webp",photos:[],variants:[{v:"",p:0}],sort:ms,active:true};
+    rpc("bub_upsert_cookie",{p_project:"bubbles",p_code:OWNER_CODE,p_row:nc}).then(function(){
+      toast(t("addedCookie"));loadMenu().then(renderOwnerCookies);
+    }).catch(function(){toast(t("addFail"));});
+  });
   function renderOwnerSettings(){
     $("setExtra").value=SETTINGS.extra_sauce_price||0;
     $("setIg").value=SETTINGS.instagram||"sweetts00";
