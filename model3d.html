@@ -10,7 +10,7 @@ h1{font-size:19px;margin-bottom:4px}p{color:#cdb9a6;font-size:13px;margin-bottom
 <div class="stage" id="stage"></div>
 <button class="replay" id="replay">عاود الطيحة ↻</button>
 <div class="note">الموديل مبني من شكل حبتها الحقيقي (أسطوانة قصيرة) + تصويرة الدوامة من الريل تاعها. خفيف ويخدم في التيليفون بلا اشتراك.</div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 var stage=document.getElementById('stage');
 var W=stage.clientWidth,H=stage.clientHeight;
@@ -36,9 +36,12 @@ function makeBite(topImg){
   body.castShadow=true;g.add(body);
   var base=new THREE.Mesh(new THREE.CylinderGeometry(.99,.99,.14,48),new THREE.MeshStandardMaterial({color:0xc98d4e,roughness:.75}));
   base.position.y=-.42;base.castShadow=true;g.add(base);
-  var dome=new THREE.Mesh(new THREE.SphereGeometry(1,48,20,0,Math.PI*2,0,Math.PI/2.6),
+  var disc=new THREE.Mesh(new THREE.CircleGeometry(1.001,48),
+    new THREE.MeshPhysicalMaterial({map:topTex,roughness:.28,clearcoat:.75}));
+  disc.rotation.x=-Math.PI/2;disc.position.y=.365;g.add(disc);
+  var rim2=new THREE.Mesh(new THREE.TorusGeometry(.97,.045,12,48),
     new THREE.MeshPhysicalMaterial({map:topTex,roughness:.3,clearcoat:.7}));
-  dome.scale.y=.32;dome.position.y=.36;dome.castShadow=true;g.add(dome);
+  rim2.rotation.x=Math.PI/2;rim2.position.y=.35;g.add(rim2);
   return g;
 }
 var tops=['img/top-lemon.webp','img/top-strawberry.webp','img/top-oreo.webp','img/top-caramel.webp'];
@@ -48,9 +51,9 @@ function drop(){
   for(var i=0;i<10;i++){
     var g=makeBite(tops[i%tops.length]);
     var s=.62+Math.random()*.34;g.scale.set(s,s,s);
-    g.position.set(Math.random()*8-4,7+i*1.5,Math.random()*2.4-1.2);
+    g.position.set(Math.random()*8-4,3.5+i*0.9,Math.random()*2.4-1.2);
     scene.add(g);
-    bites.push({g:g,s:s,vy:0,vx:(Math.random()*.05-.025),rx:(Math.random()*.06-.03),rz:(Math.random()*.06-.03),ry:Math.random()*.08});
+    bites.push({g:g,s:s,vy:0,vx:(Math.random()*.05-.025),rx:(Math.random()*.03-.015),rz:(Math.random()*.03-.015),ry:Math.random()*.05});
   }
 }
 var last=performance.now();
@@ -63,7 +66,7 @@ function step(now){
     if(b.g.position.y<rest){b.g.position.y=rest;b.vy*=-.62;b.rx*=.85;b.rz*=.85;
       b.g.scale.set(b.s*1.1,b.s*.84,b.s*1.1);
       (function(bb){setTimeout(function(){bb.g.scale.set(bb.s,bb.s,bb.s);},90);})(b);
-      if(Math.abs(b.vy)<.5){b.vy=0;b.rx*=.9;b.rz*=.9;b.g.rotation.x*=.92;b.g.rotation.z*=.92;}}
+      if(Math.abs(b.vy)<.5){b.vy=0;b.rx*=.8;b.rz*=.8;b.g.rotation.x+=(Math.round(b.g.rotation.x/(Math.PI*2))*Math.PI*2-b.g.rotation.x)*.12;b.g.rotation.z+=(Math.round(b.g.rotation.z/(Math.PI*2))*Math.PI*2-b.g.rotation.z)*.12;}}
     if(b.g.position.x>5.6||b.g.position.x<-5.6)b.vx*=-1;
   });
   renderer.render(scene,cam);
