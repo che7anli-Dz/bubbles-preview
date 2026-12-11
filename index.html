@@ -48,6 +48,8 @@ header.scrolled{background:rgba(32,5,10,.92);backdrop-filter:blur(10px);border-b
 .brandlock .bln{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;letter-spacing:.2em;color:var(--burg)}
 .brandlock .bls{font-size:9px;letter-spacing:.3em;color:#a37f2c;margin-top:3px}
 .brandlock.center{justify-content:center}
+.ready-steps{margin:10px 0 12px;padding-inline-start:22px;color:var(--burg);font-size:14.5px;line-height:1.9;font-weight:500}
+#readyText{width:100%;background:#fff;border:1.5px solid #d8c39a;border-radius:10px;padding:11px 12px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);resize:none}
 .op-top .brandlock .bln{color:var(--cream)}
 .op-top .brandlock .bls{color:var(--gold2)}
 .logo .ln{font-family:'Playfair Display',serif;font-weight:700;font-size:23px;letter-spacing:.22em;color:var(--cream)}
@@ -608,6 +610,24 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   </div>
 </div>
 
+<div class="cmodal" id="readyModal" role="dialog" aria-label="Order ready">
+  <div class="cbox" style="max-width:480px">
+    <div class="brandlock center" style="margin-bottom:8px"><span class="lchip"><img src="img/logo-profile.webp" alt="Bubbles"></span><span><span class="bln">BUBBLES</span><div class="bls">CHEESECAKE · BARAKI</div></span></div>
+    <h3 style="text-align:center"><span data-i18n="readyTitle">طلبك جاهز 🎀</span></h3>
+    <ol class="ready-steps">
+      <li><span data-i18n="readyS1">انسخ الطلب بالزر الذهبي</span></li>
+      <li><span data-i18n="readyS2">افتح محادثة Bubbles في إنستغرام</span></li>
+      <li><span data-i18n="readyS3">الصق الطلب في المحادثة واضغط إرسال — وسيصلك التأكيد هناك</span></li>
+    </ol>
+    <textarea id="readyText" readonly rows="7"></textarea>
+    <div class="err" id="copyMsg" style="color:#2e7d32"></div>
+    <button class="op-btn" id="copyBtn" type="button" style="width:100%;margin-top:6px"><span data-i18n="copyOrder">نسخ الطلب</span></button>
+    <a class="op-btn" id="openDmBtn" href="https://ig.me/m/sweetts00" target="_blank" rel="noopener" style="width:100%;margin-top:8px;background:var(--burg);color:var(--cream);text-decoration:none"><span data-i18n="openDm">افتح محادثة Bubbles في إنستغرام</span></a>
+    <button class="op-btn ghost" id="readyClose" type="button" style="width:100%;margin-top:8px"><span data-i18n="closeWord">إغلاق</span></button>
+    <p style="font-size:12.5px;color:#8a6a4a;text-align:center;margin-top:8px"><span data-i18n="copyManual">إذا لم يُنسخ، اضغط مطوّلاً على النص وانسخه يدوياً</span></p>
+  </div>
+</div>
+
 <div class="opanel" id="ownerPanel" role="dialog" aria-label="لوحة المالكة">
   <div class="op-head">
     <div class="brandlock"><span class="lchip"><img src="img/logo-profile.webp" alt="Bubbles"></span><span><span class="bln">BUBBLES</span><div class="bls">CHEESECAKE · BARAKI</div></span></div>
@@ -714,7 +734,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     saved:"تم الحفظ ✓ — تحدّث الموقع",saveFail:"فشل الحفظ — حاولي مرة أخرى",deleted:"تم الحذف ✓",delFail:"فشل الحذف — حاولي مرة أخرى",
     delConfirm:"حذف نكهة {f} نهائياً؟",addedFlavor:"أُضيفت نكهة جديدة — غيّري اسمها وصورتها",addFail:"فشلت الإضافة — حاولي مرة أخرى",
     uploading:"جارٍ رفع الصورة…",uploaded:"رُفعت الصورة — اضغطي حفظ لتثبيتها",uploadFail:"فشل الرفع — حاولي مرة أخرى",
-    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor"
+    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor",
+    readyTitle:"طلبك جاهز 🎀",readyS1:"انسخ الطلب بالزر الذهبي",readyS2:"افتح محادثة Bubbles في إنستغرام",readyS3:"الصق الطلب في المحادثة واضغط إرسال — وسيصلك التأكيد هناك",
+    copyOrder:"نسخ الطلب",copiedOk:"تم النسخ ✓ الصقه في المحادثة",openDm:"افتح محادثة Bubbles في إنستغرام",closeWord:"إغلاق",copyManual:"إذا لم يُنسخ، اضغط مطوّلاً على النص وانسخه يدوياً"
   },
   fr:{
     orderNow:"Commander",navCollection:"Collection",navHow:"Comment commander",navBox:"Votre boîte",navCookies:"Cookies",navWhy:"Pourquoi nous",navFaq:"Questions",
@@ -769,7 +791,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     saved:"Enregistré ✓ — site mis à jour",saveFail:"Échec de l'enregistrement — réessayez",deleted:"Supprimé ✓",delFail:"Échec de la suppression — réessayez",
     delConfirm:"Supprimer définitivement le parfum {f} ?",addedFlavor:"Parfum ajouté — changez son nom et sa photo",addFail:"Échec de l'ajout — réessayez",
     uploading:"Envoi de la photo…",uploaded:"Photo envoyée — touchez Enregistrer pour confirmer",uploadFail:"Échec de l'envoi — réessayez",
-    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor"
+    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor",
+    readyTitle:"Votre commande est prête 🎀",readyS1:"Copiez la commande avec le bouton doré",readyS2:"Ouvrez la conversation Bubbles sur Instagram",readyS3:"Collez la commande dans la conversation et envoyez — la confirmation arrivera là-bas",
+    copyOrder:"Copier la commande",copiedOk:"Copié ✓ collez-le dans la conversation",openDm:"Ouvrir la conversation Bubbles sur Instagram",closeWord:"Fermer",copyManual:"Si la copie échoue, touchez longuement le texte pour le copier manuellement"
   },
   en:{
     orderNow:"Order now",navCollection:"Collection",navHow:"How to order",navBox:"Your box",navCookies:"Cookies",navWhy:"Why us",navFaq:"Questions",
@@ -824,7 +848,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     saved:"Saved ✓ — site updated",saveFail:"Save failed — try again",deleted:"Deleted ✓",delFail:"Delete failed — try again",
     delConfirm:"Delete the {f} flavor permanently?",addedFlavor:"New flavor added — change its name and photo",addFail:"Add failed — try again",
     uploading:"Uploading photo…",uploaded:"Photo uploaded — tap Save to confirm",uploadFail:"Upload failed — try again",
-    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor"
+    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor",
+    readyTitle:"Your order is ready 🎀",readyS1:"Copy the order with the gold button",readyS2:"Open the Bubbles conversation on Instagram",readyS3:"Paste the order in the conversation and send — confirmation will come there",
+    copyOrder:"Copy the order",copiedOk:"Copied ✓ paste it in the conversation",openDm:"Open the Bubbles conversation on Instagram",closeWord:"Close",copyManual:"If copying fails, long-press the text to copy it manually"
   }};
   var SAUCE_NAMES={
     "صوص شوكولاتة":{fr:"Sauce chocolat",en:"Chocolate sauce"},"صوص فراولة":{fr:"Sauce fraise",en:"Strawberry sauce"},
@@ -1238,8 +1264,32 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     if(!$("fName").value.trim()){flashErr(t("errName"));return;}
     if(!/^(\+213|0)(5|6|7)[0-9]{8}$/.test(phone)){flashErr(t("errPhone"));return;}
     if(!$("fDate").value){flashErr(t("errDate"));return;}
-    var url="https://ig.me/m/sweetts00?text="+encodeURIComponent(summaryText());
-    window.open(url,"_blank");
+    openReady();
+  });
+
+  function copyOrderText(){
+    var ta=$("readyText");
+    function done(){$("copyMsg").textContent=t("copiedOk");}
+    function fallback(){
+      ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+      try{if(document.execCommand("copy"))done();}catch(e){}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ta.value).then(done).catch(fallback);
+    }else fallback();
+  }
+  function openReady(){
+    $("readyText").value=summaryText();
+    $("copyMsg").textContent="";
+    $("infoModal").classList.remove("show");
+    $("readyModal").classList.add("show");
+    document.body.style.overflow="hidden";
+    copyOrderText();
+  }
+  $("copyBtn").addEventListener("click",copyOrderText);
+  $("readyClose").addEventListener("click",function(){
+    $("readyModal").classList.remove("show");
+    document.body.style.overflow="";
   });
 
   /* FAQ */
