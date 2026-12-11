@@ -1720,7 +1720,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   document.getElementById("addCookie").addEventListener("click",function(){
     var id="c"+Date.now().toString(36);
     var ms=(ALL_COOKIES&&ALL_COOKIES.length)?Math.min.apply(null,ALL_COOKIES.map(function(x){return x.sort||0;}))-1:1;
-    var nc={id:id,ar:T.ar.newCookieAr,lat:T.ar.newCookieLat,descr:"",img:"img/cookie-crumbl.webp",photos:[],variants:[{v:"",p:0}],sort:ms,active:true};
+    var nc={id:id,ar:T.ar.newCookieAr,lat:T.ar.newCookieLat,descr:"",img:"img/r-crumbl.webp",photos:[],variants:[{v:"",p:0}],sort:ms,active:true};
     rpc("bub_upsert_cookie",{p_project:"bubbles",p_code:OWNER_CODE,p_row:nc}).then(function(){
       toast(t("addedCookie"));loadMenu().then(renderOwnerCookies);
     }).catch(function(){toast(t("addFail"));});
