@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختيارات شكل العلبة — Bubbles</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#3a0a14;--deep:#20050a;--cream:#f6ecdd;--paper:#fdfaf4;--gold:#c9a24b;--gold2:#e8c87a;--ink:#2a1210;--mutd:#664646;--teal:#2e8b8b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:Amiri,serif;padding:26px 14px 60px}
+h1{text-align:center;font-size:26px;margin:0 0 6px}
+.sub{text-align:center;color:#d8c3a5;margin:0 0 26px;font-size:16px}
+.opt{max-width:520px;margin:0 auto 44px}
+.opt h2{font-size:20px;color:var(--gold2);margin:0 0 4px}
+.opt p{color:#d8c3a5;margin:0 0 12px;font-size:15px}
+.stage{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 14px 16px;position:relative;overflow:hidden}
+.strip{display:flex;gap:16px;justify-content:center;margin-bottom:16px}
+.fl{text-align:center;cursor:pointer;background:none;border:none;font-family:inherit}
+.fl .nm{font-weight:700;font-size:16px;color:var(--burg);margin-top:5px}
+.boxlbl{text-align:center;font-size:19px;font-weight:700;color:var(--burg);margin:4px 0 10px}
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cnt{text-align:center;color:var(--mutd);font-weight:700;margin-top:10px}
+.reset{display:block;margin:12px auto 0;background:none;border:1px solid var(--gold);color:var(--burg);border-radius:20px;padding:5px 16px;font-family:inherit;font-weight:700;cursor:pointer}
+.fly{position:fixed;z-index:99;pointer-events:none;border-radius:50%;object-fit:cover}
+/* 1: 3D */
+.c3d{width:96px;height:96px;display:block}
+.s3d{width:62px;height:62px}
+.slot3d{width:64px;height:64px;border-radius:50%;border:2px dashed #c9b48a;background:#f3e8d2;display:grid;place-items:center;overflow:hidden}
+/* 2: 2.5D depth */
+.b25{width:92px;height:92px;border-radius:50%;position:relative;overflow:hidden;border:3px solid var(--gold);box-shadow:0 14px 26px rgba(58,10,20,.35),inset 0 -10px 18px rgba(0,0,0,.25)}
+.b25 img{width:100%;height:100%;object-fit:cover;display:block}
+.b25::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);border-radius:50%}
+.slot25{width:62px;height:62px;border-radius:50%;background:#efe3cb;box-shadow:inset 0 6px 12px rgba(90,60,20,.35),inset 0 -4px 8px rgba(255,255,255,.7);display:grid;place-items:center;overflow:hidden}
+.slot25 img{width:100%;height:100%;object-fit:cover}
+/* 3: gift box */
+.gift{max-width:340px;margin:0 auto;background:linear-gradient(160deg,#35a3a3,#1f6f6f);border-radius:10px;padding:14px 12px 16px;position:relative;box-shadow:0 18px 34px rgba(20,60,60,.4)}
+.gift::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;transform:translateX(-50%);background:linear-gradient(90deg,#b98f35,#e8c87a,#b98f35);opacity:.9}
+.gift .inner{position:relative;background:#fdf6e9;border-radius:8px;padding:12px 8px}
+.gift .slots{gap:8px}
+.slotG{width:58px;height:58px;border-radius:10px;background:#fff;border:1.5px solid #e3d3b8;box-shadow:inset 0 3px 7px rgba(120,90,40,.18);display:grid;place-items:center;overflow:hidden}
+.slotG img{width:100%;height:100%;object-fit:cover}
+.bG{width:92px;height:92px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 10px 20px rgba(58,10,20,.3)}
+.bG img{width:100%;height:100%;object-fit:cover;display:block}
+/* 4: floating cards */
+.fcard{width:104px;background:#fff;border:1px solid #e8dcc2;border-radius:16px;padding:10px 8px 8px;box-shadow:0 16px 30px rgba(58,10,20,.22);transition:transform .25s;cursor:pointer}
+.fcard img{width:78px;height:78px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;border:2px solid var(--gold)}
+.tray{max-width:350px;margin:0 auto;background:linear-gradient(180deg,#fffdf8,#f6ecdd);border:1px solid #e3d3b8;border-radius:16px;padding:14px 10px;box-shadow:0 14px 28px rgba(58,10,20,.18)}
+.slotT{width:60px;height:60px;border-radius:50%;border:2px solid #e3d3b8;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 4px 10px rgba(58,10,20,.12)}
+.slotT img{width:100%;height:100%;object-fit:cover}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .35s}
+</style></head>
+<body>
+<h1>اختيارات شكل العلبة والنكهات</h1>
+<p class="sub">اضغط على أي نكهة في كل اختيار تشوف الحبة تطير للعلبة</p>
+
+<div class="opt"><h2>1 — ثلاثي الأبعاد الحقيقي (3D)</h2><p>الحبات مجسمة تدور ببطء، والحبة المختارة تهبط في العلبة كنموذج 3D.</p>
+<div class="stage" data-demo="3d">
+<div class="strip">
+<button class="fl" data-f="strawberry"><canvas class="c3d" data-tex="#e5486c"></canvas><div class="nm">فراولة</div></button>
+<button class="fl" data-f="blueberry"><canvas class="c3d" data-tex="#7a5fd0"></canvas><div class="nm">توت أزرق</div></button>
+<button class="fl" data-f="raspberry"><canvas class="c3d" data-tex="#e06ba8"></canvas><div class="nm">توت العليق</div></button>
+</div>
+<div class="boxlbl">🎀 علبتك</div>
+<div class="slots"></div>
+<div class="cnt"></div>
+<button class="reset" type="button">عاود من الأول</button>
+</div></div>
+
+<div class="opt"><h2>2 — عمق واقعي (لمعة وظل)</h2><p>نفس التصاور الحقيقية بصح بلمعة ضوئية وظل عميق، وخانات العلبة محفورة كيما صحن.</p>
+<div class="stage" data-demo="25">
+<div class="strip">
+<button class="fl" data-f="strawberry"><span class="b25"><img src="img/bite-strawberry.webp"></span><div class="nm">فراولة</div></button>
+<button class="fl" data-f="blueberry"><span class="b25"><img src="img/bite-blueberry.webp"></span><div class="nm">توت أزرق</div></button>
+<button class="fl" data-f="raspberry"><span class="b25"><img src="img/bite-raspberry.webp"></span><div class="nm">توت العليق</div></button>
+</div>
+<div class="boxlbl">🎀 علبتك</div>
+<div class="slots"></div>
+<div class="cnt"></div>
+<button class="reset" type="button">عاود من الأول</button>
+</div></div>
+
+<div class="opt"><h2>3 — علبة الهدية الحقيقية</h2><p>العلبة تولي علبة هدية خضراء بشريط ذهبي كيما علبها، والحبات يهبطو في خاناتها.</p>
+<div class="stage" data-demo="gift">
+<div class="strip">
+<button class="fl" data-f="strawberry"><span class="bG"><img src="img/bite-strawberry.webp"></span><div class="nm">فراولة</div></button>
+<button class="fl" data-f="blueberry"><span class="bG"><img src="img/bite-blueberry.webp"></span><div class="nm">توت أزرق</div></button>
+<button class="fl" data-f="raspberry"><span class="bG"><img src="img/bite-raspberry.webp"></span><div class="nm">توت العليق</div></button>
+</div>
+<div class="gift"><div class="inner"><div class="boxlbl">🎀 علبتك</div><div class="slots"></div></div></div>
+<div class="cnt"></div>
+<button class="reset" type="button">عاود من الأول</button>
+</div></div>
+
+<div class="opt"><h2>4 — بطاقات عائمة</h2><p>النكهات في بطاقات بيضاء عائمة بظل، والعلبة صينية زجاجية — مظهر عصري نظيف.</p>
+<div class="stage" data-demo="cards">
+<div class="strip">
+<button class="fl fcard" data-f="strawberry"><img src="img/bite-strawberry.webp"><div class="nm">فراولة</div></button>
+<button class="fl fcard" data-f="blueberry"><img src="img/bite-blueberry.webp"><div class="nm">توت أزرق</div></button>
+<button class="fl fcard" data-f="raspberry"><img src="img/bite-raspberry.webp"><div class="nm">توت العليق</div></button>
+</div>
+<div class="tray"><div class="boxlbl">🎀 علبتك</div><div class="slots"></div></div>
+<div class="cnt"></div>
+<button class="reset" type="button">عاود من الأول</button>
+</div></div>
+
+<script src="three.min.js"></script>
+<script>
+function swirlTex(color){
+  var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');
+  x.fillStyle='#fdf6ea';x.fillRect(0,0,256,256);
+  x.strokeStyle=color;x.lineWidth=15;x.lineCap='round';
+  x.beginPath();
+  for(var a=0;a<Math.PI*5.2;a+=0.08){var r=8+a*6.4;var px=128+Math.cos(a)*r,py=128+Math.sin(a)*r*0.92;a===0?x.moveTo(px,py):x.lineTo(px,py);}
+  x.stroke();
+  x.globalAlpha=.35;x.lineWidth=7;x.beginPath();
+  for(var a=0.4;a<Math.PI*5.2;a+=0.08){var r=14+a*6.4;var px=128+Math.cos(a)*r,py=128+Math.sin(a)*r*0.92;a===0.4?x.moveTo(px,py):x.lineTo(px,py);}
+  x.stroke();x.globalAlpha=1;
+  var t=new THREE.CanvasTexture(c);return t;
+}
+function makeBite(canvas,color,size){
+  var r=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+  r.setSize(size,size,false);r.setPixelRatio(Math.min(devicePixelRatio,2));
+  var sc=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(38,1,0.1,50);cam.position.set(0,1.5,4.4);cam.lookAt(0,0,0);
+  sc.add(new THREE.AmbientLight(0xffffff,1.15));
+  var d=new THREE.DirectionalLight(0xffffff,1.6);d.position.set(2,4,3);sc.add(d);
+  var g=new THREE.Group();
+  var body=new THREE.Mesh(new THREE.CylinderGeometry(1.05,0.95,0.72,40),new THREE.MeshStandardMaterial({color:0xfdf6ea,roughness:.5}));
+  var top=new THREE.Mesh(new THREE.CircleGeometry(1.05,40),new THREE.MeshStandardMaterial({map:swirlTex(color),roughness:.32}));
+  top.rotation.x=-Math.PI/2;top.position.y=0.365;
+  var base=new THREE.Mesh(new THREE.CylinderGeometry(0.98,0.98,0.16,40),new THREE.MeshStandardMaterial({color:0xd9a85e,roughness:.8}));
+  base.position.y=-0.42;
+  g.add(body);g.add(top);g.add(base);g.rotation.x=0.35;sc.add(g);
+  var t0=Math.random()*10;
+  (function loop(){requestAnimationFrame(loop);g.rotation.y=t0+performance.now()*0.00045;r.render(sc,cam);})();
+  return g;
+}
+var COLORS={strawberry:'#e5486c',blueberry:'#7a5fd0',raspberry:'#e06ba8'};
+document.querySelectorAll('.c3d').forEach(function(cv){makeBite(cv,cv.dataset.tex,96);});
+
+document.querySelectorAll('[data-demo]').forEach(function(stage){
+  var kind=stage.dataset.demo, slotsEl=stage.querySelector('.slots'), cntEl=stage.querySelector('.cnt');
+  var n=0;
+  function buildSlots(){
+    slotsEl.innerHTML='';
+    for(var i=0;i<5;i++){var s=document.createElement('div');s.className=kind==='3d'?'slot3d':kind==='25'?'slot25':kind==='gift'?'slotG':'slotT';slotsEl.appendChild(s);}
+    cntEl.textContent='اخترت 0 من 5 حبات';
+  }
+  buildSlots();
+  stage.querySelector('.reset').addEventListener('click',function(){n=0;buildSlots();});
+  stage.querySelectorAll('.fl').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(n>=5)return;
+      var slot=slotsEl.children[n];
+      var src=btn.querySelector('img,canvas');
+      var r1=src.getBoundingClientRect(), r2=slot.getBoundingClientRect();
+      var fly;
+      if(kind==='3d'){fly=document.createElement('canvas');fly.width=fly.height=96;fly.getContext('2d').drawImage(src,0,0);}
+      else{fly=document.createElement('img');fly.src=src.src;}
+      fly.className='fly';fly.style.left=r1.left+'px';fly.style.top=r1.top+'px';fly.style.width=r1.width+'px';fly.style.height=r1.height+'px';
+      document.body.appendChild(fly);
+      fly.animate([
+        {left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px',opacity:1},
+        {left:(r1.left+r2.left)/2+'px',top:(Math.min(r1.top,r2.top)-70)+'px',width:'70px',height:'70px',opacity:1,offset:.55},
+        {left:r2.left+'px',top:r2.top+'px',width:r2.width+'px',height:r2.height+'px',opacity:.95}
+      ],{duration:650,easing:'cubic-bezier(.3,.7,.3,1)'}).onfinish=function(){
+        fly.remove();
+        if(kind==='3d'){var cv=document.createElement('canvas');cv.className='s3d';slot.appendChild(cv);makeBite(cv,COLORS[btn.dataset.f],62);}
+        else{var im=document.createElement('img');im.src='img/bite-'+btn.dataset.f+'.webp';slot.appendChild(im);}
+        slot.classList.add('pop');
+        n++;cntEl.textContent='اخترت '+n+' من 5 حبات';
+      };
+    });
+  });
+});
+document.querySelectorAll('.fcard').forEach(function(card){
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform='perspective(500px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateY(-4px)';
+  });
+  card.addEventListener('pointerleave',function(){card.style.transform='';});
+});
+</script>
+</body></html>
