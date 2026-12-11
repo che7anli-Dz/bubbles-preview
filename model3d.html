@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حبات Bubbles 3D</title>
+<style>*{box-sizing:border-box;margin:0}body{font-family:system-ui;background:#160f0c;color:#f6e8dc;padding:14px}
+h1{font-size:19px;margin-bottom:4px}p{color:#cdb9a6;font-size:13px;margin-bottom:12px}
+.stage{position:relative;height:520px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#3a2119,#160f0c 70%);border:1px solid #3a2a22}
+.replay{margin-top:10px;width:100%;padding:13px;border-radius:14px;border:0;background:#d96b9b;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.note{margin-top:10px;font-size:13px;color:#cdb9a6;line-height:1.7}</style></head><body>
+<h1>حبات Bubbles — موديلات 3D حقيقية 🫧</h1>
+<p>كل حبة موديل ثلاثي الأبعاد: دوامة حقيقية من تصويرتها، جسم تشيزكيك، قاعدة بسكويت. تطيح، تنط، وتدور.</p>
+<div class="stage" id="stage"></div>
+<button class="replay" id="replay">عاود الطيحة ↻</button>
+<div class="note">الموديل مبني من شكل حبتها الحقيقي (أسطوانة قصيرة) + تصويرة الدوامة من الريل تاعها. خفيف ويخدم في التيليفون بلا اشتراك.</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+var stage=document.getElementById('stage');
+var W=stage.clientWidth,H=stage.clientHeight;
+var scene=new THREE.Scene();
+var cam=new THREE.PerspectiveCamera(42,W/H,.1,100);cam.position.set(0,2.2,13);cam.lookAt(0,-.6,0);
+var renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+renderer.setSize(W,H);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xfff2e6,.85));
+var key=new THREE.DirectionalLight(0xffe9d6,1.7);key.position.set(4,8,6);key.castShadow=true;scene.add(key);
+var rim=new THREE.PointLight(0xff9ec4,26);rim.position.set(-6,2,4);scene.add(rim);
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.35}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-3.4;floor.receiveShadow=true;scene.add(floor);
+var loader=new THREE.TextureLoader();
+function makeBite(topImg){
+  var g=new THREE.Group();
+  var topTex=loader.load(topImg);topTex.colorSpace=THREE.SRGBColorSpace;
+  var body=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.72,48,1,false),
+    [new THREE.MeshPhysicalMaterial({color:0xfdf6ec,roughness:.38,clearcoat:.5}),
+     new THREE.MeshPhysicalMaterial({map:topTex,roughness:.3,clearcoat:.7}),
+     new THREE.MeshStandardMaterial({color:0xd9a86c,roughness:.7})]);
+  body.castShadow=true;g.add(body);
+  var base=new THREE.Mesh(new THREE.CylinderGeometry(.99,.99,.14,48),new THREE.MeshStandardMaterial({color:0xc98d4e,roughness:.75}));
+  base.position.y=-.42;base.castShadow=true;g.add(base);
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(1,48,20,0,Math.PI*2,0,Math.PI/2.6),
+    new THREE.MeshPhysicalMaterial({map:topTex,roughness:.3,clearcoat:.7}));
+  dome.scale.y=.32;dome.position.y=.36;dome.castShadow=true;g.add(dome);
+  return g;
+}
+var tops=['img/top-lemon.webp','img/top-strawberry.webp','img/top-oreo.webp','img/top-caramel.webp'];
+var bites=[],raf=null;
+function drop(){
+  bites.forEach(function(b){scene.remove(b.g);});bites=[];
+  for(var i=0;i<10;i++){
+    var g=makeBite(tops[i%tops.length]);
+    var s=.62+Math.random()*.34;g.scale.set(s,s,s);
+    g.position.set(Math.random()*8-4,7+i*1.5,Math.random()*2.4-1.2);
+    scene.add(g);
+    bites.push({g:g,s:s,vy:0,vx:(Math.random()*.05-.025),rx:(Math.random()*.06-.03),rz:(Math.random()*.06-.03),ry:Math.random()*.08});
+  }
+}
+var last=performance.now();
+function step(now){
+  var dt=Math.min(.033,(now-last)/1000);last=now;
+  bites.forEach(function(b){
+    b.vy-=11*dt;b.g.position.y+=b.vy*dt;b.g.position.x+=b.vx;
+    b.g.rotation.x+=b.rx;b.g.rotation.z+=b.rz;b.g.rotation.y+=b.ry;
+    var rest=-3.4+.5*b.s;
+    if(b.g.position.y<rest){b.g.position.y=rest;b.vy*=-.62;b.rx*=.85;b.rz*=.85;
+      b.g.scale.set(b.s*1.1,b.s*.84,b.s*1.1);
+      (function(bb){setTimeout(function(){bb.g.scale.set(bb.s,bb.s,bb.s);},90);})(b);
+      if(Math.abs(b.vy)<.5){b.vy=0;b.rx*=.9;b.rz*=.9;b.g.rotation.x*=.92;b.g.rotation.z*=.92;}}
+    if(b.g.position.x>5.6||b.g.position.x<-5.6)b.vx*=-1;
+  });
+  renderer.render(scene,cam);
+  raf=requestAnimationFrame(step);
+}
+document.getElementById('replay').onclick=drop;
+drop();raf=requestAnimationFrame(step);
+</script></body></html>
