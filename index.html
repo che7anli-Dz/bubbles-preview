@@ -135,6 +135,23 @@ section{padding:84px 0;scroll-margin-top:84px}
 .chip.on{background:var(--burg);color:var(--gold2)}
 .chip.on .n{background:var(--gold);color:var(--burg3)}
 .count-note{margin-top:12px;font-size:14.5px;color:var(--mutd)}
+/* flavor circles (no frames) + box */
+.fbgrid{display:flex;flex-wrap:wrap;gap:18px 14px;justify-content:center;padding:8px 0 4px}
+.fbite{position:relative;width:88px;text-align:center;background:none;border:none;padding:0;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+.fbite:active{cursor:grabbing}
+.fbite .circ{width:76px;height:76px;margin:0 auto;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 10px 22px rgba(51,9,15,.22),inset 0 -8px 14px rgba(0,0,0,.18);pointer-events:none}
+.fbite .fn{display:block;margin-top:7px;font-weight:800;font-size:14.5px;color:var(--burg);pointer-events:none}
+.fbite .cnt{position:absolute;top:-4px;inset-inline-end:2px;min-width:26px;height:26px;border-radius:50%;background:var(--burg);color:var(--gold2);font-weight:800;font-size:14px;display:none;place-items:center;border:2px solid var(--paper);pointer-events:none}
+.fbite.has .cnt{display:grid}
+.fbite .gloss{position:absolute;top:6px;inset-inline-start:16px;width:26px;height:16px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);pointer-events:none;transform:rotate(-18deg)}
+.boxzone{margin-top:20px;background:var(--cream);border:1.5px dashed var(--gold);padding:18px 16px 14px;text-align:center}
+.boxzone .bz-t{font-family:'Amiri',serif;font-size:21px;color:var(--burg)}
+.boxzone .bz-h{font-size:13px;color:var(--mutd);margin-top:2px}
+.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px;min-height:58px}
+.slot{width:56px;height:56px;border-radius:50%;border:1.5px dashed rgba(51,9,15,.3);display:grid;place-items:center;background:rgba(255,255,255,.5)}
+.slot img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--gold);cursor:pointer}
+.slot.full{border:none;background:none}
+.flybite{position:fixed;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);z-index:90;pointer-events:none;box-shadow:0 14px 28px rgba(0,0,0,.35)}
 .toggle{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700;color:var(--burg);cursor:pointer}
 .toggle input{display:none}
 .toggle .sw{width:50px;height:27px;border:1px solid var(--burg);position:relative;transition:.25s;flex:none}
@@ -357,15 +374,20 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="rule"></div>
       <p>اختار الحجم والأذواق والصوصات، عمّر معلوماتك، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
     </div>
-    <div class="builder rv">
+    <div class="builder rv" id="builderCard">
       <h3>1 — حجم العلبة</h3>
       <div class="chips" id="sizeChips">
         <button type="button" class="chip" data-size="6">6 حبات</button>
         <button type="button" class="chip on" data-size="9">9 حبات</button>
         <button type="button" class="chip" data-size="12">12 حبة</button>
       </div>
-      <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اضغط باش تزيد حبة)</span></h3>
-      <div class="chips" id="flavChips"></div>
+      <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اضغط على الحبة ولا اسحبها للعلبة)</span></h3>
+      <div class="fbgrid" id="flavChips"></div>
+      <div class="boxzone" id="boxZone">
+        <div class="bz-t">علبتك 🎀</div>
+        <div class="bz-h">اسحب الحبة وارميها هنا — ولا اضغط عليها برك</div>
+        <div class="slots" id="boxSlots"></div>
+      </div>
       <p class="count-note" id="countNote"></p>
       <h3>3 — الصوصات</h3>
       <div class="chips" id="sauceChips"></div>
@@ -534,6 +556,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -569,18 +593,66 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1);},5200);}
   restart();
 
-  /* builder */
+  /* builder — flavor circles: tap or drag+throw into the box */
   var flavChips=$("flavChips");
+  function addPick(f,fromEl){
+    if(totalPicks()>=size){flashErr("العلبة تعمرت — نحّي حبة من العلبة ولا كبّر الحجم");return false;}
+    picks[f.n]++;render();
+    if(window.gsap&&fromEl){
+      gsap.fromTo(fromEl,{scale:.82},{scale:1,duration:.55,ease:"bubblePop"});
+      flyToBox(f,fromEl);
+    }
+    return true;
+  }
+  function flyToBox(f,fromEl){
+    var r=fromEl.getBoundingClientRect(), z=$("boxZone").getBoundingClientRect();
+    var img=document.createElement("img");img.src=f.img;img.className="flybite";
+    img.style.left=(r.left+r.width/2-28)+"px";img.style.top=(r.top+r.height/2-28)+"px";
+    document.body.appendChild(img);
+    gsap.to(img,{left:z.left+z.width/2-28,top:z.top+z.height/2-28,scale:.35,opacity:.55,duration:.6,ease:"silk",onComplete:function(){img.remove();}});
+  }
   FLAVORS.forEach(function(f){
-    var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.f=f.n;
-    b.innerHTML='<img src="'+f.img+'" alt="">'+f.n+'<span class="n">0</span>';
-    b.addEventListener("click",function(){
-      if(totalPicks()>=size){flashErr("العلبة تعمرت — نحّي حبة ولا كبّر الحجم");return;}
-      picks[f.n]++;render();
-    });
+    var b=document.createElement("div");b.className="fbite";b.dataset.f=f.n;b.setAttribute("role","button");b.setAttribute("aria-label","زيد حبة "+f.n);
+    b.innerHTML='<img class="circ" src="'+f.img+'" alt="'+f.n+'"><span class="gloss"></span><span class="cnt">0</span><span class="fn">'+f.n+'</span>';
     b.addEventListener("contextmenu",function(e){e.preventDefault();if(picks[f.n]>0){picks[f.n]--;render();}});
+    if(!(window.gsap&&window.Draggable)){
+      b.addEventListener("click",function(){addPick(f,b);});
+    }
     flavChips.appendChild(b);
   });
+  function setupDrag(){
+    if(!(window.gsap&&window.Draggable&&window.InertiaPlugin))return;
+    gsap.registerPlugin(Draggable,InertiaPlugin);
+    if(window.CustomEase){gsap.registerPlugin(CustomEase);CustomEase.create("silk","M0,0 C0.22,0.9 0.3,1 1,1");CustomEase.create("bubblePop","M0,0 C0.34,1.4 0.64,1 1,1");}
+    document.querySelectorAll(".fbite").forEach(function(el){
+      var f=FLAVORS.filter(function(x){return x.n===el.dataset.f;})[0];
+      var added=false, pressX=0, pressY=0;
+      function overBox(){
+        var r=el.getBoundingClientRect(), z=$("boxZone").getBoundingClientRect();
+        var cx=r.left+r.width/2, cy=r.top+r.height/2;
+        return cx>z.left-24&&cx<z.right+24&&cy>z.top-24&&cy<z.bottom+24;
+      }
+      function reset(){gsap.to(el,{x:0,y:0,duration:.65,ease:"elastic.out(1,.55)",onComplete:function(){el.style.zIndex="";}});}
+      el.addEventListener("click",function(e){
+        if(Math.abs(e.clientX-pressX)+Math.abs(e.clientY-pressY)<10){addPick(f,el);}
+      });
+      Draggable.create(el,{
+        type:"x,y",inertia:true,bounds:"#builderCard",edgeResistance:.65,zIndexBoost:false,
+        onPress:function(e){added=false;pressX=e.clientX||0;pressY=e.clientY||0;el.style.zIndex=40;gsap.to(el,{scale:1.12,duration:.2});},
+        onRelease:function(){
+          gsap.to(el,{scale:1,duration:.25});
+          if(overBox()&&!added){added=true;this.kill();addPick(f,el);reset();}
+        },
+        onThrowUpdate:function(){
+          if(overBox()&&!added){added=true;this.kill();addPick(f,el);reset();}
+        },
+        onThrowComplete:function(){
+          if(overBox()&&!added){added=true;addPick(f,el);}
+          reset();
+        }
+      });
+    });
+  }
   var sauceChips=$("sauceChips");
   SAUCES.forEach(function(s){
     var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;
@@ -618,9 +690,24 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function render(){
     FLAVORS.forEach(function(f){
       var b=flavChips.querySelector('[data-f="'+f.n+'"]');
-      b.querySelector(".n").textContent=picks[f.n];
-      b.classList.toggle("on",picks[f.n]>0);
+      b.querySelector(".cnt").textContent=picks[f.n];
+      b.classList.toggle("has",picks[f.n]>0);
     });
+    var slots=$("boxSlots");slots.innerHTML="";
+    var filled=[];
+    FLAVORS.forEach(function(f){for(var i=0;i<picks[f.n];i++)filled.push(f);});
+    for(var s=0;s<size;s++){
+      var d=document.createElement("div");d.className="slot";
+      if(filled[s]){
+        (function(f){
+          d.className="slot full";
+          var im=document.createElement("img");im.src=f.img;im.alt=f.n;im.title="اضغط باش تنحي حبة "+f.n;
+          im.addEventListener("click",function(){if(picks[f.n]>0){picks[f.n]--;render();}});
+          d.appendChild(im);
+        })(filled[s]);
+      }
+      slots.appendChild(d);
+    }
     var t=totalPicks();
     $("countNote").textContent="اخترت "+t+" من "+size+" حبات"+(t<size?" — زيد "+(size-t)+" باش تكمل العلبة":" — العلبة كاملة 🎀");
     $("summary").textContent=summaryText();
@@ -659,6 +746,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       if(!open){item.classList.add("open");a.style.maxHeight=a.scrollHeight+"px";}
     });
   });
+
+  setupDrag();
 
   /* GSAP motion (guarded: content visible without it) */
   function animateSlide(slide){
