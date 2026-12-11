@@ -35,7 +35,7 @@ button{font-family:inherit;cursor:pointer}
 .rail .rd{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 
 /* header */
-header{position:fixed;top:0;left:34px;right:0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+header{position:fixed;top:0;left:34px;right:0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid var(--line);background:rgba(32,5,10,.95);backdrop-filter:blur(10px)}
 header.scrolled{background:rgba(32,5,10,.92);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0}
 .logo{display:flex;flex-direction:column;line-height:1}
@@ -293,7 +293,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 .cream .shead p{color:var(--mutd)}
 #collectionGrid .card{background:#fff;border:1px solid var(--lined);box-shadow:0 8px 20px rgba(61,10,20,.08)}
 #collectionGrid .card .bd{padding:14px 10px 16px}
+#collectionGrid .card .ph{aspect-ratio:1;background:linear-gradient(160deg,var(--cream2),#e8d5bd)}
 #collectionGrid .card .ph img{aspect-ratio:1;object-fit:cover;width:100%;display:block}
+.card .ph{background:linear-gradient(160deg,var(--cream2),#e8d5bd)}
 #collectionGrid .card .ord{display:block;width:100%;background:var(--burg);color:var(--gold2);border:none;padding:10px 12px;font-weight:700}
 #collectionGrid .card .ord.added{background:var(--burg3)}
 .vchips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
@@ -786,7 +788,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var grid=$("cookiesGrid");grid.innerHTML="";
     COOKIES.forEach(function(c){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+'<img src="'+c.img+'" alt="'+c.n+'"></div><div class="bd"><h3>'+c.n+'</h3><div class="latname">'+c.lat+'</div><p>'+c.descr+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.n+'"></div>':'')+'<div class="price" data-price="'+c.n+'"></div><button class="ord" type="button" data-cookie="'+c.n+'">اطلبها</button></div>';
+      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+'<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+c.n+'"></div><div class="bd"><h3>'+c.n+'</h3><div class="latname">'+c.lat+'</div><p>'+c.descr+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.n+'"></div>':'')+'<div class="price" data-price="'+c.n+'"></div><button class="ord" type="button" data-cookie="'+c.n+'">اطلبها</button></div>';
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-vchips]").forEach(function(wrap){
@@ -940,7 +942,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var grid=$("collectionGrid");grid.innerHTML="";
     FLAVORS.forEach(function(f){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph"><img src="'+(f.bowl||f.img)+'" alt="علبة بابلز '+f.n+'"></div><div class="bd"><h3>بابلز '+f.n+'</h3><div class="latname">'+f.lat+' Bubbles</div><div class="price">علبة '+CARD_BOX+' حبات · '+BOXES[CARD_BOX].p+' دج</div><button class="ord" type="button" data-pick="'+f.n+'">اطلب علبة كاملة</button></div>';
+      a.innerHTML='<div class="ph"><img loading="lazy" decoding="async" src="'+(f.bowl||f.img)+'" alt="علبة بابلز '+f.n+'"></div><div class="bd"><h3>بابلز '+f.n+'</h3><div class="latname">'+f.lat+' Bubbles</div><div class="price">علبة '+CARD_BOX+' حبات · '+BOXES[CARD_BOX].p+' دج</div><button class="ord" type="button" data-pick="'+f.n+'">اطلب علبة كاملة</button></div>';
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-pick]").forEach(function(a){
