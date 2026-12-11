@@ -547,7 +547,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     <div class="faq">
       <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq1q">كيفاش نعرف الثمن؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq1a">الأسعار باينة في الموقع: العلبات من 800 حتى 3200 دج حسب الحجم، والكوكيز من 350 دج. المجموع يتحسبلك في الطلبية قبل ما تبعثها.</span></p></div></div>
       <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq2q">شحال ياخذ التحضير؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq2a">عادة من يوم ليومين، خاطر كلش يتصنع بالطلب. اختار تاريخ التوصيل في الطلبية وخلي الباقي علينا.</span></p></div></div>
-      <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq3q">التوصيل كيفاش يتحسب؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq3a">التوصيل متوفر داخل الجزائر العاصمة وضواحيها، من براقي. أسعار التوصيل عند شركة التوصيل، ماشي عندنا — تتأكد معاك في الخاص.</span></p></div></div>
+      <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq3q">التوصيل كيفاش يتحسب؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq3a">التوصيل متوفر داخل الجزائر العاصمة وضواحيها، من براقي. أسعار التوصيل عند شركة التوصيل، ماشي عندنا — تتأكد معاك في الخاص.</span><span id="delNote"></span></p></div></div>
       <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq4q">نقدر نبدل ذوق في العلبة؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq4a">أكيد — الأذواق تختارهم نتا في علبتك، وطلبات أكثر من 100 حبة عندها عرض خاص وتخفيض.</span></p></div></div>
     </div>
   </div>
@@ -589,7 +589,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     <div class="frule"></div>
     <p><span data-i18n="footerSub">تشيز كيك بابلز وكوكيز يتصنعو بالطلب في براقي — صُنع بحب 🎀</span></p>
     <div class="flinks">
-      <a href="https://instagram.com/sweetts00" target="_blank" rel="noopener">إنستغرام @sweetts00</a>
+      <a id="footIg" href="https://instagram.com/sweetts00" target="_blank" rel="noopener">إنستغرام @sweetts00</a>
       <a href="https://tiktok.com/@sweettss00" target="_blank" rel="noopener">تيك توك @sweettss00</a>
       <a href="#build">اطلب دروك</a>
     </div>
@@ -726,7 +726,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     addFlavor:"+ إضافة نكهة جديدة",opBoxesNote:"سعر كل علبة وعدد الصلصات المرافقة لها.",
     opCookiesNote:"منتجات الكوكيز: الأسعار حسب النوع، والوصف، والصورة بالضغط عليها.",opSettingsNote:"إعدادات عامة للموقع.",
     setExtraL:"سعر الصلصة الإضافية (دج) — 0 = بدون زيادة",setIgL:"حساب إنستغرام (بدون @)",setNoteL:"ملاحظة التوصيل",setSave:"حفظ الإعدادات",
-    nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية",available:"متوفر في الموقع",save:"حفظ",changeBowl:"تغيير صورة العلبة",delFlavor:"حذف النكهة",
+    nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية",available:"متوفر في الموقع",save:"حفظ",changeBowl:"تغيير صورة العلبة",changeBite:"تغيير صورة الحبة",delFlavor:"حذف النكهة",
     boxLabel:"العلبة",priceL:"السعر (دج)",saucesCount:"عدد الصلصات المرافقة",descrL:"الوصف",variant:"النوع {i}",variantPh:"اتركيه فارغاً إذا كان نوعاً واحداً",
     del:"حذف",addVariant:"+ إضافة نوع",changePhoto:"تغيير الصورة",
     codeEmpty:"أدخلي الرمز أولاً",codeBad:"الرمز خاطئ — حاولي مرة أخرى",codeFail:"تعذّر التحقق — تحققي من الاتصال وحاولي مرة أخرى",
@@ -784,7 +784,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     addFlavor:"+ Ajouter un parfum",opBoxesNote:"Le prix de chaque boîte et le nombre de sauces incluses.",
     opCookiesNote:"Produits cookies : prix par type, description, et photo en la touchant.",opSettingsNote:"Réglages généraux du site.",
     setExtraL:"Prix de la sauce supplémentaire (DA) — 0 = sans supplément",setIgL:"Compte Instagram (sans @)",setNoteL:"Note de livraison",setSave:"Enregistrer les réglages",
-    nameAr:"Nom en arabe",nameEn:"Nom en anglais",available:"Visible sur le site",save:"Enregistrer",changeBowl:"Changer la photo de la boîte",delFlavor:"Supprimer le parfum",
+    nameAr:"Nom en arabe",nameEn:"Nom en anglais",available:"Visible sur le site",save:"Enregistrer",changeBowl:"Changer la photo de la boîte",changeBite:"Changer la photo de la bouchée",delFlavor:"Supprimer le parfum",
     boxLabel:"Boîte",priceL:"Prix (DA)",saucesCount:"Sauces incluses",descrL:"Description",variant:"Type {i}",variantPh:"Laisser vide si un seul type",
     del:"Supprimer",addVariant:"+ Ajouter un type",changePhoto:"Changer la photo",
     codeEmpty:"Entrez d'abord le code",codeBad:"Code incorrect — réessayez",codeFail:"Vérification impossible — vérifiez la connexion et réessayez",
@@ -842,7 +842,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     addFlavor:"+ Add a new flavor",opBoxesNote:"The price of each box and how many sauces come with it.",
     opCookiesNote:"Cookie products: prices per type, description, and photo by tapping it.",opSettingsNote:"General site settings.",
     setExtraL:"Extra sauce price (DZD) — 0 = no extra charge",setIgL:"Instagram account (without @)",setNoteL:"Delivery note",setSave:"Save settings",
-    nameAr:"Name in Arabic",nameEn:"Name in English",available:"Visible on the site",save:"Save",changeBowl:"Change box photo",delFlavor:"Delete flavor",
+    nameAr:"Name in Arabic",nameEn:"Name in English",available:"Visible on the site",save:"Save",changeBowl:"Change box photo",changeBite:"Change bite photo",delFlavor:"Delete flavor",
     boxLabel:"Box",priceL:"Price (DZD)",saucesCount:"Included sauces",descrL:"Description",variant:"Type {i}",variantPh:"Leave empty if a single type",
     del:"Delete",addVariant:"+ Add a type",changePhoto:"Change photo",
     codeEmpty:"Enter the code first",codeBad:"Wrong code — try again",codeFail:"Could not verify — check the connection and try again",
@@ -919,7 +919,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   var BOXES={5:{p:800,s:1},6:{p:1000,s:2},10:{p:1500,s:2},12:{p:1900,s:3},20:{p:3200,s:4}};
   var CARD_BOX=10;
   var SAUCES=["صوص شوكولاتة","صوص فراولة","صوص مانجو","صوص ليمون","صوص لوتس","صوص أوريو","صوص بوينو","صوص جوز الهند"];
-  var FLAVOR_SAUCE={"فراولة":"صوص فراولة","توت أزرق":"صوص فراولة","توت العليق":"صوص فراولة","كرز":"صوص فراولة","ليمون":"صوص ليمون","مانجو":"صوص مانجو","كيوي":"صوص ليمون","فواكه استوائية":"صوص مانجو","أناناس":"صوص مانجو","جوز الهند":"صوص جوز الهند","فستق":"صوص بوينو","بوينو":"صوص بوينو","شوكولاتة":"صوص شوكولاتة","أوريو":"صوص أوريو","لوتس":"صوص لوتس","زبدة الفول السوداني":"صوص بوينو","قهوة":"صوص شوكولاتة","موهيتو":"صوص ليمون"};
+  var FLAVOR_SAUCE={"strawberry":"صوص فراولة","blueberry":"صوص فراولة","raspberry":"صوص فراولة","cherry":"صوص فراولة","lemon":"صوص ليمون","mango":"صوص مانجو","kiwi":"صوص ليمون","tropical":"صوص مانجو","pineapple":"صوص مانجو","coconut":"صوص جوز الهند","pistachio":"صوص بوينو","bueno":"صوص بوينو","chocolate":"صوص شوكولاتة","oreo":"صوص أوريو","lotus":"صوص لوتس","peanut":"صوص بوينو","coffee":"صوص شوكولاتة","mojito":"صوص ليمون"};
   var COOKIES=[
     {id:"plats",n:"كوكيز بلات",lat:"Cookies Plats",descr:"ثلاثة أذواق: شوكولاتة، فستق، وريد فيلفيت.",img:"img/r-cookies-plats.webp",badge:"",variants:[{v:"شوكولاتة",p:1300},{v:"فستق",p:1500},{v:"ريد فيلفيت",p:1500}]},
     {id:"cake",n:"كيكة كوكيز",lat:"Cookies Cake",descr:"Mini للذوق، ولا Birthday بالكتابة حسب طلبك.",img:"img/r-cookies-cake.webp",badge:"لأعياد الميلاد",variants:[{v:"Mini",p:1000},{v:"Birthday",p:3000}]},
@@ -929,18 +929,18 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   var EXTRA_SAUCE=0;
   var SETTINGS={extra_sauce_price:0,delivery_note:"",instagram:"sweetts00"};
   var size=5, picks={}, sauces={}, cookies={}, boxes=[];
-  FLAVORS.forEach(function(f){picks[f.n]=0;});
+  FLAVORS.forEach(function(f){picks[f.id]=0;});
   SAUCES.forEach(function(s){sauces[s]=false;});
   var cookieVar={};
-  function cookieKey(n){var c=COOKIES.filter(function(x){return x.n===n;})[0];return n+"|"+c.variants[cookieVar[n]||0].v;}
+  function cookieKey(id){var c=COOKIES.filter(function(x){return x.id===id;})[0];if(!c)return id+"|";return id+"|"+c.variants[cookieVar[id]||0].v;}
   function cookiePriceOf(key){
     var parts=key.split("|");
-    var c=COOKIES.filter(function(x){return x.n===parts[0];})[0];
+    var c=COOKIES.filter(function(x){return x.id===parts[0];})[0];
     var v=c.variants.filter(function(x){return x.v===parts[1];})[0];
     return v?v.p:0;
   }
   function cookieProductQty(n){var t=0;Object.keys(cookies).forEach(function(k){if(k.split("|")[0]===n)t+=cookies[k];});return t;}
-  COOKIES.forEach(function(c){cookieVar[c.n]=0;c.variants.forEach(function(v){cookies[c.n+"|"+v.v]=0;});});
+  COOKIES.forEach(function(c){cookieVar[c.id]=0;c.variants.forEach(function(v){cookies[c.id+"|"+v.v]=0;});});
   var $=function(id){return document.getElementById(id);};
 
   /* marquee */
@@ -957,7 +957,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function addPick(f,fromEl){
     if(size===0){flashBuildErr(t("errChooseSize"));return false;}
     if(totalPicks()>=size){flashBuildErr(t("errBoxFull"));return false;}
-    picks[f.n]++;render();
+    picks[f.id]++;render();
     if(window.gsap&&fromEl){
       gsap.fromTo(fromEl,{scale:.82},{scale:1,duration:.55,ease:"bubblePop"});
       flyToBox(f,fromEl);
@@ -974,9 +974,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function buildStrip(){
     flavChips.innerHTML="";
     FLAVORS.forEach(function(f){
-      var b=document.createElement("div");b.className="fbite";b.dataset.f=f.n;b.setAttribute("role","button");b.setAttribute("aria-label",t("addBite",{f:fname(f)}));
+      var b=document.createElement("div");b.className="fbite";b.dataset.f=f.id;b.setAttribute("role","button");b.setAttribute("aria-label",t("addBite",{f:fname(f)}));
       b.innerHTML='<img class="circ" src="'+f.img+'" alt="'+fname(f)+'"><span class="gloss"></span><span class="cnt">0</span><span class="fn">'+fname(f)+'</span>';
-      b.addEventListener("contextmenu",function(e){e.preventDefault();if(picks[f.n]>0){picks[f.n]--;render();}});
+      b.addEventListener("contextmenu",function(e){e.preventDefault();if(picks[f.id]>0){picks[f.id]--;render();}});
       var px=0,py=0,pt=0;
       b.addEventListener("pointerdown",function(e){px=e.clientX;py=e.clientY;pt=Date.now();});
       b.addEventListener("pointerup",function(e){
@@ -1047,12 +1047,12 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var grid=$("cookiesGrid");grid.innerHTML="";
     COOKIES.forEach(function(c){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+'<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+cname(c)+'"></div><div class="bd"><h3>'+cname(c)+'</h3><div class="latname">'+(LANG==="ar"?c.lat:c.n)+'</div><p>'+cdescr(c)+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.n+'"></div>':'')+'<div class="price" data-price="'+c.n+'"></div><button class="ord" type="button" data-cookie="'+c.n+'">'+t("orderIt")+'</button></div>';
+      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+'<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+cname(c)+'"></div><div class="bd"><h3>'+cname(c)+'</h3><div class="latname">'+(LANG==="ar"?c.lat:c.n)+'</div><p>'+cdescr(c)+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.id+'"></div>':'')+'<div class="price" data-price="'+c.id+'"></div><button class="ord" type="button" data-cookie="'+c.id+'">'+t("orderIt")+'</button></div>';
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-vchips]").forEach(function(wrap){
       var n=wrap.dataset.vchips;
-      var c=COOKIES.filter(function(x){return x.n===n;})[0];
+      var c=COOKIES.filter(function(x){return x.id===n;})[0];
       c.variants.forEach(function(v,i){
         var b=document.createElement("button");b.type="button";b.className="vchip"+(i===0?" on":"");b.textContent=(v.v?vname(v.v)+" · ":"")+v.p+" "+t("cur");
         b.addEventListener("click",function(){cookieVar[n]=i;wrap.querySelectorAll(".vchip").forEach(function(x){x.classList.toggle("on",x===b);});render();});
@@ -1089,7 +1089,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   document.querySelectorAll("[data-close]").forEach(function(el){el.addEventListener("click",closeInfo);});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeInfo();});
   function boxLine(b,i){
-    var parts=FLAVORS.filter(function(f){return b.picks[f.n]>0;}).map(function(f){return fname(f)+" ×"+b.picks[f.n];});
+    var parts=FLAVORS.filter(function(f){return b.picks[f.id]>0;}).map(function(f){return fname(f)+" ×"+b.picks[f.id];});
     var ss=SAUCES.filter(function(s){return b.sauces[s];}).map(sname);
     return t("sumBox",{i:i+1,s:b.size,parts:parts.join(LANG==="ar"?"، ":", "),sauces:ss.length?ss.join(LANG==="ar"?"، ":", "):t("sumNoSauce"),extra:b.extra?t("sumExtra"):"",p:BOXES[b.size].p+(b.extra?EXTRA_SAUCE:0)});
   }
@@ -1099,14 +1099,14 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     return mine.concat(cards);
   }
   function summaryText(){
-    var ck=Object.keys(cookies).filter(function(k){return cookies[k]>0;}).map(function(k){var p=k.split("|");var c=COOKIES.filter(function(x){return x.n===p[0];})[0];return (c?cname(c):p[0])+(p[1]?" ("+vname(p[1])+")":"")+" ×"+cookies[k]+" — "+(cookies[k]*cookiePriceOf(k))+" "+t("cur");});
+    var ck=Object.keys(cookies).filter(function(k){return cookies[k]>0;}).map(function(k){var p=k.split("|");var c=COOKIES.filter(function(x){return x.id===p[0];})[0];return (c?cname(c):p[0])+(p[1]?" ("+vname(p[1])+")":"")+" ×"+cookies[k]+" — "+(cookies[k]*cookiePriceOf(k))+" "+t("cur");});
     var lines=[t("sumTitle")];
     var mine=boxes.filter(function(b){return b.src==="builder";});
     var cards=boxes.filter(function(b){return b.src!=="builder";});
     var all=mine.slice();
     if(currentComplete()){
       var p={},s={};
-      FLAVORS.forEach(function(x){p[x.n]=picks[x.n];});
+      FLAVORS.forEach(function(x){p[x.id]=picks[x.id];});
       SAUCES.forEach(function(x){s[x]=sauces[x];});
       all.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked,src:"builder"});
     }
@@ -1123,20 +1123,20 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
   function render(){
     FLAVORS.forEach(function(f){
-      var b=flavChips.querySelector('[data-f="'+f.n+'"]');
-      b.querySelector(".cnt").textContent=picks[f.n];
-      b.classList.toggle("has",picks[f.n]>0);
+      var b=flavChips.querySelector('[data-f="'+f.id+'"]');
+      b.querySelector(".cnt").textContent=picks[f.id];
+      b.classList.toggle("has",picks[f.id]>0);
     });
     var slots=$("boxSlots");slots.innerHTML="";
     var filled=[];
-    FLAVORS.forEach(function(f){for(var i=0;i<picks[f.n];i++)filled.push(f);});
+    FLAVORS.forEach(function(f){for(var i=0;i<picks[f.id];i++)filled.push(f);});
     for(var s=0;s<size;s++){
       var d=document.createElement("div");d.className="slot";
       if(filled[s]){
         (function(f){
           d.className="slot full";
           var im=document.createElement("img");im.src=f.img;im.alt=fname(f);im.title=t("removeBite",{f:fname(f)});
-          im.addEventListener("click",function(){if(picks[f.n]>0){picks[f.n]--;render();}});
+          im.addEventListener("click",function(){if(picks[f.id]>0){picks[f.id]--;render();}});
           d.appendChild(im);
         })(filled[s]);
       }
@@ -1201,7 +1201,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var grid=$("collectionGrid");grid.innerHTML="";
     FLAVORS.forEach(function(f){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph"><img loading="lazy" decoding="async" src="'+(f.bowl||f.img)+'" alt="'+t("boxWord")+' '+fname(f)+'"></div><div class="bd"><h3>'+(LANG==="ar"?("بابلز "+f.n):(f.lat+" Bubbles"))+'</h3><div class="latname">'+(LANG==="ar"?(f.lat+" Bubbles"):f.n)+'</div><div class="price">'+t("boxWord")+' '+CARD_BOX+' '+t("pieces")+' · '+BOXES[CARD_BOX].p+' '+t("cur")+'</div><button class="ord" type="button" data-pick="'+f.n+'">'+t("orderFullBox")+'</button></div>';
+      a.innerHTML='<div class="ph"><img loading="lazy" decoding="async" src="'+(f.bowl||f.img)+'" alt="'+t("boxWord")+' '+fname(f)+'"></div><div class="bd"><h3>'+(LANG==="ar"?("بابلز "+f.n):(f.lat+" Bubbles"))+'</h3><div class="latname">'+(LANG==="ar"?(f.lat+" Bubbles"):f.n)+'</div><div class="price">'+t("boxWord")+' '+CARD_BOX+' '+t("pieces")+' · '+BOXES[CARD_BOX].p+' '+t("cur")+'</div><button class="ord" type="button" data-pick="'+f.id+'">'+t("orderFullBox")+'</button></div>';
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-pick]").forEach(function(a){
@@ -1221,7 +1221,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   /* boxes: the order can hold several boxes; flavor cards add full boxes with a qty control */
   function currentComplete(){return size>0&&totalPicks()===size;}
   function boxLabel(b){
-    var fl=FLAVORS.filter(function(f){return b.picks[f.n]>0;});
+    var fl=FLAVORS.filter(function(f){return b.picks[f.id]>0;});
     if(fl.length===1)return t("boxOf",{f:fname(fl[0]),s:b.size});
     return t("mixBox",{s:b.size});
   }
@@ -1230,7 +1230,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
   function addFlavorBox(f){
     var p={},s={};
-    FLAVORS.forEach(function(x){p[x.n]=(x.n===f?CARD_BOX:0);});
+    FLAVORS.forEach(function(x){p[x.id]=(x.id===f?CARD_BOX:0);});
     var fs=FLAVOR_SAUCE[f]||"صوص شوكولاتة";
     var pair=[fs, fs==="صوص شوكولاتة"?"صوص فراولة":"صوص شوكولاتة"];
     SAUCES.forEach(function(x){s[x]=pair.indexOf(x)>-1;});
@@ -1242,11 +1242,11 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function commitCurrent(){
     if(!currentComplete())return false;
     var p={},s={};
-    FLAVORS.forEach(function(x){p[x.n]=picks[x.n];});
+    FLAVORS.forEach(function(x){p[x.id]=picks[x.id];});
     SAUCES.forEach(function(x){s[x]=sauces[x];});
     boxes.push({size:size,picks:p,sauces:s,extra:$("extraSauce").checked,src:"builder"});
     size=5;
-    FLAVORS.forEach(function(x){picks[x.n]=0;});
+    FLAVORS.forEach(function(x){picks[x.id]=0;});
     SAUCES.forEach(function(x){sauces[x]=false;});
     $("extraSauce").checked=false;
     document.querySelectorAll("#sizeChips .chip").forEach(function(x){x.classList.toggle("on",x.dataset.size==="5");});
@@ -1291,7 +1291,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     $("readyText").value=summaryText();
     var lines=boxes.map(function(b,i){return boxLine(b,i);});
     Object.keys(cookies).filter(function(k){return cookies[k]>0;}).forEach(function(k){
-      var p=k.split("|");var c=COOKIES.filter(function(x){return x.n===p[0];})[0];
+      var p=k.split("|");var c=COOKIES.filter(function(x){return x.id===p[0];})[0];
       lines.push((c?cname(c):p[0])+(p[1]?" ("+vname(p[1])+")":"")+" ×"+cookies[k]);
     });
     $("readySummary").innerHTML=lines.map(function(l){return "<div>"+l+"</div>";}).join("")+(orderTotal()>0?'<div class="tot">'+t("sumTotal",{p:orderTotal()})+"</div>":"");
@@ -1317,16 +1317,34 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   });
 
   function initState(){
-    picks={};FLAVORS.forEach(function(f){picks[f.n]=0;});
-    cookies={};cookieVar={};
-    COOKIES.forEach(function(c){cookieVar[c.n]=0;c.variants.forEach(function(v){cookies[c.n+"|"+v.v]=0;});});
-    boxes=[];size=5;
-    SAUCES.forEach(function(x){sauces[x]=false;});
-    document.querySelectorAll("#sauceChips .chip").forEach(function(ch){ch.classList.remove("on");});
-    $("extraSauce").checked=false;
+    var ids={};FLAVORS.forEach(function(f){ids[f.id]=1;if(picks[f.id]==null)picks[f.id]=0;});
+    Object.keys(picks).forEach(function(k){if(!ids[k])delete picks[k];});
+    var validCk={};
+    COOKIES.forEach(function(c){
+      if(cookieVar[c.id]==null||cookieVar[c.id]>=c.variants.length)cookieVar[c.id]=0;
+      c.variants.forEach(function(v){var k=c.id+"|"+v.v;validCk[k]=1;if(cookies[k]==null)cookies[k]=0;});
+    });
+    Object.keys(cookies).forEach(function(k){if(!validCk[k])delete cookies[k];});
+    Object.keys(cookieVar).forEach(function(k){if(!COOKIES.some(function(c){return c.id===k;}))delete cookieVar[k];});
+    if(!BOXES[size])size=Object.keys(BOXES).map(Number).sort(function(a,b){return a-b;})[0]||5;
+    function trimSauces(smap,cap){var n=0;SAUCES.forEach(function(x){if(smap[x]){n++;if(n>cap)smap[x]=false;}});}
+    trimSauces(sauces,BOXES[size]?BOXES[size].s:0);
+    boxes=boxes.filter(function(b){
+      if(!BOXES[b.size])return false;
+      var tot=0;Object.keys(b.picks).forEach(function(k){if(!ids[k])delete b.picks[k];else tot+=b.picks[k];});
+      if(tot===0)return false;
+      trimSauces(b.sauces,BOXES[b.size].s);
+      return true;
+    });
+    if(!BOXES[CARD_BOX])CARD_BOX=Object.keys(BOXES).map(Number).sort(function(a,b){return a-b;})[0]||10;
   }
   function applyData(){
     EXTRA_SAUCE=SETTINGS.extra_sauce_price||0;
+    var ig=(SETTINGS.instagram||"sweetts00").replace(/^@/,"");
+    $("openDmBtn").href="https://ig.me/m/"+ig;
+    document.querySelectorAll(".igbtn").forEach(function(a){a.href="https://instagram.com/"+ig;});
+    var fl=$("footIg");if(fl){fl.href="https://instagram.com/"+ig;fl.textContent="إنستغرام @"+ig;}
+    var dn=$("delNote");if(dn)dn.textContent=SETTINGS.delivery_note?(" "+SETTINGS.delivery_note):"";
     $("extraSauceLbl").textContent=t("extraSauce")+(EXTRA_SAUCE>0?(" (+"+EXTRA_SAUCE+" "+t("cur")+")"):"");
     initState();buildMarquee();buildStrip();buildSizeChips();buildCollection();buildCookies();render();
   }
@@ -1386,7 +1404,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       if(res[3]&&res[3][0])SETTINGS=res[3][0];
       applyData();
       return true;
-    }).catch(function(){return false;});
+    }).catch(function(){
+      if(!window.__lmRetried){window.__lmRetried=true;return new Promise(function(res){setTimeout(function(){res(loadMenu());},1500);});}
+      return false;
+    });
   }
   function toast(msg){
     var t=$("opToast");t.textContent=msg;t.classList.add("show");
@@ -1445,7 +1466,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function renderOwnerFlavors(){
     var w=$("opFlavors");w.innerHTML="";
     if(!ALL_FLAVORS)ALL_FLAVORS=FLAVORS.map(function(f,i){return {id:f.id,ar:f.n,lat:f.lat,img:f.img,bowl:f.bowl,sort:i+1,active:true};});
-    ALL_FLAVORS.forEach(function(f){
+    (ALL_FLAVORS||[]).forEach(function(f){
       var row=document.createElement("div");row.className="op-row"+(f.active?"":" off");
       row.innerHTML='<img class="op-thumb" src="'+esc(f.bowl||f.img)+'" alt="">'+
         '<div class="op-fields">'+
@@ -1454,9 +1475,13 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         '<div class="op-actions"><label class="op-tgl"><input type="checkbox" data-k="active" '+(f.active?"checked":"")+'> '+t("available")+'</label>'+
         '<button class="op-btn" type="button" data-act="save">'+t("save")+'</button>'+
         '<button class="op-btn ghost" type="button" data-act="photo">'+t("changeBowl")+'</button>'+
+        '<button class="op-btn ghost" type="button" data-act="bitephoto">'+t("changeBite")+'</button>'+
         '<button class="op-btn danger" type="button" data-act="del">'+t("delFlavor")+'</button></div></div>';
       row.querySelector('[data-act="photo"]').addEventListener("click",function(){
         pickPhoto(function(url){f.bowl=url;row.querySelector(".op-thumb").src=url;});
+      });
+      row.querySelector('[data-act="bitephoto"]').addEventListener("click",function(){
+        pickPhoto(function(url){f.img=url;});
       });
       row.querySelector('[data-act="save"]').addEventListener("click",function(){
         f.ar=row.querySelector('[data-k="ar"]').value.trim();
@@ -1504,7 +1529,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function renderOwnerCookies(){
     var w=$("opCookies");w.innerHTML="";
     if(!ALL_COOKIES)ALL_COOKIES=COOKIES.map(function(c,i){return {id:c.id,ar:c.n,lat:c.lat,descr:c.descr,img:c.img,variants:c.variants,sort:i+1,active:true};});
-    ALL_COOKIES.forEach(function(c){
+    (ALL_COOKIES||[]).forEach(function(c){
       var row=document.createElement("div");row.className="op-row"+(c.active?"":" off");
       var vars=c.variants.map(function(v,i){
         return '<div class="op-var full"><div class="grow"><label>'+t("variant",{i:i+1})+'</label><input data-vn="'+i+'" value="'+esc(v.v)+'" placeholder="'+t("variantPh")+'"></div>'+
