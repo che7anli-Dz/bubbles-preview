@@ -50,6 +50,8 @@ header.scrolled{background:rgba(32,5,10,.92);backdrop-filter:blur(10px);border-b
 .brandlock.center{justify-content:center}
 .ready-steps{margin:10px 0 12px;padding-inline-start:22px;color:var(--burg);font-size:14.5px;line-height:1.9;font-weight:500}
 #readyText{width:100%;background:#fff;border:1.5px solid #d8c39a;border-radius:10px;padding:11px 12px;font-family:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);resize:none}
+.sumcard{background:#fff;border:1px solid #e5d3b3;text-align:start;padding:12px 14px;margin:10px 0 12px;font-size:14px;line-height:1.9;color:var(--ink)}
+.sumcard .tot{font-weight:800;color:var(--burg);border-top:1px dashed #d8c39a;margin-top:6px;padding-top:6px}
 .op-top .brandlock .bln{color:var(--cream)}
 .op-top .brandlock .bls{color:var(--gold2)}
 .logo .ln{font-family:'Playfair Display',serif;font-weight:700;font-size:23px;letter-spacing:.22em;color:var(--cream)}
@@ -614,6 +616,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="cbox" style="max-width:480px">
     <div class="brandlock center" style="margin-bottom:8px"><span class="lchip"><img src="img/logo-profile.webp" alt="Bubbles"></span><span><span class="bln">BUBBLES</span><div class="bls">CHEESECAKE · BARAKI</div></span></div>
     <h3 style="text-align:center"><span data-i18n="readyTitle">طلبك جاهز 🎀</span></h3>
+    <div id="readySummary" class="sumcard"></div>
     <p id="copiedLine" style="text-align:center;color:#2e7d32;font-weight:700;font-size:15.5px;margin:8px 0 14px"><span data-i18n="copiedLine">تم نسخ طلبك ✓ — افتح المحادثة والصقه هناك واضغط إرسال</span></p>
     <a class="op-btn" id="openDmBtn" href="https://ig.me/m/sweetts00" target="_blank" rel="noopener" style="width:100%;padding:16px;font-size:17px;background:var(--burg);color:var(--cream);text-decoration:none"><span data-i18n="openChat">افتح محادثة مع Bubbles</span></a>
     <div id="readyTextWrap" style="display:none;margin-top:12px">
@@ -1286,6 +1289,12 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
   function openReady(){
     $("readyText").value=summaryText();
+    var lines=boxes.map(function(b,i){return boxLine(b,i);});
+    Object.keys(cookies).filter(function(k){return cookies[k]>0;}).forEach(function(k){
+      var p=k.split("|");var c=COOKIES.filter(function(x){return x.n===p[0];})[0];
+      lines.push((c?cname(c):p[0])+(p[1]?" ("+vname(p[1])+")":"")+" ×"+cookies[k]);
+    });
+    $("readySummary").innerHTML=lines.map(function(l){return "<div>"+l+"</div>";}).join("")+(orderTotal()>0?'<div class="tot">'+t("sumTotal",{p:orderTotal()})+"</div>":"");
     $("readyTextWrap").style.display="none";
     $("infoModal").classList.remove("show");
     $("readyModal").classList.add("show");
