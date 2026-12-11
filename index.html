@@ -158,6 +158,17 @@ section{padding:84px 0;scroll-margin-top:84px}
 .cqty .qb:hover{background:var(--burg);color:var(--gold2)}
 .cqty .qv{min-width:30px;text-align:center;font-weight:800;font-size:16px;color:var(--ink)}
 button.ord.added{background:var(--burg);color:var(--gold2)}
+/* customer info modal */
+.modal{position:fixed;inset:0;z-index:120;display:none}
+.modal.show{display:block}
+.modal-back{position:absolute;inset:0;background:rgba(20,3,6,.72);backdrop-filter:blur(4px)}
+.modal-panel{position:absolute;inset-inline:0;bottom:0;max-height:94svh;overflow:auto;background:var(--paper);border-top:2px solid var(--gold);padding:26px 22px 30px;animation:modalUp .45s cubic-bezier(.22,.9,.3,1)}
+@keyframes modalUp{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:640px){.modal-panel{inset-inline:auto;left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(540px,92vw);border:1.5px solid var(--gold);animation:modalIn .4s cubic-bezier(.22,.9,.3,1)}@keyframes modalIn{from{transform:translate(-50%,-46%);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}}
+.modal-x{position:absolute;top:10px;inset-inline-end:12px;width:40px;height:40px;border:1px solid var(--lined);background:transparent;color:var(--burg);font-size:22px;line-height:1;display:grid;place-items:center}
+.modal-t{font-family:'Amiri',serif;font-size:30px;color:var(--burg);margin:6px 0 4px}
+.modal-panel .summary{margin:14px 0 6px}
+body.lock{overflow:hidden}
 .toggle{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700;color:var(--burg);cursor:pointer}
 .toggle input{display:none}
 .toggle .sw{width:50px;height:27px;border:1px solid var(--burg);position:relative;transition:.25s;flex:none}
@@ -228,7 +239,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 .cartbar.show{display:flex}
 .cartbar .ct{font-size:14.5px}
 .cartbar .ct b{color:var(--gold2)}
-.cartbar a{background:var(--gold);color:var(--burg3);font-weight:800;padding:10px 22px;font-size:14.5px;white-space:nowrap}
+.cartbar button{background:var(--gold);color:var(--burg3);font-weight:800;padding:10px 22px;font-size:14.5px;white-space:nowrap;border:none}
 
 /* reveals: visible by default (guard) */
 .rv{opacity:1}
@@ -401,35 +412,47 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="chips" id="sauceChips"></div>
       <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
       </div>
-      <h3 id="infoStep">2 — معلومات الطلبية</h3>
-      <form id="orderForm" novalidate>
-        <div class="frow">
-          <div><label for="fName">الاسم</label><input id="fName" type="text" placeholder="اسمك" autocomplete="name"></div>
-          <div><label for="fPhone">رقم التيليفون</label><input id="fPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel"></div>
-        </div>
-        <div class="frow">
-          <div><label for="fDate">تاريخ التوصيل</label><input id="fDate" type="date"></div>
-          <div><label for="fOcc">المناسبة</label>
-            <select id="fOcc">
-              <option value="بلا مناسبة">بلا مناسبة</option>
-              <option value="عيد ميلاد">عيد ميلاد</option>
-              <option value="هدية">هدية</option>
-              <option value="ضيافة">ضيافة</option>
-              <option value="أخرى">أخرى</option>
-            </select>
-          </div>
-        </div>
-        <div class="frow" style="grid-template-columns:1fr">
-          <div><label for="fNote">ملاحظة (اختياري)</label><textarea id="fNote" rows="2" placeholder="كتابة على الكيكة، عنوان التوصيل…"></textarea></div>
-        </div>
-        <div class="summary" id="summary"></div>
-        <div class="err" id="errBox"></div>
-        <button class="order-btn" type="submit">اطلب في إنستغرام 🎀</button>
-        <p class="hint">الثمن يتأكد في الخاص — التوصيل متوفر، وأسعار التوصيل عند شركة التوصيل.</p>
-      </form>
+      <div class="err" id="buildErr"></div>
+      <button class="order-btn" type="button" id="toInfoBtn">كمّل الطلبية ←</button>
+      <p class="hint">معلوماتك تتطلب غير في الخطوة الأخيرة — بعد ما تكمّل اختيارك.</p>
     </div>
   </div>
 </section>
+
+<!-- CUSTOMER INFO MODAL -->
+<div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-label="معلومات الزبون">
+  <div class="modal-back" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-x" type="button" data-close aria-label="سكّر">×</button>
+    <span class="tag">Last Step</span>
+    <h3 class="modal-t">معلومات الزبون</h3>
+    <form id="orderForm" novalidate>
+      <div class="summary" id="summary"></div>
+      <div class="frow">
+        <div><label for="fName">الاسم</label><input id="fName" type="text" placeholder="اسمك" autocomplete="name"></div>
+        <div><label for="fPhone">رقم التيليفون</label><input id="fPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+      </div>
+      <div class="frow">
+        <div><label for="fDate">تاريخ التوصيل</label><input id="fDate" type="date"></div>
+        <div><label for="fOcc">المناسبة</label>
+          <select id="fOcc">
+            <option value="بلا مناسبة">بلا مناسبة</option>
+            <option value="عيد ميلاد">عيد ميلاد</option>
+            <option value="هدية">هدية</option>
+            <option value="ضيافة">ضيافة</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow" style="grid-template-columns:1fr">
+        <div><label for="fNote">ملاحظة (اختياري)</label><textarea id="fNote" rows="2" placeholder="كتابة على الكيكة، عنوان التوصيل…"></textarea></div>
+      </div>
+      <div class="err" id="errBox"></div>
+      <button class="order-btn" type="submit">اطلب في إنستغرام 🎀</button>
+      <p class="hint">الثمن يتأكد في الخاص — التوصيل متوفر، وأسعار التوصيل عند شركة التوصيل.</p>
+    </form>
+  </div>
+</div>
 
 <!-- COOKIES -->
 <section class="cream" id="cookies" style="padding-top:0">
@@ -558,7 +581,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
 <div class="cartbar" id="cartbar">
   <span class="ct" id="cartText"></span>
-  <a href="#build">كمّل الطلبية</a>
+  <button type="button" id="cartGo">كمّل الطلبية</button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -607,8 +630,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   /* builder — flavor circles: tap or drag+throw into the box */
   var flavChips=$("flavChips");
   function addPick(f,fromEl){
-    if(size===0){flashErr("اختار حجم العلبة أولاً — ولا اطلب الكوكيز بلا علبة");return false;}
-    if(totalPicks()>=size){flashErr("العلبة تعمرت — نحّي حبة من العلبة ولا كبّر الحجم");return false;}
+    if(size===0){flashBuildErr("اختار حجم العلبة أولاً — ولا اطلب الكوكيز بلا علبة");return false;}
+    if(totalPicks()>=size){flashBuildErr("العلبة تعمرت — نحّي حبة من العلبة ولا كبّر الحجم");return false;}
     picks[f.n]++;render();
     if(window.gsap&&fromEl){
       gsap.fromTo(fromEl,{scale:.82},{scale:1,duration:.55,ease:"bubblePop"});
@@ -706,6 +729,20 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     });
   });
   function flashErr(msg){var e=$("errBox");e.textContent=msg;e.classList.add("show");setTimeout(function(){e.classList.remove("show");},3200);}
+  function flashBuildErr(msg){var e=$("buildErr");e.textContent=msg;e.classList.add("show");setTimeout(function(){e.classList.remove("show");},3400);}
+
+  /* customer info modal: opens only on «كمّل الطلبية» */
+  function openInfo(){
+    if(size>0&&totalPicks()>0&&totalPicks()<size){flashBuildErr("كمّل العلبة: اخترت "+totalPicks()+" من "+size+" حبات — ولا اختار «بلا علبة»");return;}
+    if(totalPicks()===0&&cookieTotal()===0){flashBuildErr("اختار علبة ولا كوكيز أولاً، ومبعد كمّل الطلبية");return;}
+    render();
+    $("infoModal").classList.add("show");document.body.classList.add("lock");
+  }
+  function closeInfo(){$("infoModal").classList.remove("show");document.body.classList.remove("lock");}
+  $("toInfoBtn").addEventListener("click",openInfo);
+  $("cartGo").addEventListener("click",openInfo);
+  document.querySelectorAll("[data-close]").forEach(function(el){el.addEventListener("click",closeInfo);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeInfo();});
   function summaryText(){
     var parts=FLAVORS.filter(function(f){return picks[f.n]>0;}).map(function(f){return f.n+" ×"+picks[f.n];});
     var ss=SAUCES.filter(function(s){return sauces[s];});
@@ -747,7 +784,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     }
     var t=totalPicks(), ct=cookieTotal();
     $("boxBlock").style.display=size>0?"":"none";
-    $("infoStep").textContent=(size>0?"4":"2")+" — معلومات الطلبية";
     $("countNote").textContent="اخترت "+t+" من "+size+" حبات"+(t<size?" — زيد "+(size-t)+" باش تكمل العلبة":" — العلبة كاملة 🎀");
     document.querySelectorAll("[data-cookie-qty]").forEach(function(qc){
       var n=cookies[qc.dataset.cookieQty];
