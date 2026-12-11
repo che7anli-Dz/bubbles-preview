@@ -535,7 +535,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   </div>
 </footer>
 
-<a class="sticky-cta" id="stickyCta" href="#collection">اطلب دروك 🎀</a>
 <div class="cartbar" id="cartbar">
   <span class="ct" id="cartText"></span>
   <button type="button" id="cartGo">أكد الطلبية</button>
@@ -609,19 +608,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
   /* header */
   addEventListener("scroll",function(){$("hdr").classList.toggle("scrolled",scrollY>40);},{passive:true});
-
-  /* sticky order button: shows when cart is empty and hero is out of view */
-  (function(){
-    var cta=$("stickyCta"), heroEl=document.getElementById("top");
-    function upd(){
-      if(typeof boxes==="undefined"||!boxes)return;
-      var empty=boxes.length===0&&cookieTotal()===0&&totalPicks()===0;
-      var heroOut=heroEl.getBoundingClientRect().bottom<80;
-      cta.classList.toggle("show",empty&&heroOut);
-    }
-    addEventListener("scroll",upd,{passive:true});
-    setInterval(upd,600);upd();
-  })();
 
   /* builder — flavor circles: tap or drag+throw into the box */
   var flavChips=$("flavChips");
