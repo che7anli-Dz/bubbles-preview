@@ -64,9 +64,13 @@ nav.main a:hover{opacity:1;color:var(--gold2)}
 .pill-outline:hover{background:var(--gold);color:var(--burg3)}
 .igbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);border-radius:30px;padding:8px 15px;color:var(--gold2);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
 .igbtn svg{width:17px;height:17px;flex:none}
-.langsw{display:flex;border:1px solid var(--line)}
-.langsw button{background:transparent;border:none;color:var(--cream);font-family:inherit;font-weight:700;font-size:12.5px;padding:9px 10px;cursor:pointer;opacity:.75}
-.langsw button.on{background:var(--gold);color:var(--burg3);opacity:1}
+.langsw{position:relative}
+.langsw .lcur{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);border-radius:30px;padding:7px 14px;background:transparent;color:var(--cream);font-size:16px;cursor:pointer;font-family:inherit}
+.langsw .lcur .car{color:var(--gold2);font-size:12px}
+.langsw .lmenu{position:absolute;top:calc(100% + 8px);inset-inline-start:0;background:#2b0810;border:1px solid var(--gold);border-radius:14px;padding:6px;display:none;flex-direction:column;gap:2px;min-width:150px;z-index:80;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.langsw.open .lmenu{display:flex}
+.langsw .lmenu button{display:flex;align-items:center;gap:9px;background:transparent;border:none;color:var(--cream);font-size:15px;padding:8px 10px;border-radius:9px;cursor:pointer;font-family:inherit;text-align:start}
+.langsw .lmenu button.on{background:rgba(201,162,75,.18);color:var(--gold2);font-weight:700}
 html[dir="ltr"] .logo .ls{letter-spacing:.3em}
 html[dir="ltr"] body{font-family:'Inter',system-ui,sans-serif}
 @media(max-width:760px){nav.main{display:none}.logo .ln{font-size:19px}}
@@ -410,7 +414,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     </nav>
     <div class="hcta">
       <a class="igbtn" href="https://instagram.com/sweetts00" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg><span data-i18n="igLabel">إنستغرام</span></a>
-      <div class="langsw" role="group" aria-label="Language"><button type="button" data-lang="ar" class="on">عربي</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
+      <div class="langsw" id="langSw" aria-label="Language"><button type="button" class="lcur" id="langCur"><span class="fl" id="langFlag">🇩🇿</span><span class="car">▾</span></button><div class="lmenu"><button type="button" data-lang="ar" class="on">🇩🇿 العربية</button><button type="button" data-lang="fr">🇫🇷 Français</button><button type="button" data-lang="en">🇬🇧 English</button></div></div>
       <a class="pill-outline" href="#build"><span data-i18n="orderNow">اطلب الآن</span></a>
     </div>
   </div>
@@ -918,18 +922,22 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     document.documentElement.dir=(LANG==="ar"?"rtl":"ltr");
     document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n);});
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.dataset.i18nPh);});
-    document.querySelectorAll(".langsw button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===LANG);});
+    document.querySelectorAll(".langsw .lmenu button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===LANG);});
+    var lf=$("langFlag");if(lf)lf.textContent=({ar:"🇩🇿",fr:"🇫🇷",en:"🇬🇧"})[LANG]||"🇩🇿";
     var lbl=$("extraSauceLbl");if(lbl)lbl.textContent=t("extraSauce")+(EXTRA_SAUCE>0?(" (+"+EXTRA_SAUCE+" "+t("cur")+")"):"");
     applyData();
     if($("ownerPanel").classList.contains("show"))renderOwner();
   }
-  document.querySelectorAll(".langsw button").forEach(function(b){
+  document.querySelectorAll(".langsw .lmenu button").forEach(function(b){
     b.addEventListener("click",function(){
       LANG=b.dataset.lang;
       try{localStorage.setItem("bub-lang",LANG);}catch(e){}
+      document.getElementById("langSw").classList.remove("open");
       applyLang();
     });
   });
+  document.getElementById("langCur").addEventListener("click",function(e){e.stopPropagation();document.getElementById("langSw").classList.toggle("open");});
+  document.addEventListener("click",function(){document.getElementById("langSw").classList.remove("open");});
 
   var FLAVORS=[
     {id:"strawberry",n:"فراولة",lat:"Strawberry",img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp"},
