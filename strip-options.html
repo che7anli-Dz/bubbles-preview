@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختيارات شريط النكهات — Bubbles</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#3a0a14;--deep:#20050a;--cream:#f6ecdd;--paper:#fdfaf4;--gold:#c9a24b;--gold2:#e8c87a;--ink:#2a1210;--mutd:#664646}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:Amiri,serif;padding:26px 14px 60px}
+h1{text-align:center;font-size:25px;margin:0 0 6px}
+.sub{text-align:center;color:#d8c3a5;margin:0 0 26px;font-size:15px}
+.opt{max-width:520px;margin:0 auto 40px}
+.opt h2{font-size:19px;color:var(--gold2);margin:0 0 4px}
+.opt p{color:#d8c3a5;margin:0 0 12px;font-size:15px}
+.stage{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 12px 16px;overflow:hidden}
+.strip{display:flex;gap:14px;overflow-x:auto;padding:8px 4px 4px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.fb{flex:0 0 auto;text-align:center;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;position:relative}
+.fb .fn{display:block;margin-top:7px;font-weight:800;font-size:15px;color:var(--burg)}
+.fb .cnt{position:absolute;top:-4px;inset-inline-end:2px;min-width:26px;height:26px;border-radius:50%;background:var(--burg);color:var(--gold2);font-weight:800;font-size:14px;display:none;place-items:center;border:2px solid var(--paper);z-index:3}
+.fb.has .cnt{display:grid}
+.box{margin-top:14px;border:1.5px dashed var(--gold);border-radius:14px;background:#f3e9d2;padding:12px;text-align:center}
+.box .t{font-weight:800;color:var(--burg);font-size:17px}
+.slots{display:flex;gap:8px;justify-content:center;margin-top:10px;min-height:52px}
+.slot{width:52px;height:52px;border-radius:50%;background:#efe3cb;box-shadow:inset 0 6px 12px rgba(90,60,20,.35),inset 0 -4px 8px rgba(255,255,255,.7);overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}
+/* 1 current gold circle */
+.o1 .circ{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 14px 26px rgba(58,10,20,.38),inset 0 -10px 18px rgba(0,0,0,.25);display:block}
+/* 2 big circle + gloss + name pill */
+.o2 .circ{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 16px 30px rgba(58,10,20,.4);display:block}
+.o2 .gl{position:absolute;top:4px;inset-inline-start:12px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 46%);pointer-events:none}
+.o2 .fn{background:var(--burg);color:var(--gold2);border-radius:20px;padding:2px 14px;display:inline-block;margin-top:9px}
+/* 3 rounded square cards */
+.o3 .circ{width:92px;height:92px;border-radius:22px;object-fit:cover;border:3px solid var(--gold);box-shadow:0 14px 26px rgba(58,10,20,.32);display:block}
+/* 4 flavor-colored ring */
+.o4 .circ{width:86px;height:86px;border-radius:50%;object-fit:cover;border:4px solid var(--rc,#c9a24b);box-shadow:0 12px 24px rgba(58,10,20,.3),0 0 0 3px #fff,0 0 18px var(--rc,#c9a24b);display:block}
+/* 5 heart badge */
+.o5 .circ{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 14px 26px rgba(58,10,20,.35);display:block}
+.o5 .hb{position:absolute;bottom:26px;inset-inline-end:-2px;background:var(--burg);color:var(--gold2);border:1.5px solid var(--gold);border-radius:16px;padding:1px 9px;font-size:12px;font-weight:800;z-index:2}
+</style></head>
+<body>
+<h1>شريط النكهات — الحبة المقضومة</h1>
+<p class="sub">اضغط على أي حبة في أي اختيار وتشوفها تزيد في العلبة تحتها</p>
+
+<div class="opt"><h2>1 — دائرة ذهبية (الحالية)</h2><p>الحبة المقضومة في دائرة بإطار ذهبي وظل عميق.</p>
+<div class="stage o1"><div class="strip" data-strip></div><div class="box"><div class="t">علبتك 🎀</div><div class="slots" data-slots></div></div></div></div>
+
+<div class="opt"><h2>2 — دائرة كبيرة بلمعة</h2><p>حبة أكبر بلمعة ضوئية، والاسم في شريط عنابي تحتها.</p>
+<div class="stage o2"><div class="strip" data-strip></div><div class="box"><div class="t">علبتك 🎀</div><div class="slots" data-slots></div></div></div></div>
+
+<div class="opt"><h2>3 — مربع مدوّر</h2><p>الحبة في إطار مربع بزوايا مدوّرة — تبان أكثر من الدائرة.</p>
+<div class="stage o3"><div class="strip" data-strip></div><div class="box"><div class="t">علبتك 🎀</div><div class="slots" data-slots></div></div></div></div>
+
+<div class="opt"><h2>4 — إطار بلون النكهة</h2><p>كل حبة إطارها بلون قلبها (أخضر للفستق، أحمر للفراولة…) مع توهج خفيف.</p>
+<div class="stage o4"><div class="strip" data-strip></div><div class="box"><div class="t">علبتك 🎀</div><div class="slots" data-slots></div></div></div></div>
+
+<div class="opt"><h2>5 — شارة «قلبها»</h2><p>الدائرة الذهبية مع شارة صغيرة تبين لون القلب بالاسم.</p>
+<div class="stage o5"><div class="strip" data-strip></div><div class="box"><div class="t">علبتك 🎀</div><div class="slots" data-slots></div></div></div></div>
+
+<script>
+var F=[
+ {id:'pistachio',ar:'فستق',rc:'#7da05a',core:'قلب فستق'},
+ {id:'strawberry',ar:'فراولة',rc:'#d84a6b',core:'قلب فراولة'},
+ {id:'choco',ar:'شوكولاتة',rc:'#6b3a22',core:'قلب شوكولاتة'},
+ {id:'blueberry',ar:'توت أزرق',rc:'#5a4a8a',core:'قلب توت'},
+ {id:'lemon',ar:'ليمون',rc:'#d9b93a',core:'قلب ليمون'},
+ {id:'mojito',ar:'موهيتو',rc:'#4fae8a',core:'قلب نعناع'}
+];
+document.querySelectorAll('[data-strip]').forEach(function(strip,si){
+  var stage=strip.closest('.stage');
+  var slots=stage.querySelector('[data-slots]');
+  for(var k=0;k<5;k++){var d=document.createElement('div');d.className='slot';slots.appendChild(d);}
+  F.forEach(function(f){
+    var b=document.createElement('button');b.className='fb';b.type='button';
+    b.style.setProperty('--rc',f.rc);
+    b.innerHTML='<img class="circ" src="img/bite-'+f.id+'.webp" alt="">'+(si===1?'<span class="gl"></span>':'')+(si===4?'<span class="hb">'+f.core+'</span>':'')+'<span class="cnt">0</span><span class="fn">'+f.ar+'</span>';
+    b.addEventListener('click',function(){
+      var empty=[].slice.call(slots.children).filter(function(s){return !s.querySelector('img');})[0];
+      if(!empty)return;
+      var img=document.createElement('img');img.src='img/bite-'+f.id+'.webp';empty.appendChild(img);
+      var c=b.querySelector('.cnt');c.textContent=+c.textContent+1;b.classList.add('has');
+    });
+    strip.appendChild(b);
+  });
+});
+</script>
+</body></html>
