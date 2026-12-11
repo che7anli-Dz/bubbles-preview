@@ -136,8 +136,11 @@ section{padding:84px 0;scroll-margin-top:84px}
 .chip.on .n{background:var(--gold);color:var(--burg3)}
 .count-note{margin-top:12px;font-size:14.5px;color:var(--mutd)}
 /* flavor circles (no frames) + box */
-.fbgrid{display:flex;flex-wrap:wrap;gap:18px 14px;justify-content:center;padding:8px 0 4px}
-.fbite{position:relative;width:88px;text-align:center;background:none;border:none;padding:0;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}
+.fstrip-wrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:2px -6px 0;padding:12px 6px 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.fstrip-wrap::-webkit-scrollbar{display:none}
+.fstrip{display:flex;gap:16px;width:max-content;padding:2px 6px;cursor:grab}
+.fstrip:active{cursor:grabbing}
+.fbite{position:relative;width:88px;flex:0 0 auto;text-align:center;background:none;border:none;padding:0;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer}
 .fbite:active{cursor:grabbing}
 .fbite .circ{width:76px;height:76px;margin:0 auto;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 10px 22px rgba(51,9,15,.22),inset 0 -8px 14px rgba(0,0,0,.18);pointer-events:none}
 .fbite .fn{display:block;margin-top:7px;font-weight:800;font-size:14.5px;color:var(--burg);pointer-events:none}
@@ -354,11 +357,11 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="chips" id="sizeChips"></div>
       <p class="sauce-note">طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀</p>
       <div id="boxBlock" style="display:none">
-      <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اضغط على الحبة ولا اسحبها للعلبة)</span></h3>
-      <div class="fbgrid" id="flavChips"></div>
+      <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اسحب الشريط بصباعك وارميه — واضغط على الحبة باش تزيدها)</span></h3>
+      <div class="fstrip-wrap" id="fstripWrap"><div class="fstrip" id="flavChips"></div></div>
       <div class="boxzone" id="boxZone">
         <div class="bz-t">علبتك 🎀</div>
-        <div class="bz-h">اسحب الحبة وارميها هنا — ولا اضغط عليها برك</div>
+        <div class="bz-h">اضغط على الحبة من الشريط باش تزيدها هنا</div>
         <div class="slots" id="boxSlots"></div>
       </div>
       <p class="count-note" id="countNote"></p>
@@ -682,47 +685,20 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var b=document.createElement("div");b.className="fbite";b.dataset.f=f.n;b.setAttribute("role","button");b.setAttribute("aria-label","زيد حبة "+f.n);
     b.innerHTML='<img class="circ" src="'+f.img+'" alt="'+f.n+'"><span class="gloss"></span><span class="cnt">0</span><span class="fn">'+f.n+'</span>';
     b.addEventListener("contextmenu",function(e){e.preventDefault();if(picks[f.n]>0){picks[f.n]--;render();}});
-    if(!(window.gsap&&window.Draggable)){
-      b.addEventListener("click",function(){addPick(f,b);});
-    }
+    var px=0,py=0,pt=0;
+    b.addEventListener("pointerdown",function(e){px=e.clientX;py=e.clientY;pt=Date.now();});
+    b.addEventListener("pointerup",function(e){
+      if(Math.abs(e.clientX-px)+Math.abs(e.clientY-py)<9&&Date.now()-pt<500){addPick(f,b);}
+    });
     flavChips.appendChild(b);
   });
   function setupDrag(){
     if(!(window.gsap&&window.Draggable&&window.InertiaPlugin))return;
     gsap.registerPlugin(Draggable,InertiaPlugin);
     if(window.CustomEase){gsap.registerPlugin(CustomEase);CustomEase.create("silk","M0,0 C0.22,0.9 0.3,1 1,1");CustomEase.create("bubblePop","M0,0 C0.34,1.4 0.64,1 1,1");}
-    document.querySelectorAll(".fbite").forEach(function(el){
-      var f=FLAVORS.filter(function(x){return x.n===el.dataset.f;})[0];
-      var added=false, pressX=0, pressY=0;
-      function overBox(){
-        var r=el.getBoundingClientRect(), z=$("boxZone").getBoundingClientRect();
-        var cx=r.left+r.width/2, cy=r.top+r.height/2;
-        return cx>z.left-24&&cx<z.right+24&&cy>z.top-24&&cy<z.bottom+24;
-      }
-      function reset(){gsap.to(el,{x:0,y:0,duration:.65,ease:"elastic.out(1,.55)",onComplete:function(){el.style.zIndex="";}});}
-      el.addEventListener("click",function(e){
-        if(Math.abs(e.clientX-pressX)+Math.abs(e.clientY-pressY)<10){addPick(f,el);}
-      });
-      var drag=Draggable.create(el,{
-        type:"x,y",inertia:true,bounds:"#builderCard",edgeResistance:.65,zIndexBoost:false,
-        onPress:function(e){added=false;pressX=e.clientX||0;pressY=e.clientY||0;el.style.zIndex=40;gsap.to(el,{scale:1.12,duration:.2});},
-        onRelease:function(){
-          gsap.to(el,{scale:1,duration:.25});
-          if(overBox()&&!added){added=true;addPick(f,el);}
-          gsap.delayedCall(.06,function(){if(!drag.isThrowing)reset();});
-        },
-        onThrowStart:function(){
-          if(added){gsap.killTweensOf(el);reset();}
-        },
-        onThrowUpdate:function(){
-          if(overBox()&&!added){added=true;addPick(f,el);gsap.killTweensOf(el);reset();}
-        },
-        onThrowComplete:function(){
-          if(overBox()&&!added){added=true;addPick(f,el);}
-          reset();
-        }
-      })[0];
-    });
+    var wrap=$("fstripWrap");
+    wrap.style.overflowX="hidden";
+    Draggable.create("#flavChips",{type:"x",inertia:true,bounds:wrap,edgeResistance:.7,throwResistance:1600,minDuration:.25,maxDuration:1.1});
   }
   var sauceChips=$("sauceChips");
   SAUCES.forEach(function(s){
@@ -903,7 +879,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       if(nb>0)txt="علباتك: <b>"+nb+"</b>";
       else if(t>0)txt="علبة قيد التكوين: <b>"+t+"/"+size+"</b>";
       if(ct>0)txt+=(txt?" + ":"طلبتك: ")+"كوكيز <b>×"+ct+"</b>";
-      txt+=" — <b>"+orderTotal()+" دج</b>";
+      if(orderTotal()>0)txt+=" — <b>"+orderTotal()+" دج</b>";
       $("cartText").innerHTML=txt;
     }
     else bar.classList.remove("show");
