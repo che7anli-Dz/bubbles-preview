@@ -152,12 +152,11 @@ section{padding:84px 0;scroll-margin-top:84px}
 .slot img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--gold);cursor:pointer}
 .slot.full{border:none;background:none}
 .flybite{position:fixed;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);z-index:90;pointer-events:none;box-shadow:0 14px 28px rgba(0,0,0,.35)}
-.crow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--lined);background:#fff;padding:12px 16px;margin-bottom:10px}
-.crow .cn{font-weight:800;color:var(--burg);font-size:15.5px}
-.crow .qty{display:flex;align-items:center;gap:10px}
-.crow .qb{width:36px;height:36px;border:1px solid var(--burg);background:transparent;color:var(--burg);font-size:19px;font-weight:800;display:grid;place-items:center;transition:.2s}
-.crow .qb:hover{background:var(--burg);color:var(--gold2)}
-.crow .qv{min-width:26px;text-align:center;font-weight:800;font-size:16px;color:var(--ink)}
+.cqty{display:none;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.cqty.show{display:flex}
+.cqty .qb{width:38px;height:38px;border:1px solid var(--burg);background:transparent;color:var(--burg);font-size:20px;font-weight:800;display:grid;place-items:center;transition:.2s}
+.cqty .qb:hover{background:var(--burg);color:var(--gold2)}
+.cqty .qv{min-width:30px;text-align:center;font-weight:800;font-size:16px;color:var(--ink)}
 button.ord.added{background:var(--burg);color:var(--gold2)}
 .toggle{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700;color:var(--burg);cursor:pointer}
 .toggle input{display:none}
@@ -399,9 +398,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <h3>3 — الصوصات</h3>
       <div class="chips" id="sauceChips"></div>
       <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> صوص إضافية</label>
-      <h3>4 — الكوكيز <span style="font-size:14px;color:var(--mutd)">(اختياري — يتزاد في نفس الطلبية)</span></h3>
-      <div id="cookieRows"></div>
-      <h3>5 — معلومات الطلبية</h3>
+      <h3>4 — معلومات الطلبية</h3>
       <form id="orderForm" novalidate>
         <div class="frow">
           <div><label for="fName">الاسم</label><input id="fName" type="text" placeholder="اسمك" autocomplete="name"></div>
@@ -690,18 +687,16 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function totalPicks(){var t=0;for(var k in picks)t+=picks[k];return t;}
   function cookieTotal(){var t=0;for(var k in cookies)t+=cookies[k];return t;}
 
-  /* cookies: add to the same order */
-  var cookieRows=$("cookieRows");
-  COOKIES.forEach(function(c){
-    var row=document.createElement("div");row.className="crow";
-    row.innerHTML='<span class="cn">'+c.n+'</span><span class="qty"><button type="button" class="qb" data-dec aria-label="نقص">−</button><span class="qv">0</span><button type="button" class="qb" data-inc aria-label="زيد">+</button></span>';
-    row.querySelector("[data-inc]").addEventListener("click",function(){cookies[c.n]++;render();});
-    row.querySelector("[data-dec]").addEventListener("click",function(){if(cookies[c.n]>0){cookies[c.n]--;render();}});
-    cookieRows.appendChild(row);
-  });
+  /* cookies: add to the same order, qty control lives on the photo cards */
   document.querySelectorAll("[data-cookie]").forEach(function(b){
+    var name=b.dataset.cookie;
+    var qc=document.createElement("div");qc.className="cqty";qc.dataset.cookieQty=name;
+    qc.innerHTML='<button type="button" class="qb" data-dec aria-label="نقص">−</button><span class="qv">0</span><button type="button" class="qb" data-inc aria-label="زيد">+</button>';
+    qc.querySelector("[data-inc]").addEventListener("click",function(){cookies[name]++;render();});
+    qc.querySelector("[data-dec]").addEventListener("click",function(){if(cookies[name]>0){cookies[name]--;render();}});
+    b.parentNode.insertBefore(qc,b.nextSibling);
     b.addEventListener("click",function(){
-      cookies[b.dataset.cookie]++;render();
+      cookies[name]++;render();
       if(window.gsap){gsap.fromTo(b,{scale:.94},{scale:1,duration:.4,ease:"bubblePop"});gsap.fromTo("#cartbar",{y:8},{y:0,duration:.35,ease:"silk"});}
     });
   });
@@ -747,8 +742,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     }
     var t=totalPicks(), ct=cookieTotal();
     $("countNote").textContent="اخترت "+t+" من "+size+" حبات"+(t<size?" — زيد "+(size-t)+" باش تكمل العلبة":" — العلبة كاملة 🎀");
-    COOKIES.forEach(function(c,i){
-      cookieRows.children[i].querySelector(".qv").textContent=cookies[c.n];
+    document.querySelectorAll("[data-cookie-qty]").forEach(function(qc){
+      var n=cookies[qc.dataset.cookieQty];
+      qc.querySelector(".qv").textContent=n;
+      qc.classList.toggle("show",n>0);
     });
     document.querySelectorAll("[data-cookie]").forEach(function(b){
       var n=cookies[b.dataset.cookie];
