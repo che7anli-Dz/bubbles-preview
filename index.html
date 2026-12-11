@@ -636,21 +636,25 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       el.addEventListener("click",function(e){
         if(Math.abs(e.clientX-pressX)+Math.abs(e.clientY-pressY)<10){addPick(f,el);}
       });
-      Draggable.create(el,{
+      var drag=Draggable.create(el,{
         type:"x,y",inertia:true,bounds:"#builderCard",edgeResistance:.65,zIndexBoost:false,
         onPress:function(e){added=false;pressX=e.clientX||0;pressY=e.clientY||0;el.style.zIndex=40;gsap.to(el,{scale:1.12,duration:.2});},
         onRelease:function(){
           gsap.to(el,{scale:1,duration:.25});
-          if(overBox()&&!added){added=true;this.kill();addPick(f,el);reset();}
+          if(overBox()&&!added){added=true;addPick(f,el);}
+          gsap.delayedCall(.06,function(){if(!drag.isThrowing)reset();});
+        },
+        onThrowStart:function(){
+          if(added){gsap.killTweensOf(el);reset();}
         },
         onThrowUpdate:function(){
-          if(overBox()&&!added){added=true;this.kill();addPick(f,el);reset();}
+          if(overBox()&&!added){added=true;addPick(f,el);gsap.killTweensOf(el);reset();}
         },
         onThrowComplete:function(){
           if(overBox()&&!added){added=true;addPick(f,el);}
           reset();
         }
-      });
+      })[0];
     });
   }
   var sauceChips=$("sauceChips");
