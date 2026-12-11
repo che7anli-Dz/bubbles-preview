@@ -31,6 +31,14 @@ h1{text-align:center;font-size:26px;margin:0 0 6px}
 .l3{display:flex;gap:6px}
 .l3 button{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;color:var(--cream);font-size:14px;cursor:pointer;font-family:Amiri,serif}
 .l3 button.on{border-color:var(--gold);background:rgba(201,162,75,.15);color:var(--gold2);font-weight:700}
+/* 5 flag dropdown */
+.l5{position:relative}
+.l5 .cur{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gold);border-radius:30px;padding:7px 14px;background:none;color:var(--cream);font-size:16px;cursor:pointer;font-family:Amiri,serif}
+.l5 .cur .car{color:var(--gold2);font-size:12px}
+.l5 .menu{position:absolute;top:calc(100% + 8px);left:0;background:#2b0810;border:1px solid var(--gold);border-radius:14px;padding:6px;display:none;flex-direction:column;gap:2px;min-width:150px;z-index:5;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.l5.open .menu{display:flex}
+.l5 .menu button{display:flex;align-items:center;gap:9px;background:none;border:none;color:var(--cream);font-size:15px;padding:8px 10px;border-radius:9px;cursor:pointer;font-family:Amiri,serif;text-align:left}
+.l5 .menu button.on{background:rgba(201,162,75,.18);color:var(--gold2);font-weight:700}
 /* 4 slider */
 .l4{position:relative;display:flex;border:1px solid var(--gold);border-radius:30px;padding:3px;background:rgba(201,162,75,.08)}
 .l4 .thumb{position:absolute;top:3px;bottom:3px;width:52px;border-radius:30px;background:var(--gold);transition:left .3s}
@@ -67,6 +75,14 @@ h1{text-align:center;font-size:26px;margin:0 0 6px}
 <div class="brand"><div><b>BUBBLES</b><small>CHEESECAKE · BARAKI</small></div><div class="logo">Sweetts<br>COOKIES</div></div></div>
 <div class="big"><div class="l4" data-slider style="transform:scale(1.3)"><span class="thumb"></span><button>EN</button><button>FR</button><button class="on">عربي</button></div></div></div>
 
+<div class="opt"><h2>5 — علم واحد + قائمة</h2><p>يبان غير علم اللغة الحالية — اضغط عليه تخرج قائمة بالأعلام واللغات تختار منها.</p>
+<div class="hdr"><div class="l5" data-flagdrop><button class="cur" type="button"><span class="fl">🇩🇿</span><span class="car">▾</span></button>
+<div class="menu"><button type="button" data-f="🇩🇿" class="on">🇩🇿 العربية</button><button type="button" data-f="🇫🇷">🇫🇷 Français</button><button type="button" data-f="🇬🇧">🇬🇧 English</button></div></div>
+<span class="igpill"><svg><use href="#ig"/></svg>إنستغرام</span>
+<div class="brand"><div><b>BUBBLES</b><small>CHEESECAKE · BARAKI</small></div><div class="logo">Sweetts<br>COOKIES</div></div></div>
+<div class="big"><div class="l5" data-flagdrop style="transform:scale(1.25)"><button class="cur" type="button"><span class="fl">🇩🇿</span><span class="car">▾</span></button>
+<div class="menu"><button type="button" data-f="🇩🇿" class="on">🇩🇿 العربية</button><button type="button" data-f="🇫🇷">🇫🇷 Français</button><button type="button" data-f="🇬🇧">🇬🇧 English</button></div></div></div></div>
+
 <script>
 document.querySelectorAll("[data-sw]").forEach(function(g){
   g.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){g.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");});});
@@ -74,6 +90,15 @@ document.querySelectorAll("[data-sw]").forEach(function(g){
 var LANGS=["العربية","Français","English"];
 document.querySelectorAll("[data-cycle]").forEach(function(b){
   var i=0;b.addEventListener("click",function(){i=(i+1)%3;b.querySelector("span").textContent=LANGS[i];});
+});
+document.querySelectorAll("[data-flagdrop]").forEach(function(g){
+  var cur=g.querySelector(".cur");
+  cur.addEventListener("click",function(e){e.stopPropagation();g.classList.toggle("open");});
+  g.querySelectorAll(".menu button").forEach(function(b){b.addEventListener("click",function(){
+    g.querySelectorAll(".menu button").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on");g.querySelector(".fl").textContent=b.getAttribute("data-f");g.classList.remove("open");
+  });});
+  document.addEventListener("click",function(){g.classList.remove("open");});
 });
 document.querySelectorAll("[data-slider]").forEach(function(g){
   var th=g.querySelector(".thumb"),bs=g.querySelectorAll("button");
