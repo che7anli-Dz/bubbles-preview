@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جودة الحبات — Bubbles</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--burg:#3a0a14;--deep:#20050a;--cream:#f6ecdd;--paper:#fdfaf4;--gold:#c9a24b;--gold2:#e8c87a;--ink:#2a1210;--mutd:#664646}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:Amiri,serif;padding:26px 14px 60px}
+h1{text-align:center;font-size:26px;margin:0 0 6px}
+.sub{text-align:center;color:#d8c3a5;margin:0 0 26px;font-size:16px}
+.opt{max-width:520px;margin:0 auto 44px}
+.opt h2{font-size:20px;color:var(--gold2);margin:0 0 4px}
+.opt p{color:#d8c3a5;margin:0 0 12px;font-size:15px}
+.stage{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 14px 16px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.fl{text-align:center;background:none;border:none;font-family:inherit;cursor:pointer}
+.fl .nm{font-weight:700;font-size:16px;color:var(--burg);margin-top:5px}
+.b25{display:inline-block;width:150px;height:150px;border-radius:50%;position:relative;overflow:hidden;border:3px solid var(--gold);box-shadow:0 14px 26px rgba(58,10,20,.35),inset 0 -10px 18px rgba(0,0,0,.25)}
+.b25 img{width:100%;height:100%;object-fit:cover;display:block}
+.b25::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);border-radius:50%}
+.b25.sm{width:92px;height:92px}
+.boxlbl{text-align:center;font-size:19px;font-weight:700;color:var(--burg);margin:14px 0 10px}
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.slot25{width:62px;height:62px;border-radius:50%;background:#efe3cb;box-shadow:inset 0 6px 12px rgba(90,60,20,.35),inset 0 -4px 8px rgba(255,255,255,.7);display:grid;place-items:center;overflow:hidden}
+.slot25 img{width:100%;height:100%;object-fit:cover}
+.cnt{text-align:center;color:var(--mutd);font-weight:700;margin-top:10px}
+.reset{display:block;margin:12px auto 0;background:none;border:1px solid var(--gold);color:var(--burg);border-radius:20px;padding:5px 16px;font-family:inherit;font-weight:700;cursor:pointer}
+.fly{position:fixed;z-index:99;pointer-events:none;border-radius:50%;object-fit:cover}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pop{animation:pop .35s}
+</style></head>
+<body>
+<h1>جودة الحبات — قارن بنفسك</h1>
+<p class="sub">نفس الشكل (الاختيار 2) — الفرق غير في جودة تصويرة الحبة</p>
+
+<div class="opt"><h2>الحالية — قصات من الريلز</h2><p>هاذي هي الحبات اللي في الموقع دروك، مقصوصة من فيديوهاتها.</p>
+<div class="stage"><div class="row">
+<div class="fl"><span class="b25"><img src="img/bite-strawberry.webp"></span><div class="nm">فراولة</div></div>
+<div class="fl"><span class="b25"><img src="img/bite-blueberry.webp"></span><div class="nm">توت أزرق</div></div>
+<div class="fl"><span class="b25"><img src="img/bite-mojito.webp"></span><div class="nm">موهيتو</div></div>
+<div class="fl"><span class="b25"><img src="img/bite-lotus.webp"></span><div class="nm">لوتس</div></div>
+</div></div></div>
+
+<div class="opt"><h2>الجديدة — جودة عالية</h2><p>حبات مصورة بجودة ستوديو: الدوامة لامعة وواضحة وقاعدة البسكويت باينة.</p>
+<div class="stage"><div class="row">
+<div class="fl"><span class="b25"><img src="img-hq/bite-strawberry.webp"></span><div class="nm">فراولة</div></div>
+<div class="fl"><span class="b25"><img src="img-hq/bite-blueberry.webp"></span><div class="nm">توت أزرق</div></div>
+<div class="fl"><span class="b25"><img src="img-hq/bite-mojito.webp"></span><div class="nm">موهيتو</div></div>
+<div class="fl"><span class="b25"><img src="img-hq/bite-lotus.webp"></span><div class="nm">لوتس</div></div>
+</div></div></div>
+
+<div class="opt"><h2>الشكل النهائي بالجودة العالية</h2><p>اضغط على النكهات تشوف الحبة تطير للعلبة — هكذا راح يبان في الموقع.</p>
+<div class="stage" data-demo>
+<div class="row">
+<button class="fl" data-f="strawberry"><span class="b25 sm"><img src="img-hq/bite-strawberry.webp"></span><div class="nm">فراولة</div></button>
+<button class="fl" data-f="blueberry"><span class="b25 sm"><img src="img-hq/bite-blueberry.webp"></span><div class="nm">توت أزرق</div></button>
+<button class="fl" data-f="mojito"><span class="b25 sm"><img src="img-hq/bite-mojito.webp"></span><div class="nm">موهيتو</div></button>
+<button class="fl" data-f="lotus"><span class="b25 sm"><img src="img-hq/bite-lotus.webp"></span><div class="nm">لوتس</div></button>
+</div>
+<div class="boxlbl">🎀 علبتك</div>
+<div class="slots"></div>
+<div class="cnt"></div>
+<button class="reset" type="button">عاود من الأول</button>
+</div></div>
+
+<script>
+var stage=document.querySelector('[data-demo]'),slotsEl=stage.querySelector('.slots'),cntEl=stage.querySelector('.cnt'),n=0;
+function build(){slotsEl.innerHTML='';for(var i=0;i<5;i++){var s=document.createElement('div');s.className='slot25';slotsEl.appendChild(s);}cntEl.textContent='اخترت 0 من 5 حبات';}
+build();
+stage.querySelector('.reset').addEventListener('click',function(){n=0;build();});
+stage.querySelectorAll('.fl').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    if(n>=5)return;
+    var slot=slotsEl.children[n],src=btn.querySelector('img');
+    var r1=src.getBoundingClientRect(),r2=slot.getBoundingClientRect();
+    var fly=document.createElement('img');fly.src=src.src;fly.className='fly';
+    fly.style.left=r1.left+'px';fly.style.top=r1.top+'px';fly.style.width=r1.width+'px';fly.style.height=r1.height+'px';
+    document.body.appendChild(fly);
+    fly.animate([
+      {left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px'},
+      {left:(r1.left+r2.left)/2+'px',top:(Math.min(r1.top,r2.top)-70)+'px',width:'70px',height:'70px',offset:.55},
+      {left:r2.left+'px',top:r2.top+'px',width:r2.width+'px',height:r2.height+'px'}
+    ],{duration:650,easing:'cubic-bezier(.3,.7,.3,1)'}).onfinish=function(){
+      fly.remove();
+      var im=document.createElement('img');im.src=src.src;slot.appendChild(im);slot.classList.add('pop');
+      n++;cntEl.textContent='اخترت '+n+' من 5 حبات';
+    };
+  });
+});
+</script>
+</body></html>
