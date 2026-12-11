@@ -296,7 +296,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     <a class="logo" href="#top"><span class="ln">BUBBLES</span><span class="ls">CHEESECAKE · BARAKI</span></a>
     <nav class="main">
       <a href="#collection">المجموعة</a>
-      <a href="#prices">الأسعار</a>
       <a href="#steps">كيفاش تطلب</a>
       <a href="#build">علبتك</a>
       <a href="#cookies">الكوكيز</a>
@@ -342,19 +341,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <p>18 ذوق من منيوها الحقيقي — اختار ذوق واطلب علبة كاملة، ولا كوّن علبتك بنفسك من فوق.</p>
     </div>
     <div class="grid" id="collectionGrid"></div>
-  </div>
-</section>
-
-<!-- PRICES -->
-<section id="prices">
-  <div class="wrap">
-    <div class="shead rv">
-      <span class="tag">Prices</span>
-      <h2>أسعار العلب</h2>
-      <div class="rule"></div>
-      <p>كل علبة بصوصاتها — وطلبات أكثر من 100 حبة عندها عرض خاص وتخفيض 🎀</p>
-    </div>
-    <div class="pgrid" id="priceGrid"></div>
   </div>
 </section>
 
@@ -627,24 +613,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
   /* header */
   addEventListener("scroll",function(){$("hdr").classList.toggle("scrolled",scrollY>40);},{passive:true});
-
-  /* prices cards (from BOXES) */
-  (function(){
-    var grid=$("priceGrid");
-    Object.keys(BOXES).forEach(function(k){
-      var b=BOXES[k];
-      var d=document.createElement("div");d.className="pbox rv"+(k==="10"?" hot":"");
-      d.innerHTML=(k==="10"?'<span class="hotb">الأكثر طلباً</span>':"")+'<div class="sz">'+k+' حبات</div><div class="sc">+ '+b.s+' صوص'+(b.s>1?"ات":"")+'</div><div class="pr">'+b.p+' دج</div><button type="button" class="go" data-setsize="'+k+'">كوّنها</button>';
-      grid.appendChild(d);
-    });
-    grid.querySelectorAll("[data-setsize]").forEach(function(btn){
-      btn.addEventListener("click",function(){
-        var chip=document.querySelector('#sizeChips [data-size="'+btn.dataset.setsize+'"]');
-        if(chip)chip.click();
-        document.getElementById("build").scrollIntoView({behavior:"smooth"});
-      });
-    });
-  })();
 
   /* sticky order button: shows when cart is empty and hero is out of view */
   (function(){
