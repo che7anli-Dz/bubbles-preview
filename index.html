@@ -334,6 +334,26 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 .op-row{background:#fff;border:1px solid var(--lined);padding:14px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
 .op-row.off{opacity:.55}
 .op-thumb{width:84px;height:84px;object-fit:cover;border:1px solid var(--lined);cursor:pointer;flex:none;background:var(--cream2)}
+.ph{position:relative;cursor:pointer}
+.pbadge{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(32,5,10,.85);color:var(--cream);font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid var(--gold);z-index:3}
+.gal-box{position:relative;max-width:560px;margin:6vh auto;background:var(--paper);color:var(--ink);border:1px solid var(--lined);padding:18px 16px 14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.gal-title{font-family:Amiri,serif;font-size:24px;color:var(--burg);text-align:center;margin-bottom:10px}
+.gal-stage{position:relative}
+.gal-stage img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--cream2)}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(32,5,10,.8);color:var(--cream);font-size:24px;line-height:1;cursor:pointer;z-index:2}
+#galPrev{inset-inline-start:8px}#galNext{inset-inline-end:8px}
+.gal-x{position:absolute;top:8px;inset-inline-end:10px;background:none;border:none;font-size:26px;color:var(--burg);cursor:pointer;z-index:3}
+.gal-count{text-align:center;color:var(--mutd);font-weight:700;margin:8px 0 6px}
+.gal-thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gal-thumbs img{width:56px;height:56px;object-fit:cover;cursor:pointer;border:2px solid transparent;opacity:.65}
+.gal-thumbs img.on{border-color:var(--gold);opacity:1}
+.op-photos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.op-ph{position:relative;width:62px;height:62px;flex:none}
+.op-ph img{width:100%;height:100%;object-fit:cover;border:1px solid var(--lined)}
+.op-ph .main-tag{position:absolute;bottom:0;inset-inline:0;background:rgba(32,5,10,.8);color:var(--gold2);font-size:10px;text-align:center;padding:1px 0}
+.op-ph .ph-x{position:absolute;top:-7px;inset-inline-end:-7px;width:20px;height:20px;border-radius:50%;background:var(--burg);color:#fff;border:1px solid var(--gold);font-size:13px;line-height:1;cursor:pointer;padding:0}
+.op-ph-add{width:62px;height:62px;border:1.5px dashed var(--gold);background:transparent;color:var(--gold2);font-size:22px;cursor:pointer;flex:none}
+.op-ph-lbl{font-size:12px;color:var(--mutd);width:100%}
 .op-fields{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
 .op-fields .full{grid-column:1/-1}
 .op-fields label{font-size:12px;font-weight:700;color:var(--burg);display:block;margin-bottom:3px}
@@ -612,6 +632,15 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   </div>
 </div>
 
+<div class="modal" id="galModal" role="dialog" aria-modal="true">
+  <div class="gal-box">
+    <button class="gal-x" id="galClose" type="button" aria-label="×">×</button>
+    <div class="gal-title" id="galTitle"></div>
+    <div class="gal-stage"><button class="gal-nav" id="galPrev" type="button" aria-label="‹">‹</button><img id="galImg" alt=""><button class="gal-nav" id="galNext" type="button" aria-label="›">›</button></div>
+    <div class="gal-count" id="galCount"></div>
+    <div class="gal-thumbs" id="galThumbs"></div>
+  </div>
+</div>
 <div class="cmodal" id="readyModal" role="dialog" aria-label="Order ready">
   <div class="cbox" style="max-width:480px">
     <div class="brandlock center" style="margin-bottom:8px"><span class="lchip"><img src="img/logo-profile.webp" alt="Bubbles"></span><span><span class="bln">BUBBLES</span><div class="bls">CHEESECAKE · BARAKI</div></span></div>
@@ -726,7 +755,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     addFlavor:"+ إضافة نكهة جديدة",opBoxesNote:"سعر كل علبة وعدد الصلصات المرافقة لها.",
     opCookiesNote:"منتجات الكوكيز: الأسعار حسب النوع، والوصف، والصورة بالضغط عليها.",opSettingsNote:"إعدادات عامة للموقع.",
     setExtraL:"سعر الصلصة الإضافية (دج) — 0 = بدون زيادة",setIgL:"حساب إنستغرام (بدون @)",setNoteL:"ملاحظة التوصيل",setSave:"حفظ الإعدادات",
-    nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية",available:"متوفر في الموقع",save:"حفظ",changeBowl:"تغيير صورة العلبة",changeBite:"تغيير صورة الحبة",delFlavor:"حذف النكهة",
+    nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية",available:"متوفر في الموقع",save:"حفظ",changeBowl:"تغيير صورة العلبة",changeBite:"تغيير صورة الحبة",delFlavor:"حذف النكهة",nPhotos:"{n} تصاور",photosLabel:"التصاور (حتى 5 — الأولى هي الرئيسية)",addPhoto:"زيد تصويرة",mainPhoto:"رئيسية",
     boxLabel:"العلبة",priceL:"السعر (دج)",saucesCount:"عدد الصلصات المرافقة",descrL:"الوصف",variant:"النوع {i}",variantPh:"اتركيه فارغاً إذا كان نوعاً واحداً",
     del:"حذف",addVariant:"+ إضافة نوع",changePhoto:"تغيير الصورة",
     codeEmpty:"أدخلي الرمز أولاً",codeBad:"الرمز خاطئ — حاولي مرة أخرى",codeFail:"تعذّر التحقق — تحققي من الاتصال وحاولي مرة أخرى",
@@ -784,7 +813,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     addFlavor:"+ Ajouter un parfum",opBoxesNote:"Le prix de chaque boîte et le nombre de sauces incluses.",
     opCookiesNote:"Produits cookies : prix par type, description, et photo en la touchant.",opSettingsNote:"Réglages généraux du site.",
     setExtraL:"Prix de la sauce supplémentaire (DA) — 0 = sans supplément",setIgL:"Compte Instagram (sans @)",setNoteL:"Note de livraison",setSave:"Enregistrer les réglages",
-    nameAr:"Nom en arabe",nameEn:"Nom en anglais",available:"Visible sur le site",save:"Enregistrer",changeBowl:"Changer la photo de la boîte",changeBite:"Changer la photo de la bouchée",delFlavor:"Supprimer le parfum",
+    nameAr:"Nom en arabe",nameEn:"Nom en anglais",available:"Visible sur le site",save:"Enregistrer",changeBowl:"Changer la photo de la boîte",changeBite:"Changer la photo de la bouchée",delFlavor:"Supprimer le parfum",nPhotos:"{n} photos",photosLabel:"Photos (5 max — la première est la principale)",addPhoto:"Ajouter une photo",mainPhoto:"Principale",
     boxLabel:"Boîte",priceL:"Prix (DA)",saucesCount:"Sauces incluses",descrL:"Description",variant:"Type {i}",variantPh:"Laisser vide si un seul type",
     del:"Supprimer",addVariant:"+ Ajouter un type",changePhoto:"Changer la photo",
     codeEmpty:"Entrez d'abord le code",codeBad:"Code incorrect — réessayez",codeFail:"Vérification impossible — vérifiez la connexion et réessayez",
@@ -842,7 +871,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     addFlavor:"+ Add a new flavor",opBoxesNote:"The price of each box and how many sauces come with it.",
     opCookiesNote:"Cookie products: prices per type, description, and photo by tapping it.",opSettingsNote:"General site settings.",
     setExtraL:"Extra sauce price (DZD) — 0 = no extra charge",setIgL:"Instagram account (without @)",setNoteL:"Delivery note",setSave:"Save settings",
-    nameAr:"Name in Arabic",nameEn:"Name in English",available:"Visible on the site",save:"Save",changeBowl:"Change box photo",changeBite:"Change bite photo",delFlavor:"Delete flavor",
+    nameAr:"Name in Arabic",nameEn:"Name in English",available:"Visible on the site",save:"Save",changeBowl:"Change box photo",changeBite:"Change bite photo",delFlavor:"Delete flavor",nPhotos:"{n} photos",photosLabel:"Photos (up to 5 — first is the main one)",addPhoto:"Add photo",mainPhoto:"Main",
     boxLabel:"Box",priceL:"Price (DZD)",saucesCount:"Included sauces",descrL:"Description",variant:"Type {i}",variantPh:"Leave empty if a single type",
     del:"Delete",addVariant:"+ Add a type",changePhoto:"Change photo",
     codeEmpty:"Enter the code first",codeBad:"Wrong code — try again",codeFail:"Could not verify — check the connection and try again",
@@ -1043,11 +1072,60 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
 
   /* cookies: cards built from data; add to the same order, qty control on the cards */
+  function photosOf(main,extras){
+    var out=[];
+    if(main)out.push(main);
+    (extras||[]).forEach(function(p){if(p&&out.indexOf(p)<0)out.push(p);});
+    return out.slice(0,5);
+  }
+  var GAL={list:[],i:0};
+  function galShow(){
+    $("galImg").src=GAL.list[GAL.i];
+    $("galCount").textContent=(GAL.i+1)+" / "+GAL.list.length;
+    $("galThumbs").querySelectorAll("img").forEach(function(im,j){im.classList.toggle("on",j===GAL.i);});
+    var multi=GAL.list.length>1;
+    $("galPrev").style.display=multi?"":"none";$("galNext").style.display=multi?"":"none";
+  }
+  function openGallery(list,title){
+    if(!list.length)return;
+    GAL.list=list;GAL.i=0;
+    $("galTitle").textContent=title;
+    var th=$("galThumbs");th.innerHTML="";
+    list.forEach(function(src,j){
+      var im=document.createElement("img");im.src=src;im.alt="";
+      im.addEventListener("click",function(){GAL.i=j;galShow();});
+      th.appendChild(im);
+    });
+    galShow();
+    $("galModal").classList.add("show");document.body.classList.add("lock");
+  }
+  function closeGallery(){$("galModal").classList.remove("show");document.body.classList.remove("lock");}
+  $("galClose").addEventListener("click",closeGallery);
+  $("galModal").addEventListener("click",function(e){if(e.target===$("galModal"))closeGallery();});
+  $("galPrev").addEventListener("click",function(){GAL.i=(GAL.i-1+GAL.list.length)%GAL.list.length;galShow();});
+  $("galNext").addEventListener("click",function(){GAL.i=(GAL.i+1)%GAL.list.length;galShow();});
+  document.addEventListener("keydown",function(e){
+    if(!$("galModal").classList.contains("show"))return;
+    if(e.key==="Escape")closeGallery();
+    if(e.key==="ArrowLeft")$("galPrev").click();
+    if(e.key==="ArrowRight")$("galNext").click();
+  });
+  (function(){
+    var sx=null;
+    $("galImg").addEventListener("touchstart",function(e){sx=e.touches[0].clientX;},{passive:true});
+    $("galImg").addEventListener("touchend",function(e){
+      if(sx===null)return;
+      var dx=e.changedTouches[0].clientX-sx;sx=null;
+      if(dx>40)$("galPrev").click();else if(dx<-40)$("galNext").click();
+    },{passive:true});
+  })();
   function buildCookies(){
     var grid=$("cookiesGrid");grid.innerHTML="";
     COOKIES.forEach(function(c){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+'<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+cname(c)+'"></div><div class="bd"><h3>'+cname(c)+'</h3><div class="latname">'+(LANG==="ar"?c.lat:c.n)+'</div><p>'+cdescr(c)+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.id+'"></div>':'')+'<div class="price" data-price="'+c.id+'"></div><button class="ord" type="button" data-cookie="'+c.id+'">'+t("orderIt")+'</button></div>';
+      var cps=photosOf(c.img,c.photos);
+      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+(cps.length>1?'<span class="pbadge">'+t("nPhotos",{n:cps.length})+'</span>':'')+'<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+cname(c)+'"></div><div class="bd"><h3>'+cname(c)+'</h3><div class="latname">'+(LANG==="ar"?c.lat:c.n)+'</div><p>'+cdescr(c)+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.id+'"></div>':'')+'<div class="price" data-price="'+c.id+'"></div><button class="ord" type="button" data-cookie="'+c.id+'">'+t("orderIt")+'</button></div>';
+      (function(cc,ps){a.querySelector(".ph").addEventListener("click",function(){openGallery(ps,cname(cc));});})(c,cps);
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-vchips]").forEach(function(wrap){
@@ -1201,7 +1279,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var grid=$("collectionGrid");grid.innerHTML="";
     FLAVORS.forEach(function(f){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph"><img loading="lazy" decoding="async" src="'+(f.bowl||f.img)+'" alt="'+t("boxWord")+' '+fname(f)+'"></div><div class="bd"><h3>'+(LANG==="ar"?("بابلز "+f.n):(f.lat+" Bubbles"))+'</h3><div class="latname">'+(LANG==="ar"?(f.lat+" Bubbles"):f.n)+'</div><div class="price">'+t("boxWord")+' '+CARD_BOX+' '+t("pieces")+' · '+BOXES[CARD_BOX].p+' '+t("cur")+'</div><button class="ord" type="button" data-pick="'+f.id+'">'+t("orderFullBox")+'</button></div>';
+      var fps=photosOf(f.bowl||f.img,f.photos);
+      a.innerHTML='<div class="ph">'+(fps.length>1?'<span class="pbadge">'+t("nPhotos",{n:fps.length})+'</span>':'')+'<img loading="lazy" decoding="async" src="'+(f.bowl||f.img)+'" alt="'+t("boxWord")+' '+fname(f)+'"></div><div class="bd"><h3>'+(LANG==="ar"?("بابلز "+f.n):(f.lat+" Bubbles"))+'</h3><div class="latname">'+(LANG==="ar"?(f.lat+" Bubbles"):f.n)+'</div><div class="price">'+t("boxWord")+' '+CARD_BOX+' '+t("pieces")+' · '+BOXES[CARD_BOX].p+' '+t("cur")+'</div><button class="ord" type="button" data-pick="'+f.id+'">'+t("orderFullBox")+'</button></div>';
+      (function(ff,ps){a.querySelector(".ph").addEventListener("click",function(){openGallery(ps,fname(ff));});})(f,fps);
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-pick]").forEach(function(a){
@@ -1398,9 +1478,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       restGet("bub_settings","select=*&id=eq.1")
     ]).then(function(res){
       ALL_FLAVORS=res[0];ALL_COOKIES=res[2];
-      FLAVORS=res[0].filter(function(f){return f.active;}).map(function(f){return {id:f.id,n:f.ar,lat:f.lat,img:f.img,bowl:f.bowl};});
+      FLAVORS=res[0].filter(function(f){return f.active;}).map(function(f){return {id:f.id,n:f.ar,lat:f.lat,img:f.img,bowl:f.bowl,photos:f.photos||[]};});
       BOXES={};res[1].forEach(function(b){BOXES[b.size]={p:b.price,s:b.sauces};});
-      COOKIES=res[2].filter(function(c){return c.active;}).map(function(c){return {id:c.id,n:c.ar,lat:c.lat,descr:c.descr,img:c.img,badge:BADGES[c.id]||"",variants:c.variants};});
+      COOKIES=res[2].filter(function(c){return c.active;}).map(function(c){return {id:c.id,n:c.ar,lat:c.lat,descr:c.descr,img:c.img,badge:BADGES[c.id]||"",variants:c.variants,photos:c.photos||[]};});
       if(res[3]&&res[3][0])SETTINGS=res[3][0];
       applyData();
       return true;
@@ -1463,6 +1543,43 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     renderOwnerFlavors();renderOwnerBoxes();renderOwnerCookies();renderOwnerSettings();
   }
   window.__renderOwner=renderOwner;
+  function photoStrip(row,item,mainKey,thumbSel){
+    if(!item.photos)item.photos=[];
+    var wrap=row.querySelector(".op-photos");
+    if(!wrap)return;
+    wrap.innerHTML="";
+    var lbl=document.createElement("div");lbl.className="op-ph-lbl";lbl.textContent=t("photosLabel");
+    wrap.appendChild(lbl);
+    var all=photosOf(item[mainKey],item.photos);
+    all.forEach(function(src,j){
+      var ph=document.createElement("div");ph.className="op-ph";
+      ph.innerHTML='<img src="'+esc(src)+'" alt="">'+(j===0?'<span class="main-tag">'+t("mainPhoto")+'</span>':'')+'<button class="ph-x" type="button" aria-label="×">×</button>';
+      ph.querySelector(".ph-x").addEventListener("click",function(){
+        if(j===0){
+          if(item.photos.length){item[mainKey]=item.photos[0];item.photos=item.photos.slice(1);}
+          else item[mainKey]="";
+        }else{
+          item.photos.splice(j-1,1);
+        }
+        var th=row.querySelector(thumbSel);if(th)th.src=item[mainKey]||"";
+        photoStrip(row,item,mainKey,thumbSel);
+      });
+      wrap.appendChild(ph);
+    });
+    if(all.length<5){
+      var add=document.createElement("button");add.className="op-ph-add";add.type="button";add.textContent="+";
+      add.title=t("addPhoto");
+      add.addEventListener("click",function(){
+        pickPhoto(function(url){
+          if(!item[mainKey])item[mainKey]=url;
+          else item.photos.push(url);
+          var th=row.querySelector(thumbSel);if(th)th.src=item[mainKey];
+          photoStrip(row,item,mainKey,thumbSel);
+        });
+      });
+      wrap.appendChild(add);
+    }
+  }
   function renderOwnerFlavors(){
     var w=$("opFlavors");w.innerHTML="";
     if(!ALL_FLAVORS)ALL_FLAVORS=FLAVORS.map(function(f,i){return {id:f.id,ar:f.n,lat:f.lat,img:f.img,bowl:f.bowl,sort:i+1,active:true};});
@@ -1476,9 +1593,11 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         '<button class="op-btn" type="button" data-act="save">'+t("save")+'</button>'+
         '<button class="op-btn ghost" type="button" data-act="photo">'+t("changeBowl")+'</button>'+
         '<button class="op-btn ghost" type="button" data-act="bitephoto">'+t("changeBite")+'</button>'+
-        '<button class="op-btn danger" type="button" data-act="del">'+t("delFlavor")+'</button></div></div>';
+        '<button class="op-btn danger" type="button" data-act="del">'+t("delFlavor")+'</button></div>'+
+        '<div class="op-photos full"></div></div>';
+      photoStrip(row,f,"bowl",".op-thumb");
       row.querySelector('[data-act="photo"]').addEventListener("click",function(){
-        pickPhoto(function(url){f.bowl=url;row.querySelector(".op-thumb").src=url;});
+        pickPhoto(function(url){f.bowl=url;row.querySelector(".op-thumb").src=url;photoStrip(row,f,"bowl",".op-thumb");});
       });
       row.querySelector('[data-act="bitephoto"]').addEventListener("click",function(){
         pickPhoto(function(url){f.img=url;});
@@ -1502,7 +1621,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
   $("addFlavor").addEventListener("click",function(){
     var id="f"+Date.now().toString(36);
-    var nf={id:id,ar:T.ar.newFlavorAr,lat:T.ar.newFlavorLat,img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",sort:(ALL_FLAVORS?ALL_FLAVORS.length:0)+1,active:true};
+    var nf={id:id,ar:T.ar.newFlavorAr,lat:T.ar.newFlavorLat,img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",photos:[],sort:(ALL_FLAVORS?ALL_FLAVORS.length:0)+1,active:true};
     rpc("bub_upsert_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_row:nf}).then(function(){
       toast(t("addedFlavor"));loadMenu().then(renderOwnerFlavors);
     }).catch(function(){toast(t("addFail"));});
@@ -1545,7 +1664,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         '<div class="op-actions"><button class="op-btn ghost" type="button" data-act="vadd">'+t("addVariant")+'</button>'+
         '<label class="op-tgl"><input type="checkbox" data-k="active" '+(c.active?"checked":"")+'> '+t("available")+'</label>'+
         '<button class="op-btn" type="button" data-act="save">'+t("save")+'</button>'+
-        '<button class="op-btn ghost" type="button" data-act="photo">'+t("changePhoto")+'</button></div></div>';
+        '<button class="op-btn ghost" type="button" data-act="photo">'+t("changePhoto")+'</button></div>'+
+        '<div class="op-photos full"></div></div>';
       function readVars(){
         var out=[];
         row.querySelectorAll("[data-vn]").forEach(function(inp){
@@ -1554,8 +1674,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         });
         return out.length?out:[{v:"",p:0}];
       }
+      photoStrip(row,c,"img",".op-thumb");
       row.querySelector('[data-act="photo"]').addEventListener("click",function(){
-        pickPhoto(function(url){c.img=url;row.querySelector(".op-thumb").src=url;});
+        pickPhoto(function(url){c.img=url;row.querySelector(".op-thumb").src=url;photoStrip(row,c,"img",".op-thumb");});
       });
       row.querySelector('[data-act="vadd"]').addEventListener("click",function(){
         c.variants=readVars();c.variants.push({v:"",p:0});renderOwnerCookies();
