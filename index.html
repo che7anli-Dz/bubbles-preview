@@ -60,7 +60,7 @@ nav a:hover{border-color:var(--line);background:rgba(255,255,255,.05)}
 .bf1{width:92px;height:92px;top:16%;inset-inline-start:6%}
 .bf2{width:64px;height:64px;top:30%;inset-inline-end:8%}
 .bf3{width:52px;height:52px;top:12%;inset-inline-end:22%}
-.pathbite{position:absolute;z-index:2;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.pathbite{position:absolute;z-index:2;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4);box-shadow:0 14px 30px rgba(0,0,0,.4);left:8%;top:62%;margin:-29px 0 0 -29px}
 .scrollcue{position:absolute;bottom:16px;inset-inline-start:50%;transform:translateX(50%);z-index:4;color:var(--mut);font-size:12px;text-align:center}
 .scrollcue::after{content:'';display:block;width:1px;height:34px;background:linear-gradient(var(--pink),transparent);margin:6px auto 0}
 /* marquee */
@@ -144,7 +144,7 @@ form select option{background:#241a20}
 .why-item p{color:var(--mut);font-size:14.5px}
 .pathbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:10px;overflow:hidden}
 .pathbox svg{width:100%;height:auto;display:block}
-.pathbite2{position:absolute;width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4);box-shadow:0 12px 26px rgba(0,0,0,.4);top:0;left:0}
+.pathbite2{position:absolute;width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.4);box-shadow:0 12px 26px rgba(0,0,0,.4);left:8.5%;top:84%;margin:-27px 0 0 -27px}
 /* table */
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r);overflow:hidden}
 th,td{padding:15px 18px;text-align:right;border-bottom:1px solid var(--line);font-size:15px}
@@ -607,13 +607,12 @@ footer .soc a:hover{border-color:var(--pink);color:var(--pink)}
     gsap.to(".giant",{yPercent:14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
     gsap.to(".hero-media video",{scale:1.12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
 
-    /* MotionPath: hero bite loops a curved path */
+    /* MotionPath: hero bite loops a curved path (offsets from its CSS start point) */
     var hero=document.querySelector(".hero");
     var hw=hero.offsetWidth, hh=hero.offsetHeight;
-    gsap.set("#heroBite",{x:hw*.08,y:hh*.62});
     gsap.to("#heroBite",{
       duration:9,repeat:-1,yoyo:true,ease:"sine.inOut",
-      motionPath:{path:[{x:hw*.08,y:hh*.62},{x:hw*.3,y:hh*.34},{x:hw*.55,y:hh*.58},{x:hw*.8,y:hh*.3},{x:hw*.9,y:hh*.5}],curviness:1.6}
+      motionPath:{path:[{x:0,y:0},{x:hw*.22,y:-hh*.28},{x:hw*.47,y:-hh*.04},{x:hw*.72,y:-hh*.32},{x:hw*.82,y:-hh*.12}],curviness:1.6}
     });
 
     /* ScrollTrigger reveals 0.7s smooth (VELLUNE) with timeout cleanup */
