@@ -172,6 +172,14 @@ button.ord.added{background:var(--burg);color:var(--gold2)}
 .modal-x{position:absolute;top:10px;inset-inline-end:12px;width:40px;height:40px;border:1px solid var(--lined);background:transparent;color:var(--burg);font-size:22px;line-height:1;display:grid;place-items:center}
 .modal-t{font-family:'Amiri',serif;font-size:30px;color:var(--burg);margin:6px 0 4px}
 .modal-panel .summary{margin:14px 0 6px}
+.modal-panel .tag{color:#a37f2c}
+#orderForm{margin-top:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .full{grid-column:1/-1}
+.fl{display:block;font-weight:700;font-size:14px;color:var(--burg);margin-bottom:6px}
+#orderForm input,#orderForm select,#orderForm textarea{width:100%;border:1px solid var(--lined);background:#fff;padding:11px 12px;font-family:inherit;font-size:15px;color:var(--ink);border-radius:0}
+#orderForm input:focus,#orderForm select:focus,#orderForm textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+#orderForm .order-btn{margin-top:16px}
 body.lock{overflow:hidden}
 .toggle{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700;color:var(--burg);cursor:pointer}
 .toggle input{display:none}
@@ -496,22 +504,21 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     <div class="modal-t">معلومات الزبون</div>
     <div class="summary" id="summary"></div>
     <form id="orderForm" novalidate>
-      <label class="fl" for="fName">الاسم</label>
-      <input id="fName" type="text" placeholder="اسمك" autocomplete="name">
-      <label class="fl" for="fPhone">رقم التيليفون</label>
-      <input id="fPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel">
-      <label class="fl" for="fDate">تاريخ التوصيل</label>
-      <input id="fDate" type="date">
-      <label class="fl" for="fOcc">المناسبة</label>
-      <select id="fOcc">
-        <option>بلا مناسبة</option>
-        <option>عيد ميلاد</option>
-        <option>هدية</option>
-        <option>ضيافة</option>
-        <option>أخرى</option>
-      </select>
-      <label class="fl" for="fNote">ملاحظة (اختياري)</label>
-      <textarea id="fNote" rows="2" placeholder="كتابة على الكيكة، عنوان التوصيل..."></textarea>
+      <div class="fgrid">
+        <div><label class="fl" for="fName">الاسم</label><input id="fName" type="text" placeholder="اسمك" autocomplete="name"></div>
+        <div><label class="fl" for="fPhone">رقم التيليفون</label><input id="fPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+        <div><label class="fl" for="fDate">تاريخ التوصيل</label><input id="fDate" type="date"></div>
+        <div><label class="fl" for="fOcc">المناسبة</label>
+          <select id="fOcc">
+            <option>بلا مناسبة</option>
+            <option>عيد ميلاد</option>
+            <option>هدية</option>
+            <option>ضيافة</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="full"><label class="fl" for="fNote">ملاحظة (اختياري)</label><textarea id="fNote" rows="2" placeholder="كتابة على الكيكة، عنوان التوصيل..."></textarea></div>
+      </div>
       <div class="err" id="errBox"></div>
       <button class="order-btn" type="submit">اطلب في إنستغرام 🎀</button>
     </form>
