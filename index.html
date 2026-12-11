@@ -48,6 +48,11 @@ nav.main a:hover{opacity:1;color:var(--gold2)}
 .pill-outline{border:1px solid var(--gold);color:var(--cream);padding:9px 20px;font-size:13.5px;font-weight:700;letter-spacing:.04em;transition:.3s;background:transparent;white-space:nowrap}
 .pill-outline:hover{background:var(--gold);color:var(--burg3)}
 .igbtn{width:40px;height:40px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);font-size:17px}
+.langsw{display:flex;border:1px solid var(--line)}
+.langsw button{background:transparent;border:none;color:var(--cream);font-family:inherit;font-weight:700;font-size:12.5px;padding:9px 10px;cursor:pointer;opacity:.75}
+.langsw button.on{background:var(--gold);color:var(--burg3);opacity:1}
+html[dir="ltr"] .logo .ls{letter-spacing:.3em}
+html[dir="ltr"] body{font-family:'Inter',system-ui,sans-serif}
 @media(max-width:760px){nav.main{display:none}.logo .ln{font-size:19px}}
 
 /* hero slider */
@@ -357,16 +362,17 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap hrow">
     <a class="logo" href="#top"><span class="ln">BUBBLES</span><span class="ls">CHEESECAKE · BARAKI</span></a>
     <nav class="main">
-      <a href="#collection">المجموعة</a>
-      <a href="#steps">كيفاش تطلب</a>
-      <a href="#build">علبتك</a>
-      <a href="#cookies">الكوكيز</a>
-      <a href="#why">علاش حنا</a>
-      <a href="#faq">الأسئلة</a>
+      <a href="#collection"><span data-i18n="navCollection">المجموعة</span></a>
+      <a href="#steps"><span data-i18n="navHow">كيفاش تطلب</span></a>
+      <a href="#build"><span data-i18n="navBox">علبتك</span></a>
+      <a href="#cookies"><span data-i18n="navCookies">الكوكيز</span></a>
+      <a href="#why"><span data-i18n="navWhy">علاش حنا</span></a>
+      <a href="#faq"><span data-i18n="navFaq">الأسئلة</span></a>
     </nav>
     <div class="hcta">
       <a class="igbtn" href="https://instagram.com/sweetts00" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-      <a class="pill-outline" href="#build">اطلب دروك</a>
+      <div class="langsw" role="group" aria-label="Language"><button type="button" data-lang="ar" class="on">عربي</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></div>
+      <a class="pill-outline" href="#build"><span data-i18n="orderNow">اطلب الآن</span></a>
     </div>
   </div>
 </header>
@@ -376,11 +382,11 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap">
     <div class="slide on">
       <div>
-        <div class="kick">تشيز كيك بابلز — يتصنع بالطلب</div>
-        <h1 class="h-title">حبات صغيرة…<br><span class="acc">فرحة كبيرة</span></h1>
-        <p class="h-sub">تشيز كيك بابلز بـ18 ذوق فوق قاعدة بسكويت ذهبية، مع صوصاتها — من مطبخنا في براقي لباب دارك.</p>
+        <div class="kick"><span data-i18n="heroEyebrow">تشيز كيك بابلز — يتصنع بالطلب</span></div>
+        <h1 class="h-title"><span data-i18n="heroT1">حبات صغيرة…</span><br><span class="acc"><span data-i18n="heroT2">فرحة كبيرة</span></span></h1>
+        <p class="h-sub"><span data-i18n="heroSub">تشيز كيك بابلز بـ18 ذوق فوق قاعدة بسكويت ذهبية، مع صوصاتها — من مطبخنا في براقي لباب دارك.</span></p>
         <div class="h-btns">
-          <a class="btn-g" href="#collection">اطلب دروك</a>
+          <a class="btn-g" href="#collection"><span data-i18n="orderNow">اطلب الآن</span></a>
         </div>
       </div>
     <div class="craftband rv" style="margin:0">
@@ -388,8 +394,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="shade"></div>
       <div class="ct">
         <div class="lat" style="color:var(--gold2);font-size:12px;letter-spacing:.3em">CREATION</div>
-        <h3>صناعة <span class="acc">بحب</span></h3>
-        <p>كل حبة تتصنع بالطلب: تشيز كيك أبيض، دوّامة ذوق من فوق، وقاعدة بسكويت ذهبية — والصوص تزيدها كمال.</p>
+        <h3><span data-i18n="craftT1">صناعة</span> <span class="acc"><span data-i18n="craftT2">بحب</span></span></h3>
+        <p><span data-i18n="craftSub">كل حبة تتصنع بالطلب: تشيز كيك أبيض، دوّامة ذوق من فوق، وقاعدة بسكويت ذهبية — والصوص تزيدها كمال.</span></p>
       </div>
     </div>
     </div>
@@ -405,7 +411,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <span class="tag">Collection</span>
       <h2>المجموعة</h2>
       <div class="rule"></div>
-      <p>18 ذوق من منيوها الحقيقي — اختار ذوق واطلب علبة كاملة، ولا كوّن علبتك بنفسك من فوق.</p>
+      <p><span data-i18n="collectionSub">18 ذوق من منيوها الحقيقي — اختار ذوق واطلب علبة كاملة، ولا كوّن علبتك بنفسك من فوق.</span></p>
     </div>
     <div class="grid" id="collectionGrid"></div>
   </div>
@@ -416,13 +422,13 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap">
     <div class="shead rv">
       <span class="tag">How It Works</span>
-      <h2>الطلب في 3 خطوات</h2>
+      <h2><span data-i18n="stepsTitle">الطلب في 3 خطوات</span></h2>
       <div class="rule"></div>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="no">1</div><h3>اطلب دروك</h3><p>اختار الحجم والأذواق والصوصات من هنا.</p></div>
-      <div class="step rv"><div class="no">2</div><h3>ابعث الطلبية</h3><p>ضغطة وحدة توصلك لإنستغرام والطلبية واجدة.</p></div>
-      <div class="step rv"><div class="no">3</div><h3>استلم وذوق</h3><p>نحضروها بالطلب وتوصلك لباب الدار.</p></div>
+      <div class="step rv"><div class="no">1</div><h3>اطلب دروك</h3><p><span data-i18n="step1p">اختار الحجم والأذواق والصوصات من هنا.</span></p></div>
+      <div class="step rv"><div class="no">2</div><h3><span data-i18n="step2t">ابعث الطلبية</span></h3><p><span data-i18n="step2p">ضغطة وحدة توصلك لإنستغرام والطلبية واجدة.</span></p></div>
+      <div class="step rv"><div class="no">3</div><h3><span data-i18n="step3t">استلم وذوق</span></h3><p><span data-i18n="step3p">نحضروها بالطلب وتوصلك لباب الدار.</span></p></div>
     </div>
   </div>
 </section>
@@ -434,34 +440,34 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <span class="tag">Your Box</span>
       <h2>علبتك</h2>
       <div class="rule"></div>
-      <p>اختار الحجم والأذواق والصوصات، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</p>
+      <p><span data-i18n="builderSub">اختار الحجم والأذواق والصوصات، والطلبية توصلك لإنستغرام واجدة للإرسال. التحضير عادة من يوم ليومين.</span></p>
     </div>
     <div class="builder rv" id="builderCard">
-      <h3>1 — العلبة</h3>
+      <h3><span data-i18n="bStep1">1 — العلبة</span></h3>
       <div class="chips" id="sizeChips"></div>
-      <p class="sauce-note">طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀</p>
+      <p class="sauce-note"><span data-i18n="bulkNote">طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀</span></p>
       <div id="boxBlock" style="display:none">
-      <h3>2 — الأذواق <span style="font-size:14px;color:var(--mutd)">(اسحب الشريط بصباعك وارميه — واضغط على الحبة باش تزيدها)</span></h3>
+      <h3><span data-i18n="bStep2">2 — الأذواق</span> <span style="font-size:14px;color:var(--mutd)"><span data-i18n="stripHint">(اسحب الشريط بصباعك وارميه — واضغط على الحبة باش تزيدها)</span></span></h3>
       <div class="fstrip-wrap" id="fstripWrap"><div class="fstrip" id="flavChips"></div></div>
       <div class="boxzone" id="boxZone">
-        <div class="bz-t">علبتك 🎀</div>
-        <div class="bz-h">اضغط على الحبة من الشريط باش تزيدها هنا</div>
+        <div class="bz-t"><span data-i18n="yourBoxTitle">علبتك 🎀</span></div>
+        <div class="bz-h"><span data-i18n="boxHint">اضغط على الحبة من الشريط باش تزيدها هنا</span></div>
         <div class="slots" id="boxSlots"></div>
       </div>
       <p class="count-note" id="countNote"></p>
-      <h3>3 — الصوصات</h3>
+      <h3><span data-i18n="bStep3">3 — الصوصات</span></h3>
       <p class="sauce-note" id="sauceNote"></p>
       <div class="chips" id="sauceChips"></div>
       <label class="toggle"><input type="checkbox" id="extraSauce"><span class="sw"></span> <span id="extraSauceLbl">صوص إضافية</span></label>
       </div>
       <div id="boxesWrap" style="display:none">
-        <h3>علباتك في الطلبية</h3>
+        <h3><span data-i18n="boxesInOrder">علباتك في الطلبية</span></h3>
         <div class="chips" id="boxesList"></div>
       </div>
       <div class="err" id="buildErr"></div>
-      <button class="order-btn" type="button" id="addBoxBtn" style="display:none;background:transparent;color:var(--burg);border:1.5px solid var(--burg);margin-bottom:12px">زيد علبة أخرى +</button>
-      <button class="order-btn" type="button" id="toInfoBtn">أكد الطلبية ←</button>
-      <p class="hint">معلوماتك تتطلب غير كي تأكد الطلبية.</p>
+      <button class="order-btn" type="button" id="addBoxBtn" style="display:none;background:transparent;color:var(--burg);border:1.5px solid var(--burg);margin-bottom:12px"><span data-i18n="addBox">زيد علبة أخرى +</span></button>
+      <button class="order-btn" type="button" id="toInfoBtn"><span data-i18n="confirmOrder">أكد الطلبية ←</span></button>
+      <p class="hint"><span data-i18n="infoHint">معلوماتك تتطلب غير كي تأكد الطلبية.</span></p>
     </div>
   </div>
 </section>
@@ -471,9 +477,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap">
     <div class="shead rv">
       <span class="tag">Crunchy Side</span>
-      <h2>الجهة المقرمشة</h2>
+      <h2><span data-i18n="cookiesTitle">الجهة المقرمشة</span></h2>
       <div class="rule"></div>
-      <p>كوكيز طازج ولذيذ، مصنوع بأجود الزبدة والشوكولاتة — خصيصاً ليك ♡</p>
+      <p><span data-i18n="cookiesSub">كوكيز طازج ولذيذ، مصنوع بأجود الزبدة والشوكولاتة — خصيصاً ليك ♡</span></p>
     </div>
     <div class="grid" id="cookiesGrid"></div>
   </div>
@@ -484,24 +490,24 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap">
     <div class="shead rv">
       <span class="tag">Why Bubbles</span>
-      <h2>علاش <span style="color:var(--gold2);font-style:italic">Bubbles</span>؟</h2>
+      <h2><span data-i18n="whyT1">علاش</span> <span style="color:var(--gold2);font-style:italic">Bubbles</span>؟</h2>
       <div class="rule"></div>
     </div>
     <div class="why-rows">
-      <div class="wrow rv"><span class="no">01</span><div><h3>يتصنع بالطلب</h3><p>ما كاش مخزون قديم — علبتك تتصنع كي تطلبها، والتحضير عادة من يوم ليومين.</p></div></div>
-      <div class="wrow rv"><span class="no">02</span><div><h3>أذواق حقيقية</h3><p>18 ذوق بدوّاماتهم الخاصة وصوصات تزيد الطعم — كل ذوق عندو حبته.</p></div></div>
-      <div class="wrow rv"><span class="no">03</span><div><h3>التوصيل متوفر</h3><p>نوصلوك لباب الدار — أسعار التوصيل عند شركة التوصيل.</p></div></div>
-      <div class="wrow rv"><span class="no">04</span><div><h3>طلب ساهل</h3><p>اطلب دروك هنا، والطلبية تروح لإنستغرام في ضغطة وحدة.</p></div></div>
+      <div class="wrow rv"><span class="no">01</span><div><h3><span data-i18n="why1t">يتصنع بالطلب</span></h3><p><span data-i18n="why1p">ما كاش مخزون قديم — علبتك تتصنع كي تطلبها، والتحضير عادة من يوم ليومين.</span></p></div></div>
+      <div class="wrow rv"><span class="no">02</span><div><h3><span data-i18n="why2t">أذواق حقيقية</span></h3><p><span data-i18n="why2p">18 ذوق بدوّاماتهم الخاصة وصوصات تزيد الطعم — كل ذوق عندو حبته.</span></p></div></div>
+      <div class="wrow rv"><span class="no">03</span><div><h3><span data-i18n="why3t">التوصيل متوفر</span></h3><p><span data-i18n="why3p">نوصلوك لباب الدار — أسعار التوصيل عند شركة التوصيل.</span></p></div></div>
+      <div class="wrow rv"><span class="no">04</span><div><h3><span data-i18n="why4t">طلب ساهل</span></h3><p><span data-i18n="why4p">اطلب دروك هنا، والطلبية تروح لإنستغرام في ضغطة وحدة.</span></p></div></div>
     </div>
     <div class="shead rv" style="margin-top:64px">
       <span class="tag">Occasions</span>
-      <h2>لأي مناسبة</h2>
+      <h2><span data-i18n="occTitle">لأي مناسبة</span></h2>
       <div class="rule"></div>
     </div>
 <div class="occ">
-      <div class="oc rv"><div class="em">🎂</div><h3>أعياد ميلاد</h3><p>كيكة كوكيز بالكتابة اللي تحب، ولا علبة بابلز ملونة تفرح الصغار والكبار.</p></div>
-      <div class="oc rv"><div class="em">🎀</div><h3>هدايا</h3><p>علب الهدايا تاعنا توصل مغلفة ومهيأة — هدية صغيرة بذوق كبير.</p></div>
-      <div class="oc rv"><div class="em">☕</div><h3>ضيافة</h3><p>علبة 20 حبة بأذواق مخلطة — ضيافة تليق بقهوة العائلة والصحاب.</p></div>
+      <div class="oc rv"><div class="em">🎂</div><h3><span data-i18n="occ1t">أعياد ميلاد</span></h3><p><span data-i18n="occ1p">كيكة كوكيز بالكتابة اللي تحب، ولا علبة بابلز ملونة تفرح الصغار والكبار.</span></p></div>
+      <div class="oc rv"><div class="em">🎀</div><h3><span data-i18n="occ2t">هدايا</span></h3><p><span data-i18n="occ2p">علب الهدايا تاعنا توصل مغلفة ومهيأة — هدية صغيرة بذوق كبير.</span></p></div>
+      <div class="oc rv"><div class="em">☕</div><h3><span data-i18n="occ3t">ضيافة</span></h3><p><span data-i18n="occ3p">علبة 20 حبة بأذواق مخلطة — ضيافة تليق بقهوة العائلة والصحاب.</span></p></div>
     </div>
     <div class="pathbox rv" id="pathbox">
       <svg viewBox="0 0 400 300" width="100%" height="auto" aria-hidden="true">
@@ -510,7 +516,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         <circle cx="370" cy="60" r="8" fill="#f7f0e3"/>
       </svg>
       <img class="pathbite" id="journeyBite" src="img/bite-lotus.webp" alt="">
-      <div class="pathcap">رحلة الحبة: من مطبخنا… لباب دارك 🎀</div>
+      <div class="pathcap"><span data-i18n="journey">رحلة الحبة: من مطبخنا… لباب دارك 🎀</span></div>
     </div>
   </div>
 </section>
@@ -520,14 +526,14 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap">
 <div class="shead rv" id="faq" style="margin-top:70px">
       <span class="tag">Questions</span>
-      <h2>أسئلة تتكرر</h2>
+      <h2><span data-i18n="faqTitle">أسئلة تتكرر</span></h2>
       <div class="rule"></div>
     </div>
     <div class="faq">
-      <div class="faq-item rv"><button class="faq-q" type="button">كيفاش نعرف الثمن؟<span class="pl">+</span></button><div class="faq-a"><p>الأسعار باينة في الموقع: العلبات من 800 حتى 3200 دج حسب الحجم، والكوكيز من 350 دج. المجموع يتحسبلك في الطلبية قبل ما تبعثها.</p></div></div>
-      <div class="faq-item rv"><button class="faq-q" type="button">شحال ياخذ التحضير؟<span class="pl">+</span></button><div class="faq-a"><p>عادة من يوم ليومين، خاطر كلش يتصنع بالطلب. اختار تاريخ التوصيل في الطلبية وخلي الباقي علينا.</p></div></div>
-      <div class="faq-item rv"><button class="faq-q" type="button">التوصيل كيفاش يتحسب؟<span class="pl">+</span></button><div class="faq-a"><p>التوصيل متوفر داخل الجزائر العاصمة وضواحيها، من براقي. أسعار التوصيل عند شركة التوصيل، ماشي عندنا — تتأكد معاك في الخاص.</p></div></div>
-      <div class="faq-item rv"><button class="faq-q" type="button">نقدر نبدل ذوق في العلبة؟<span class="pl">+</span></button><div class="faq-a"><p>أكيد — الأذواق تختارهم نتا في علبتك، وطلبات أكثر من 100 حبة عندها عرض خاص وتخفيض.</p></div></div>
+      <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq1q">كيفاش نعرف الثمن؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq1a">الأسعار باينة في الموقع: العلبات من 800 حتى 3200 دج حسب الحجم، والكوكيز من 350 دج. المجموع يتحسبلك في الطلبية قبل ما تبعثها.</span></p></div></div>
+      <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq2q">شحال ياخذ التحضير؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq2a">عادة من يوم ليومين، خاطر كلش يتصنع بالطلب. اختار تاريخ التوصيل في الطلبية وخلي الباقي علينا.</span></p></div></div>
+      <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq3q">التوصيل كيفاش يتحسب؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq3a">التوصيل متوفر داخل الجزائر العاصمة وضواحيها، من براقي. أسعار التوصيل عند شركة التوصيل، ماشي عندنا — تتأكد معاك في الخاص.</span></p></div></div>
+      <div class="faq-item rv"><button class="faq-q" type="button"><span data-i18n="faq4q">نقدر نبدل ذوق في العلبة؟</span><span class="pl">+</span></button><div class="faq-a"><p><span data-i18n="faq4a">أكيد — الأذواق تختارهم نتا في علبتك، وطلبات أكثر من 100 حبة عندها عرض خاص وتخفيض.</span></p></div></div>
     </div>
   </div>
 </section>
@@ -538,26 +544,26 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="modal-panel">
     <button class="modal-x" type="button" data-close aria-label="سكّر">×</button>
     <span class="tag">Last Step</span>
-    <div class="modal-t">معلومات الزبون</div>
+    <div class="modal-t"><span data-i18n="custTitle">معلومات الزبون</span></div>
     <div class="summary" id="summary"></div>
     <form id="orderForm" novalidate>
       <div class="fgrid">
-        <div><label class="fl" for="fName">الاسم</label><input id="fName" type="text" placeholder="اسمك" autocomplete="name"></div>
-        <div><label class="fl" for="fPhone">رقم التيليفون</label><input id="fPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"></div>
-        <div><label class="fl" for="fDate">تاريخ التوصيل</label><input id="fDate" type="date"></div>
-        <div><label class="fl" for="fOcc">المناسبة</label>
+        <div><label class="fl" for="fName"><span data-i18n="fNameL">الاسم</span></label><input id="fName" type="text" placeholder="اسمك" data-i18n-ph="phName" autocomplete="name"></div>
+        <div><label class="fl" for="fPhone"><span data-i18n="fPhoneL">رقم التيليفون</span></label><input id="fPhone" type="tel" placeholder="05xxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+        <div><label class="fl" for="fDate"><span data-i18n="fDateL">تاريخ التوصيل</span></label><input id="fDate" type="date"></div>
+        <div><label class="fl" for="fOcc"><span data-i18n="fOccL">المناسبة</span></label>
           <select id="fOcc">
-            <option>بلا مناسبة</option>
-            <option>عيد ميلاد</option>
-            <option>هدية</option>
+            <option><span data-i18n="occNone">بلا مناسبة</span></option>
+            <option><span data-i18n="occBday">عيد ميلاد</span></option>
+            <option><span data-i18n="occGift">هدية</span></option>
             <option>ضيافة</option>
-            <option>أخرى</option>
+            <option><span data-i18n="occOther">أخرى</span></option>
           </select>
         </div>
-        <div class="full"><label class="fl" for="fNote">ملاحظة (اختياري)</label><textarea id="fNote" rows="2" placeholder="كتابة على الكيكة، عنوان التوصيل..."></textarea></div>
+        <div class="full"><label class="fl" for="fNote"><span data-i18n="fNoteL">ملاحظة (اختياري)</span></label><textarea id="fNote" rows="2" placeholder="كتابة على الكيكة، عنوان التوصيل..." data-i18n-ph="phNote"></textarea></div>
       </div>
       <div class="err" id="errBox"></div>
-      <button class="order-btn" type="submit">اطلب في إنستغرام 🎀</button>
+      <button class="order-btn" type="submit"><span data-i18n="sendIg">اطلب في إنستغرام 🎀</span></button>
     </form>
   </div>
 </div>
@@ -566,7 +572,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   <div class="wrap">
     <div class="flogo">BUBBLES</div>
     <div class="frule"></div>
-    <p>تشيز كيك بابلز وكوكيز يتصنعو بالطلب في براقي — صُنع بحب 🎀</p>
+    <p><span data-i18n="footerSub">تشيز كيك بابلز وكوكيز يتصنعو بالطلب في براقي — صُنع بحب 🎀</span></p>
     <div class="flinks">
       <a href="https://instagram.com/sweetts00" target="_blank" rel="noopener">إنستغرام @sweetts00</a>
       <a href="https://tiktok.com/@sweettss00" target="_blank" rel="noopener">تيك توك @sweettss00</a>
@@ -577,52 +583,52 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
 <div class="cartbar" id="cartbar">
   <span class="ct" id="cartText"></span>
-  <button type="button" id="cartGo">أكد الطلبية</button>
+  <button type="button" id="cartGo"><span data-i18n="confirmOrder2">أكد الطلبية</span></button>
 </div>
 
 <div class="cmodal" id="codeModal" role="dialog" aria-label="دخول المالكة">
   <div class="cbox">
-    <h3>👑 لوحة المالكة</h3>
-    <p>دخلي كود المالكة باش تبدلي المنيو والأسعار والتصاور.</p>
-    <input id="ownerCode" type="password" autocomplete="off" placeholder="الكود">
+    <h3><span data-i18n="ownerTitle">👑 لوحة المالكة</span></h3>
+    <p><span data-i18n="codeHint">دخلي كود المالكة باش تبدلي المنيو والأسعار والتصاور.</span></p>
+    <input id="ownerCode" type="password" autocomplete="off" placeholder="الكود" data-i18n-ph="phCode">
     <div class="err" id="codeErr"></div>
-    <button class="op-btn" id="codeGo" type="button" style="width:100%;margin-top:6px">دخول</button>
-    <button class="op-btn ghost" id="codeCancel" type="button" style="width:100%;margin-top:8px">إلغاء</button>
+    <button class="op-btn" id="codeGo" type="button" style="width:100%;margin-top:6px"><span data-i18n="codeGo">دخول</span></button>
+    <button class="op-btn ghost" id="codeCancel" type="button" style="width:100%;margin-top:8px"><span data-i18n="cancel">إلغاء</span></button>
   </div>
 </div>
 
 <div class="opanel" id="ownerPanel" role="dialog" aria-label="لوحة المالكة">
   <div class="op-head">
-    <div><h2>👑 لوحة المالكة</h2><div class="sub">BUBBLES · BARAKI</div></div>
+    <div><h2><span data-i18n="ownerTitle">👑 لوحة المالكة</span></h2><div class="sub">BUBBLES · BARAKI</div></div>
     <button class="op-close" id="opClose" type="button" aria-label="سكر">✕</button>
   </div>
   <div class="op-tabs">
-    <button class="op-tab on" type="button" data-tab="flavors">الأذواق</button>
-    <button class="op-tab" type="button" data-tab="boxes">العلب والأسعار</button>
-    <button class="op-tab" type="button" data-tab="cookies">الكوكيز</button>
-    <button class="op-tab" type="button" data-tab="settings">الإعدادات</button>
+    <button class="op-tab on" type="button" data-tab="flavors"><span data-i18n="tabFlavors">الأذواق</span></button>
+    <button class="op-tab" type="button" data-tab="boxes"><span data-i18n="tabBoxes">العلب والأسعار</span></button>
+    <button class="op-tab" type="button" data-tab="cookies"><span data-i18n="tabCookies">الكوكيز</span></button>
+    <button class="op-tab" type="button" data-tab="settings"><span data-i18n="tabSettings">الإعدادات</span></button>
   </div>
   <div class="op-body">
     <div class="op-sec on" id="sec-flavors">
-      <p class="op-note">كل ذوق: بدلي الاسم، خبيه كي يخلص، ولا بدلي تصويرة العلبة بالضغط عليها. التبديلات تبان في الموقع مباشرة بعد الحفظ.</p>
-      <button class="op-add" id="addFlavor" type="button">+ زيد ذوق جديد</button>
+      <p class="op-note"><span data-i18n="opFlavorsNote">كل ذوق: بدلي الاسم، خبيه كي يخلص، ولا بدلي تصويرة العلبة بالضغط عليها. التبديلات تبان في الموقع مباشرة بعد الحفظ.</span></p>
+      <button class="op-add" id="addFlavor" type="button"><span data-i18n="addFlavor">+ زيد ذوق جديد</span></button>
       <div id="opFlavors"></div>
     </div>
     <div class="op-sec" id="sec-boxes">
-      <p class="op-note">سعر كل علبة وعدد الصوصات اللي تجي معاها.</p>
+      <p class="op-note"><span data-i18n="opBoxesNote">سعر كل علبة وعدد الصوصات اللي تجي معاها.</span></p>
       <div id="opBoxes"></div>
     </div>
     <div class="op-sec" id="sec-cookies">
-      <p class="op-note">منتجات الكوكيز: الأسعار حسب النوع، الوصف، والتصويرة بالضغط عليها.</p>
+      <p class="op-note"><span data-i18n="opCookiesNote">منتجات الكوكيز: الأسعار حسب النوع، الوصف، والتصويرة بالضغط عليها.</span></p>
       <div id="opCookies"></div>
     </div>
     <div class="op-sec" id="sec-settings">
-      <p class="op-note">إعدادات عامة تاع الموقع.</p>
+      <p class="op-note"><span data-i18n="opSettingsNote">إعدادات عامة تاع الموقع.</span></p>
       <div class="op-row"><div class="op-fields">
-        <div><label>سعر الصوص الإضافية (دج) — 0 = بلا زيادة</label><input id="setExtra" type="number" min="0" step="10"></div>
-        <div><label>حساب إنستغرام (بلا @)</label><input id="setIg" type="text" dir="ltr" style="text-align:right"></div>
-        <div class="full"><label>ملاحظة التوصيل</label><textarea id="setNote" rows="2"></textarea></div>
-        <div class="op-actions"><button class="op-btn" id="setSave" type="button">احفظ الإعدادات</button></div>
+        <div><label><span data-i18n="setExtraL">سعر الصوص الإضافية (دج) — 0 = بلا زيادة</span></label><input id="setExtra" type="number" min="0" step="10"></div>
+        <div><label><span data-i18n="setIgL">حساب إنستغرام (بلا @)</span></label><input id="setIg" type="text" dir="ltr" style="text-align:right"></div>
+        <div class="full"><label><span data-i18n="setNoteL">ملاحظة التوصيل</span></label><textarea id="setNote" rows="2"></textarea></div>
+        <div class="op-actions"><button class="op-btn" id="setSave" type="button"><span data-i18n="setSave">احفظ الإعدادات</span></button></div>
       </div></div>
     </div>
   </div>
@@ -638,6 +644,220 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 <script>
 (function(){
   "use strict";
+
+  /* ---------- i18n: العربية الفصحى / Français / English ---------- */
+  var LANG="ar";
+  try{LANG=localStorage.getItem("bub-lang")||"ar";}catch(e){}
+  if(["ar","fr","en"].indexOf(LANG)<0)LANG="ar";
+  var T={
+  ar:{
+    orderNow:"اطلب الآن",navCollection:"المجموعة",navHow:"كيفية الطلب",navBox:"علبتك",navCookies:"الكوكيز",navWhy:"لماذا نحن",navFaq:"الأسئلة",
+    heroEyebrow:"تشيز كيك بابلز — يُصنع عند الطلب",heroT1:"حبات صغيرة…",heroT2:"فرحة كبيرة",
+    heroSub:"تشيز كيك بابلز بثمانية عشر نكهة فوق قاعدة بسكويت ذهبية، مع صلصاتها — من مطبخنا في براقي إلى باب منزلك.",
+    craftT1:"صناعة",craftT2:"بحب",craftSub:"كل حبة تُصنع عند الطلب: تشيز كيك أبيض، ودوّامة نكهة من الأعلى، وقاعدة بسكويت ذهبية — والصلصة تُكمل الطعم.",
+    collectionSub:"ثمانية عشر نكهة من قائمتها الحقيقية — اختر نكهة واطلب علبة كاملة، أو كوّن علبتك بنفسك في الأعلى.",
+    stepsTitle:"الطلب في ثلاث خطوات",step1p:"اختر الحجم والنكهات والصلصات من هنا.",step2t:"أرسل الطلب",step2p:"ضغطة واحدة توصلك إلى إنستغرام والطلب جاهز.",step3t:"استلم وتذوّق",step3p:"نحضّره عند الطلب ويصلك إلى باب المنزل.",
+    builderSub:"اختر الحجم والنكهات والصلصات، وسيصلك الطلب جاهزاً للإرسال عبر إنستغرام. التحضير يستغرق عادة من يوم إلى يومين.",
+    bStep1:"1 — العلبة",bulkNote:"طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀",bStep2:"2 — النكهات",stripHint:"(اسحب الشريط بإصبعك واتركه — واضغط على الحبة لإضافتها)",
+    yourBoxTitle:"علبتك 🎀",boxHint:"اضغط على الحبة من الشريط لإضافتها هنا",bStep3:"3 — الصلصات",extraSauce:"صلصة إضافية",
+    boxesInOrder:"علبك في الطلب",addBox:"إضافة علبة أخرى +",confirmOrder:"تأكيد الطلب ←",confirmOrder2:"تأكيد الطلب",infoHint:"لن تُطلب معلوماتك إلا عند تأكيد الطلب.",
+    cookiesTitle:"الجانب المقرمش",cookiesSub:"كوكيز طازج ولذيذ، مصنوع بأجود الزبدة والشوكولاتة — خصيصاً لك ♡",
+    whyT1:"لماذا",why1t:"يُصنع عند الطلب",why1p:"لا مخزون قديم — علبتك تُصنع عند طلبها، والتحضير يستغرق عادة من يوم إلى يومين.",
+    why2t:"نكهات حقيقية",why2p:"ثمانية عشر نكهة بدوّاماتها الخاصة وصلصات تُغني الطعم — لكل نكهة حبتها.",
+    why3t:"التوصيل متوفر",why3p:"نوصلك إلى باب المنزل — أسعار التوصيل لدى شركة التوصيل.",
+    why4t:"طلب سهل",why4p:"اطلب هنا الآن، ويصل طلبك إلى إنستغرام بضغطة واحدة.",
+    occTitle:"لأي مناسبة",occ1t:"أعياد ميلاد",occ1p:"كيكة كوكيز بالكتابة التي تحبها، أو علبة بابلز ملوّنة تُسعد الصغار والكبار.",
+    occ2t:"هدايا",occ2p:"علب هدايانا تصلك مغلفة وجاهزة — هدية صغيرة بمذاق كبير.",
+    occ3t:"ضيافة",occ3p:"علبة من عشرين حبة بنكهات مختلطة — ضيافة تليق بقهوة العائلة والأصدقاء.",
+    journey:"رحلة الحبة: من مطبخنا… إلى باب منزلك 🎀",faqTitle:"أسئلة متكررة",
+    faq1q:"كيف أعرف الثمن؟",faq1a:"الأسعار واضحة في الموقع: العلب من 800 إلى 3200 دج حسب الحجم، والكوكيز ابتداءً من 350 دج. يُحسب لك المجموع في الطلب قبل إرساله.",
+    faq2q:"كم يستغرق التحضير؟",faq2a:"عادة من يوم إلى يومين، لأن كل شيء يُصنع عند الطلب. اختر تاريخ التوصيل في الطلب واترك الباقي علينا.",
+    faq3q:"كيف يُحسب التوصيل؟",faq3a:"التوصيل متوفر داخل الجزائر العاصمة وضواحيها، انطلاقاً من براقي. أسعار التوصيل لدى شركة التوصيل لا لدينا — وستُؤكَّد معك في الرسائل الخاصة.",
+    faq4q:"هل يمكنني تغيير نكهة في العلبة؟",faq4a:"بالتأكيد — أنت من يختار النكهات في علبتك، ولطلبات أكثر من 100 حبة عرض خاص وتخفيض.",
+    custTitle:"معلومات الزبون",fNameL:"الاسم",fPhoneL:"رقم الهاتف",fDateL:"تاريخ التوصيل",fOccL:"المناسبة",
+    occNone:"بدون مناسبة",occBday:"عيد ميلاد",occGift:"هدية",occOther:"أخرى",fNoteL:"ملاحظة (اختيارية)",sendIg:"اطلب عبر إنستغرام 🎀",
+    footerSub:"تشيز كيك بابلز وكوكيز يُصنعان عند الطلب في براقي — صُنع بحب 🎀",
+    phName:"اسمك",phNote:"كتابة على الكيكة، عنوان التوصيل...",phCode:"الرمز",
+    cur:"دج",pieces:"حبات",sauceWord:"صلصة",saucesWord:"صلصات",boxWord:"علبة",orderFullBox:"اطلب علبة كاملة",addedBoxes:"أُضيفت ×{n} علبة — أضف واحدة أخرى",
+    orderIt:"اطلبها",addedCookies:"أُضيفت إلى الطلب ×{n} — أضف واحدة أخرى",bubblesWord:"بابلز",
+    countNote:"اخترت {t} من {s} حبات",countMore:" — أضف {r} لإكمال العلبة",countDone:" — العلبة كاملة 🎀",
+    sauceNote:"علبتك تحتوي على {n} صلصات — اخترها، ويمكنك إضافة صلصة إضافية في الأسفل",
+    errChooseSize:"اختر حجم العلبة أولاً",errBoxFull:"العلبة ممتلئة — أزل حبة منها أو كبّر الحجم",
+    errSauceCap:"علبتك تحتوي على {n} صلصات فقط — أزل واحدة أو أضف صلصة إضافية في الأسفل",
+    errCompleteBox:"أكمل العلبة: اخترت {t} من {s} حبات",errChooseFirst:"اختر علبة أو كوكيز أولاً، ثم أكّد الطلب",
+    errChooseToSend:"اختر علبة أو كوكيز لإرسال الطلب",errName:"املأ الاسم لنعرف لمن الطلب",errPhone:"رقم الهاتف غير صحيح — تحقق منه",errDate:"اختر تاريخ التوصيل",
+    cartBoxes:"علبك: <b>{n}</b>",cartBuilding:"علبة قيد التكوين: <b>{t}/{s}</b>",cartCookies:"كوكيز <b>×{n}</b>",
+    sumTitle:"طلب Bubbles 🎀",sumBox:"علبة {i} ({s} حبات): {parts} — {sauces}{extra} — {p} دج",sumNoSauce:"بدون صلصة",sumExtra:" + صلصة إضافية",
+    sumTotal:"المجموع: {p} دج (التوصيل على حدة)",sumName:"الاسم: {v}",sumPhone:"الهاتف: {v}",sumDate:"تاريخ التوصيل: {v}",sumOcc:"المناسبة: {v}",sumNote:"ملاحظة: {v}",
+    mixBox:"علبة مختلطة {s}",boxOf:"علبة {f} {s}",removeBox:"إزالة العلبة",addBite:"أضف حبة {f}",removeBite:"اضغط لإزالة حبة {f}",
+    ownerTitle:"👑 لوحة المالكة",codeHint:"أدخلي رمز المالكة لتعديل القائمة والأسعار والصور.",codeGo:"دخول",cancel:"إلغاء",
+    tabFlavors:"النكهات",tabBoxes:"العلب والأسعار",tabCookies:"الكوكيز",tabSettings:"الإعدادات",
+    opFlavorsNote:"لكل نكهة: غيّري الاسم، أخفيها عند نفادها، أو غيّري صورة العلبة بالضغط عليها. تظهر التعديلات في الموقع مباشرة بعد الحفظ.",
+    addFlavor:"+ إضافة نكهة جديدة",opBoxesNote:"سعر كل علبة وعدد الصلصات المرافقة لها.",
+    opCookiesNote:"منتجات الكوكيز: الأسعار حسب النوع، والوصف، والصورة بالضغط عليها.",opSettingsNote:"إعدادات عامة للموقع.",
+    setExtraL:"سعر الصلصة الإضافية (دج) — 0 = بدون زيادة",setIgL:"حساب إنستغرام (بدون @)",setNoteL:"ملاحظة التوصيل",setSave:"حفظ الإعدادات",
+    nameAr:"الاسم بالعربية",nameEn:"الاسم بالإنجليزية",available:"متوفر في الموقع",save:"حفظ",changeBowl:"تغيير صورة العلبة",delFlavor:"حذف النكهة",
+    boxLabel:"العلبة",priceL:"السعر (دج)",saucesCount:"عدد الصلصات المرافقة",descrL:"الوصف",variant:"النوع {i}",variantPh:"اتركيه فارغاً إذا كان نوعاً واحداً",
+    del:"حذف",addVariant:"+ إضافة نوع",changePhoto:"تغيير الصورة",
+    codeEmpty:"أدخلي الرمز أولاً",codeBad:"الرمز خاطئ — حاولي مرة أخرى",codeFail:"تعذّر التحقق — تحققي من الاتصال وحاولي مرة أخرى",
+    saved:"تم الحفظ ✓ — تحدّث الموقع",saveFail:"فشل الحفظ — حاولي مرة أخرى",deleted:"تم الحذف ✓",delFail:"فشل الحذف — حاولي مرة أخرى",
+    delConfirm:"حذف نكهة {f} نهائياً؟",addedFlavor:"أُضيفت نكهة جديدة — غيّري اسمها وصورتها",addFail:"فشلت الإضافة — حاولي مرة أخرى",
+    uploading:"جارٍ رفع الصورة…",uploaded:"رُفعت الصورة — اضغطي حفظ لتثبيتها",uploadFail:"فشل الرفع — حاولي مرة أخرى",
+    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor"
+  },
+  fr:{
+    orderNow:"Commander",navCollection:"Collection",navHow:"Comment commander",navBox:"Votre boîte",navCookies:"Cookies",navWhy:"Pourquoi nous",navFaq:"Questions",
+    heroEyebrow:"Cheesecake Bubbles — fait sur commande",heroT1:"Petites bouchées…",heroT2:"grande joie",
+    heroSub:"Cheesecake Bubbles en dix-huit parfums sur une base biscuit dorée, avec ses sauces — de notre cuisine à Baraki jusqu'à votre porte.",
+    craftT1:"Fait avec",craftT2:"amour",craftSub:"Chaque bouchée est faite sur commande : cheesecake blanc, tourbillon de parfum sur le dessus et base biscuit dorée — la sauce parfait le goût.",
+    collectionSub:"Dix-huit parfums de son vrai menu — choisissez un parfum et commandez une boîte complète, ou composez votre boîte ci-dessus.",
+    stepsTitle:"Commander en 3 étapes",step1p:"Choisissez la taille, les parfums et les sauces ici.",step2t:"Envoyez la commande",step2p:"Un seul geste vous mène à Instagram, commande prête.",step3t:"Recevez et savourez",step3p:"Nous la préparons sur commande et elle arrive à votre porte.",
+    builderSub:"Choisissez la taille, les parfums et les sauces ; votre commande partira prête vers Instagram. Préparation en un à deux jours en général.",
+    bStep1:"1 — La boîte",bulkNote:"Plus de 100 pièces : offre spéciale et remise 🎀",bStep2:"2 — Les parfums",stripHint:"(faites glisser la bande et relâchez — touchez une bouchée pour l'ajouter)",
+    yourBoxTitle:"Votre boîte 🎀",boxHint:"Touchez une bouchée de la bande pour l'ajouter ici",bStep3:"3 — Les sauces",extraSauce:"Sauce supplémentaire",
+    boxesInOrder:"Vos boîtes dans la commande",addBox:"Ajouter une autre boîte +",confirmOrder:"Confirmer la commande ←",confirmOrder2:"Confirmer la commande",infoHint:"Vos informations ne sont demandées qu'à la confirmation.",
+    cookiesTitle:"Le côté croustillant",cookiesSub:"Cookies frais et délicieux, au meilleur beurre et chocolat — rien que pour vous ♡",
+    whyT1:"Pourquoi",why1t:"Fait sur commande",why1p:"Aucun vieux stock — votre boîte est préparée à la commande, en un à deux jours en général.",
+    why2t:"Parfums authentiques",why2p:"Dix-huit parfums avec leurs tourbillons et des sauces qui relèvent le goût — chaque parfum a sa bouchée.",
+    why3t:"Livraison disponible",why3p:"Nous livrons à votre porte — les tarifs de livraison sont ceux du livreur.",
+    why4t:"Commande simple",why4p:"Commandez ici, et votre commande part vers Instagram en un geste.",
+    occTitle:"Pour chaque occasion",occ1t:"Anniversaires",occ1p:"Un cookie cake avec l'inscription de votre choix, ou une boîte Bubbles colorée qui ravit petits et grands.",
+    occ2t:"Cadeaux",occ2p:"Nos boîtes cadeaux arrivent emballées et prêtes — un petit cadeau au grand goût.",
+    occ3t:"Hospitalité",occ3p:"Une boîte de vingt pièces aux parfums mélangés — parfaite pour le café en famille ou entre amis.",
+    journey:"Le voyage de la bouchée : de notre cuisine… à votre porte 🎀",faqTitle:"Questions fréquentes",
+    faq1q:"Comment connaître le prix ?",faq1a:"Les prix sont affichés sur le site : les boîtes de 800 à 3200 DA selon la taille, et les cookies dès 350 DA. Le total est calculé dans votre commande avant l'envoi.",
+    faq2q:"Combien de temps prend la préparation ?",faq2a:"En général un à deux jours, car tout est fait sur commande. Choisissez la date de livraison dans la commande et laissez-nous le reste.",
+    faq3q:"Comment la livraison est-elle calculée ?",faq3a:"Livraison à Alger et ses environs, depuis Baraki. Les tarifs sont ceux de la société de livraison, pas les nôtres — ils seront confirmés avec vous en message privé.",
+    faq4q:"Puis-je changer un parfum dans la boîte ?",faq4a:"Bien sûr — c'est vous qui choisissez les parfums de votre boîte, et les commandes de plus de 100 pièces bénéficient d'une offre spéciale.",
+    custTitle:"Vos informations",fNameL:"Nom",fPhoneL:"Numéro de téléphone",fDateL:"Date de livraison",fOccL:"Occasion",
+    occNone:"Sans occasion",occBday:"Anniversaire",occGift:"Cadeau",occOther:"Autre",fNoteL:"Note (facultative)",sendIg:"Commander via Instagram 🎀",
+    footerSub:"Cheesecake Bubbles et cookies faits sur commande à Baraki — fait avec amour 🎀",
+    phName:"Votre nom",phNote:"Inscription sur le gâteau, adresse de livraison...",phCode:"Le code",
+    cur:"DA",pieces:"pièces",sauceWord:"sauce",saucesWord:"sauces",boxWord:"Boîte",orderFullBox:"Commander une boîte complète",addedBoxes:"Ajouté ×{n} boîte(s) — en ajouter une",
+    orderIt:"Commander",addedCookies:"Ajouté à la commande ×{n} — en ajouter un",bubblesWord:"Bubbles",
+    countNote:"Vous avez choisi {t} sur {s} pièces",countMore:" — ajoutez-en {r} pour compléter la boîte",countDone:" — boîte complète 🎀",
+    sauceNote:"Votre boîte contient {n} sauce(s) — choisissez-les, vous pouvez en ajouter une ci-dessous",
+    errChooseSize:"Choisissez d'abord la taille de la boîte",errBoxFull:"La boîte est pleine — retirez une pièce ou agrandissez la taille",
+    errSauceCap:"Votre boîte ne contient que {n} sauce(s) — retirez-en une ou ajoutez une sauce supplémentaire ci-dessous",
+    errCompleteBox:"Complétez la boîte : {t} sur {s} pièces choisies",errChooseFirst:"Choisissez d'abord une boîte ou des cookies, puis confirmez",
+    errChooseToSend:"Choisissez une boîte ou des cookies pour envoyer la commande",errName:"Remplissez le nom pour savoir à qui est la commande",errPhone:"Numéro de téléphone incorrect — vérifiez-le",errDate:"Choisissez la date de livraison",
+    cartBoxes:"Vos boîtes : <b>{n}</b>",cartBuilding:"Boîte en cours : <b>{t}/{s}</b>",cartCookies:"Cookies <b>×{n}</b>",
+    sumTitle:"Commande Bubbles 🎀",sumBox:"Boîte {i} ({s} pièces) : {parts} — {sauces}{extra} — {p} DA",sumNoSauce:"sans sauce",sumExtra:" + sauce supplémentaire",
+    sumTotal:"Total : {p} DA (livraison en sus)",sumName:"Nom : {v}",sumPhone:"Téléphone : {v}",sumDate:"Date de livraison : {v}",sumOcc:"Occasion : {v}",sumNote:"Note : {v}",
+    mixBox:"Boîte mixte {s}",boxOf:"Boîte {f} {s}",removeBox:"Retirer la boîte",addBite:"Ajouter une pièce {f}",removeBite:"Toucher pour retirer une pièce {f}",
+    ownerTitle:"👑 Espace propriétaire",codeHint:"Entrez le code propriétaire pour modifier le menu, les prix et les photos.",codeGo:"Entrer",cancel:"Annuler",
+    tabFlavors:"Parfums",tabBoxes:"Boîtes et prix",tabCookies:"Cookies",tabSettings:"Réglages",
+    opFlavorsNote:"Pour chaque parfum : changez le nom, masquez-le en cas de rupture, ou changez la photo de la boîte en la touchant. Les changements apparaissent sur le site dès l'enregistrement.",
+    addFlavor:"+ Ajouter un parfum",opBoxesNote:"Le prix de chaque boîte et le nombre de sauces incluses.",
+    opCookiesNote:"Produits cookies : prix par type, description, et photo en la touchant.",opSettingsNote:"Réglages généraux du site.",
+    setExtraL:"Prix de la sauce supplémentaire (DA) — 0 = sans supplément",setIgL:"Compte Instagram (sans @)",setNoteL:"Note de livraison",setSave:"Enregistrer les réglages",
+    nameAr:"Nom en arabe",nameEn:"Nom en anglais",available:"Visible sur le site",save:"Enregistrer",changeBowl:"Changer la photo de la boîte",delFlavor:"Supprimer le parfum",
+    boxLabel:"Boîte",priceL:"Prix (DA)",saucesCount:"Sauces incluses",descrL:"Description",variant:"Type {i}",variantPh:"Laisser vide si un seul type",
+    del:"Supprimer",addVariant:"+ Ajouter un type",changePhoto:"Changer la photo",
+    codeEmpty:"Entrez d'abord le code",codeBad:"Code incorrect — réessayez",codeFail:"Vérification impossible — vérifiez la connexion et réessayez",
+    saved:"Enregistré ✓ — site mis à jour",saveFail:"Échec de l'enregistrement — réessayez",deleted:"Supprimé ✓",delFail:"Échec de la suppression — réessayez",
+    delConfirm:"Supprimer définitivement le parfum {f} ?",addedFlavor:"Parfum ajouté — changez son nom et sa photo",addFail:"Échec de l'ajout — réessayez",
+    uploading:"Envoi de la photo…",uploaded:"Photo envoyée — touchez Enregistrer pour confirmer",uploadFail:"Échec de l'envoi — réessayez",
+    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor"
+  },
+  en:{
+    orderNow:"Order now",navCollection:"Collection",navHow:"How to order",navBox:"Your box",navCookies:"Cookies",navWhy:"Why us",navFaq:"Questions",
+    heroEyebrow:"Cheesecake Bubbles — made to order",heroT1:"Little bites…",heroT2:"big joy",
+    heroSub:"Cheesecake Bubbles in eighteen flavors on a golden biscuit base, with their sauces — from our kitchen in Baraki to your door.",
+    craftT1:"Made with",craftT2:"love",craftSub:"Every bite is made to order: white cheesecake, a flavor swirl on top, and a golden biscuit base — the sauce completes the taste.",
+    collectionSub:"Eighteen flavors from her real menu — pick a flavor and order a full box, or build your own box above.",
+    stepsTitle:"Order in 3 steps",step1p:"Choose the size, flavors and sauces here.",step2t:"Send the order",step2p:"One tap takes you to Instagram with the order ready.",step3t:"Receive & taste",step3p:"We prepare it to order and deliver it to your door.",
+    builderSub:"Choose the size, flavors and sauces, and your order will reach Instagram ready to send. Preparation usually takes one to two days.",
+    bStep1:"1 — The box",bulkNote:"Orders over 100 pieces: special offer and discount 🎀",bStep2:"2 — The flavors",stripHint:"(drag the strip and let it fly — tap a bite to add it)",
+    yourBoxTitle:"Your box 🎀",boxHint:"Tap a bite from the strip to add it here",bStep3:"3 — The sauces",extraSauce:"Extra sauce",
+    boxesInOrder:"Your boxes in the order",addBox:"Add another box +",confirmOrder:"Confirm order ←",confirmOrder2:"Confirm order",infoHint:"Your details are only asked when you confirm the order.",
+    cookiesTitle:"The crunchy side",cookiesSub:"Fresh, delicious cookies made with the finest butter and chocolate — just for you ♡",
+    whyT1:"Why",why1t:"Made to order",why1p:"No old stock — your box is made when you order it, usually within one to two days.",
+    why2t:"Real flavors",why2p:"Eighteen flavors with their own swirls and sauces that lift the taste — every flavor has its bite.",
+    why3t:"Delivery available",why3p:"We deliver to your door — delivery prices are set by the delivery company.",
+    why4t:"Easy ordering",why4p:"Order here now, and your order goes to Instagram in one tap.",
+    occTitle:"For every occasion",occ1t:"Birthdays",occ1p:"A cookie cake with your chosen writing, or a colorful Bubbles box that delights young and old.",
+    occ2t:"Gifts",occ2p:"Our gift boxes arrive wrapped and ready — a small gift with a big taste.",
+    occ3t:"Hospitality",occ3p:"A box of twenty mixed pieces — hospitality worthy of family and friends' coffee.",
+    journey:"The bite's journey: from our kitchen… to your door 🎀",faqTitle:"Frequent questions",
+    faq1q:"How do I know the price?",faq1a:"Prices are clear on the site: boxes from 800 to 3200 DZD depending on size, and cookies from 350 DZD. Your total is calculated in the order before you send it.",
+    faq2q:"How long does preparation take?",faq2a:"Usually one to two days, because everything is made to order. Pick the delivery date in your order and leave the rest to us.",
+    faq3q:"How is delivery calculated?",faq3a:"Delivery is available within Algiers and its suburbs, from Baraki. Delivery prices belong to the delivery company, not to us — they will be confirmed with you in private messages.",
+    faq4q:"Can I change a flavor in the box?",faq4a:"Of course — you choose the flavors in your box, and orders over 100 pieces get a special offer and discount.",
+    custTitle:"Customer details",fNameL:"Name",fPhoneL:"Phone number",fDateL:"Delivery date",fOccL:"Occasion",
+    occNone:"No occasion",occBday:"Birthday",occGift:"Gift",occOther:"Other",fNoteL:"Note (optional)",sendIg:"Order on Instagram 🎀",
+    footerSub:"Cheesecake Bubbles and cookies made to order in Baraki — made with love 🎀",
+    phName:"Your name",phNote:"Writing on the cake, delivery address...",phCode:"The code",
+    cur:"DZD",pieces:"pieces",sauceWord:"sauce",saucesWord:"sauces",boxWord:"Box",orderFullBox:"Order a full box",addedBoxes:"Added ×{n} box(es) — add another",
+    orderIt:"Order it",addedCookies:"Added to order ×{n} — add another",bubblesWord:"Bubbles",
+    countNote:"You picked {t} of {s} pieces",countMore:" — add {r} more to complete the box",countDone:" — box complete 🎀",
+    sauceNote:"Your box includes {n} sauce(s) — choose them, and you can add an extra sauce below",
+    errChooseSize:"Choose the box size first",errBoxFull:"The box is full — remove a piece or choose a bigger size",
+    errSauceCap:"Your box includes only {n} sauce(s) — remove one or add an extra sauce below",
+    errCompleteBox:"Complete the box: you picked {t} of {s} pieces",errChooseFirst:"Choose a box or cookies first, then confirm the order",
+    errChooseToSend:"Choose a box or cookies to send the order",errName:"Fill in the name so we know whose order it is",errPhone:"Phone number is not valid — please check it",errDate:"Choose the delivery date",
+    cartBoxes:"Your boxes: <b>{n}</b>",cartBuilding:"Box in progress: <b>{t}/{s}</b>",cartCookies:"Cookies <b>×{n}</b>",
+    sumTitle:"Bubbles order 🎀",sumBox:"Box {i} ({s} pieces): {parts} — {sauces}{extra} — {p} DZD",sumNoSauce:"no sauce",sumExtra:" + extra sauce",
+    sumTotal:"Total: {p} DZD (delivery separate)",sumName:"Name: {v}",sumPhone:"Phone: {v}",sumDate:"Delivery date: {v}",sumOcc:"Occasion: {v}",sumNote:"Note: {v}",
+    mixBox:"Mixed box {s}",boxOf:"{f} box {s}",removeBox:"Remove box",addBite:"Add a {f} piece",removeBite:"Tap to remove a {f} piece",
+    ownerTitle:"👑 Owner panel",codeHint:"Enter the owner code to edit the menu, prices and photos.",codeGo:"Enter",cancel:"Cancel",
+    tabFlavors:"Flavors",tabBoxes:"Boxes & prices",tabCookies:"Cookies",tabSettings:"Settings",
+    opFlavorsNote:"For each flavor: change the name, hide it when sold out, or change the box photo by tapping it. Changes appear on the site right after saving.",
+    addFlavor:"+ Add a new flavor",opBoxesNote:"The price of each box and how many sauces come with it.",
+    opCookiesNote:"Cookie products: prices per type, description, and photo by tapping it.",opSettingsNote:"General site settings.",
+    setExtraL:"Extra sauce price (DZD) — 0 = no extra charge",setIgL:"Instagram account (without @)",setNoteL:"Delivery note",setSave:"Save settings",
+    nameAr:"Name in Arabic",nameEn:"Name in English",available:"Visible on the site",save:"Save",changeBowl:"Change box photo",delFlavor:"Delete flavor",
+    boxLabel:"Box",priceL:"Price (DZD)",saucesCount:"Included sauces",descrL:"Description",variant:"Type {i}",variantPh:"Leave empty if a single type",
+    del:"Delete",addVariant:"+ Add a type",changePhoto:"Change photo",
+    codeEmpty:"Enter the code first",codeBad:"Wrong code — try again",codeFail:"Could not verify — check the connection and try again",
+    saved:"Saved ✓ — site updated",saveFail:"Save failed — try again",deleted:"Deleted ✓",delFail:"Delete failed — try again",
+    delConfirm:"Delete the {f} flavor permanently?",addedFlavor:"New flavor added — change its name and photo",addFail:"Add failed — try again",
+    uploading:"Uploading photo…",uploaded:"Photo uploaded — tap Save to confirm",uploadFail:"Upload failed — try again",
+    newFlavorAr:"نكهة جديدة",newFlavorLat:"New Flavor"
+  }};
+  var SAUCE_NAMES={
+    "صوص شوكولاتة":{fr:"Sauce chocolat",en:"Chocolate sauce"},"صوص فراولة":{fr:"Sauce fraise",en:"Strawberry sauce"},
+    "صوص مانجو":{fr:"Sauce mangue",en:"Mango sauce"},"صوص ليمون":{fr:"Sauce citron",en:"Lemon sauce"},
+    "صوص لوتس":{fr:"Sauce Lotus",en:"Lotus sauce"},"صوص أوريو":{fr:"Sauce Oreo",en:"Oreo sauce"},
+    "صوص بوينو":{fr:"Sauce Bueno",en:"Bueno sauce"},"صوص جوز الهند":{fr:"Sauce coco",en:"Coconut sauce"}};
+  var VARIANT_NAMES={
+    "شوكولاتة":{fr:"Chocolat",en:"Chocolate"},"فستق":{fr:"Pistache",en:"Pistachio"},"ريد فيلفيت":{fr:"Red Velvet",en:"Red Velvet"}};
+  var COOKIE_DESCR={
+    plats:{fr:"Trois parfums : chocolat, pistache et red velvet.",en:"Three flavors: chocolate, pistachio and red velvet."},
+    cake:{fr:"Mini pour goûter, ou Birthday avec l'inscription de votre choix.",en:"Mini for a taste, or Birthday with your chosen writing."},
+    crunchy:{fr:"Du croustillant en boîte — une nouvelle expérience pour nos clientes.",en:"Crunch in a box — a new experience for our customers."},
+    crumbl:{fr:"Tous les types et parfums disponibles au même prix.",en:"All types and flavors available at the same price."},
+    pie:{fr:"Tous les types et parfums disponibles au même prix.",en:"All types and flavors available at the same price."}};
+  function cdescr(c){return LANG==="ar"?c.descr:((COOKIE_DESCR[c.id]||{})[LANG]||c.descr);}
+  var TITLES={ar:"Bubbles 🎀 — تشيز كيك بابلز | براقي",fr:"Bubbles 🎀 — Cheesecake Bubbles | Baraki",en:"Bubbles 🎀 — Cheesecake Bubbles | Baraki"};
+  function t(k,vars){
+    var str=(T[LANG]&&T[LANG][k])||T.ar[k]||k;
+    if(vars)for(var v in vars)str=str.split("{"+v+"}").join(vars[v]);
+    return str;
+  }
+  function fname(f){return LANG==="ar"?f.n:f.lat;}
+  function cname(c){return LANG==="ar"?c.n:c.lat;}
+  function sname(x){return LANG==="ar"?x:((SAUCE_NAMES[x]||{})[LANG]||x);}
+  function vname(v){return LANG==="ar"?v:((VARIANT_NAMES[v]||{})[LANG]||v);}
+  function applyLang(){
+    document.documentElement.lang=LANG;
+    document.title=TITLES[LANG]||TITLES.ar;
+    document.documentElement.dir=(LANG==="ar"?"rtl":"ltr");
+    document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n);});
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){el.placeholder=t(el.dataset.i18nPh);});
+    document.querySelectorAll(".langsw button").forEach(function(b){b.classList.toggle("on",b.dataset.lang===LANG);});
+    var lbl=$("extraSauceLbl");if(lbl)lbl.textContent=t("extraSauce")+(EXTRA_SAUCE>0?(" (+"+EXTRA_SAUCE+" "+t("cur")+")"):"");
+    applyData();
+    if($("ownerPanel").classList.contains("show"))renderOwner();
+  }
+  document.querySelectorAll(".langsw button").forEach(function(b){
+    b.addEventListener("click",function(){
+      LANG=b.dataset.lang;
+      try{localStorage.setItem("bub-lang",LANG);}catch(e){}
+      applyLang();
+    });
+  });
+
   var FLAVORS=[
     {id:"strawberry",n:"فراولة",lat:"Strawberry",img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp"},
     {id:"blueberry",n:"توت أزرق",lat:"Blueberry",img:"img/bite-blueberry.webp",bowl:"img/bowl-blueberry.webp"},
@@ -686,7 +906,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
   /* marquee */
   function buildMarquee(){
-    var words=FLAVORS.map(function(f){return f.n;}).join(" <b>🎀</b> ")+" <b>🎀</b> كرامبل كوكيز <b>🎀</b> ";
+    var words=FLAVORS.map(function(f){return fname(f);}).join(" <b>🎀</b> ")+" <b>🎀</b> "+(COOKIES[3]?cname(COOKIES[3]):"")+" <b>🎀</b> ";
     $("mtrack").innerHTML="<span>"+words+"</span><span>"+words+"</span>";
   }
 
@@ -696,8 +916,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   /* builder — flavor circles: tap or drag+throw into the box */
   var flavChips=$("flavChips");
   function addPick(f,fromEl){
-    if(size===0){flashBuildErr("اختار حجم العلبة أولاً");return false;}
-    if(totalPicks()>=size){flashBuildErr("العلبة تعمرت — نحّي حبة من العلبة ولا كبّر الحجم");return false;}
+    if(size===0){flashBuildErr(t("errChooseSize"));return false;}
+    if(totalPicks()>=size){flashBuildErr(t("errBoxFull"));return false;}
     picks[f.n]++;render();
     if(window.gsap&&fromEl){
       gsap.fromTo(fromEl,{scale:.82},{scale:1,duration:.55,ease:"bubblePop"});
@@ -715,8 +935,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function buildStrip(){
     flavChips.innerHTML="";
     FLAVORS.forEach(function(f){
-      var b=document.createElement("div");b.className="fbite";b.dataset.f=f.n;b.setAttribute("role","button");b.setAttribute("aria-label","زيد حبة "+f.n);
-      b.innerHTML='<img class="circ" src="'+f.img+'" alt="'+f.n+'"><span class="gloss"></span><span class="cnt">0</span><span class="fn">'+f.n+'</span>';
+      var b=document.createElement("div");b.className="fbite";b.dataset.f=f.n;b.setAttribute("role","button");b.setAttribute("aria-label",t("addBite",{f:fname(f)}));
+      b.innerHTML='<img class="circ" src="'+f.img+'" alt="'+fname(f)+'"><span class="gloss"></span><span class="cnt">0</span><span class="fn">'+fname(f)+'</span>';
       b.addEventListener("contextmenu",function(e){e.preventDefault();if(picks[f.n]>0){picks[f.n]--;render();}});
       var px=0,py=0,pt=0;
       b.addEventListener("pointerdown",function(e){px=e.clientX;py=e.clientY;pt=Date.now();});
@@ -738,11 +958,11 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
   var sauceChips=$("sauceChips");
   SAUCES.forEach(function(s){
-    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.dataset.s=s;
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=sname(s);b.dataset.s=s;
     b.addEventListener("click",function(){
       if(!sauces[s]&&size>0){
         var cnt=SAUCES.filter(function(x){return sauces[x];}).length;
-        if(cnt>=BOXES[size].s){flashBuildErr("علبتك فيها "+BOXES[size].s+" صوصات برك — نحّي وحدة ولا زيد صوص إضافية من تحت");return;}
+        if(cnt>=BOXES[size].s){flashBuildErr(t("errSauceCap",{n:BOXES[size].s}));return;}
       }
       sauces[s]=!sauces[s];b.classList.toggle("on",sauces[s]);render();
     });
@@ -751,7 +971,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function buildSizeChips(){
     var wrap=$("sizeChips");wrap.innerHTML="";
     var opts=[];
-    Object.keys(BOXES).forEach(function(k){opts.push({s:+k,label:k+" حبات · "+BOXES[k].p+" دج",sub:"+ "+BOXES[k].s+" صوص"});});
+    Object.keys(BOXES).forEach(function(k){opts.push({s:+k,label:k+" "+t("pieces")+" · "+BOXES[k].p+" "+t("cur"),sub:"+ "+BOXES[k].s+" "+t("sauceWord")});});
     opts.forEach(function(o){
       var b=document.createElement("button");b.type="button";b.className="chip"+(o.s===5?" on":"");b.dataset.size=o.s;
       b.innerHTML=o.label+'<span class="sub">'+o.sub+'</span>';
@@ -788,14 +1008,14 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var grid=$("cookiesGrid");grid.innerHTML="";
     COOKIES.forEach(function(c){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+'<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+c.n+'"></div><div class="bd"><h3>'+c.n+'</h3><div class="latname">'+c.lat+'</div><p>'+c.descr+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.n+'"></div>':'')+'<div class="price" data-price="'+c.n+'"></div><button class="ord" type="button" data-cookie="'+c.n+'">اطلبها</button></div>';
+      a.innerHTML='<div class="ph">'+(c.badge?'<span class="badge">'+c.badge+'</span>':'')+'<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+cname(c)+'"></div><div class="bd"><h3>'+cname(c)+'</h3><div class="latname">'+(LANG==="ar"?c.lat:c.n)+'</div><p>'+cdescr(c)+'</p>'+(c.variants.length>1||c.variants[0].v?'<div class="vchips" data-vchips="'+c.n+'"></div>':'')+'<div class="price" data-price="'+c.n+'"></div><button class="ord" type="button" data-cookie="'+c.n+'">'+t("orderIt")+'</button></div>';
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-vchips]").forEach(function(wrap){
       var n=wrap.dataset.vchips;
       var c=COOKIES.filter(function(x){return x.n===n;})[0];
       c.variants.forEach(function(v,i){
-        var b=document.createElement("button");b.type="button";b.className="vchip"+(i===0?" on":"");b.textContent=(v.v?v.v+" · ":"")+v.p+" دج";
+        var b=document.createElement("button");b.type="button";b.className="vchip"+(i===0?" on":"");b.textContent=(v.v?vname(v.v)+" · ":"")+v.p+" "+t("cur");
         b.addEventListener("click",function(){cookieVar[n]=i;wrap.querySelectorAll(".vchip").forEach(function(x){x.classList.toggle("on",x===b);});render();});
         wrap.appendChild(b);
       });
@@ -803,7 +1023,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     document.querySelectorAll("[data-cookie]").forEach(function(b){
       var name=b.dataset.cookie;
       var qc=document.createElement("div");qc.className="cqty";qc.dataset.cookieQty=name;
-      qc.innerHTML='<button type="button" class="qb" data-dec aria-label="نقص">−</button><span class="qv">0</span><button type="button" class="qb" data-inc aria-label="زيد">+</button>';
+      qc.innerHTML='<button type="button" class="qb" data-dec aria-label="−">−</button><span class="qv">0</span><button type="button" class="qb" data-inc aria-label="+">+</button>';
       qc.querySelector("[data-inc]").addEventListener("click",function(){cookies[cookieKey(name)]++;render();});
       qc.querySelector("[data-dec]").addEventListener("click",function(){var k=cookieKey(name);if(cookies[k]>0){cookies[k]--;render();}});
       b.parentNode.insertBefore(qc,b.nextSibling);
@@ -818,9 +1038,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 
   /* customer info modal: opens only on «كمّل الطلبية» */
   function openInfo(){
-    if(size>0&&totalPicks()>0&&!currentComplete()){flashBuildErr("كمّل العلبة: اخترت "+totalPicks()+" من "+size+" حبات");return;}
+    if(size>0&&totalPicks()>0&&!currentComplete()){flashBuildErr(t("errCompleteBox",{t:totalPicks(),s:size}));return;}
     if(currentComplete())commitCurrent();
-    if(boxes.length===0&&cookieTotal()===0){flashBuildErr("اختار علبة ولا كوكيز أولاً، ومبعد أكد الطلبية");return;}
+    if(boxes.length===0&&cookieTotal()===0){flashBuildErr(t("errChooseFirst"));return;}
     render();
     $("infoModal").classList.add("show");document.body.classList.add("lock");
   }
@@ -830,9 +1050,9 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   document.querySelectorAll("[data-close]").forEach(function(el){el.addEventListener("click",closeInfo);});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeInfo();});
   function boxLine(b,i){
-    var parts=FLAVORS.filter(function(f){return b.picks[f.n]>0;}).map(function(f){return f.n+" ×"+b.picks[f.n];});
-    var ss=SAUCES.filter(function(s){return b.sauces[s];});
-    return "علبة "+(i+1)+" ("+b.size+" حبات): "+parts.join("، ")+" — "+(ss.length?ss.join("، "):"بلا صوص")+(b.extra?" + صوص إضافية":"")+" — "+(BOXES[b.size].p+(b.extra?EXTRA_SAUCE:0))+" دج";
+    var parts=FLAVORS.filter(function(f){return b.picks[f.n]>0;}).map(function(f){return fname(f)+" ×"+b.picks[f.n];});
+    var ss=SAUCES.filter(function(s){return b.sauces[s];}).map(sname);
+    return t("sumBox",{i:i+1,s:b.size,parts:parts.join(LANG==="ar"?"، ":", "),sauces:ss.length?ss.join(LANG==="ar"?"، ":", "):t("sumNoSauce"),extra:b.extra?t("sumExtra"):"",p:BOXES[b.size].p+(b.extra?EXTRA_SAUCE:0)});
   }
   function orderedBoxes(){
     var mine=boxes.filter(function(b){return b.src==="builder";});
@@ -840,8 +1060,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     return mine.concat(cards);
   }
   function summaryText(){
-    var ck=Object.keys(cookies).filter(function(k){return cookies[k]>0;}).map(function(k){var p=k.split("|");return p[0]+(p[1]?" ("+p[1]+")":"")+" ×"+cookies[k]+" — "+(cookies[k]*cookiePriceOf(k))+" دج";});
-    var lines=["طلبية Bubbles 🎀"];
+    var ck=Object.keys(cookies).filter(function(k){return cookies[k]>0;}).map(function(k){var p=k.split("|");var c=COOKIES.filter(function(x){return x.n===p[0];})[0];return (c?cname(c):p[0])+(p[1]?" ("+vname(p[1])+")":"")+" ×"+cookies[k]+" — "+(cookies[k]*cookiePriceOf(k))+" "+t("cur");});
+    var lines=[t("sumTitle")];
     var mine=boxes.filter(function(b){return b.src==="builder";});
     var cards=boxes.filter(function(b){return b.src!=="builder";});
     var all=mine.slice();
@@ -854,12 +1074,12 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     all=all.concat(cards);
     all.forEach(function(b,i){lines.push(boxLine(b,i));});
     ck.forEach(function(l){lines.push(l);});
-    if(orderTotal()>0)lines.push("المجموع: "+orderTotal()+" دج (التوصيل وحدو)");
-    if($("fName").value.trim())lines.push("الاسم: "+$("fName").value.trim());
-    if($("fPhone").value.trim())lines.push("التيليفون: "+$("fPhone").value.trim());
-    if($("fDate").value)lines.push("تاريخ التوصيل: "+$("fDate").value);
-    lines.push("المناسبة: "+$("fOcc").value);
-    if($("fNote").value.trim())lines.push("ملاحظة: "+$("fNote").value.trim());
+    if(orderTotal()>0)lines.push(t("sumTotal",{p:orderTotal()}));
+    if($("fName").value.trim())lines.push(t("sumName",{v:$("fName").value.trim()}));
+    if($("fPhone").value.trim())lines.push(t("sumPhone",{v:$("fPhone").value.trim()}));
+    if($("fDate").value)lines.push(t("sumDate",{v:$("fDate").value}));
+    lines.push(t("sumOcc",{v:t(["occNone","occBday","occGift","occOther"][$("fOcc").selectedIndex]||"occNone")}));
+    if($("fNote").value.trim())lines.push(t("sumNote",{v:$("fNote").value.trim()}));
     return lines.join("\n");
   }
   function render(){
@@ -876,16 +1096,16 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       if(filled[s]){
         (function(f){
           d.className="slot full";
-          var im=document.createElement("img");im.src=f.img;im.alt=f.n;im.title="اضغط باش تنحي حبة "+f.n;
+          var im=document.createElement("img");im.src=f.img;im.alt=fname(f);im.title=t("removeBite",{f:fname(f)});
           im.addEventListener("click",function(){if(picks[f.n]>0){picks[f.n]--;render();}});
           d.appendChild(im);
         })(filled[s]);
       }
       slots.appendChild(d);
     }
-    var t=totalPicks(), ct=cookieTotal();
+    var tp=totalPicks(), ct=cookieTotal();
     $("boxBlock").style.display=size>0?"":"none";
-    $("countNote").textContent="اخترت "+t+" من "+size+" حبات"+(t<size?" — زيد "+(size-t)+" باش تكمل العلبة":" — العلبة كاملة 🎀");
+    $("countNote").textContent=t("countNote",{t:tp,s:size})+(tp<size?t("countMore",{r:size-tp}):t("countDone"));
     document.querySelectorAll("[data-cookie-qty]").forEach(function(qc){
       var n=cookies[cookieKey(qc.dataset.cookieQty)];
       qc.querySelector(".qv").textContent=n;
@@ -893,13 +1113,13 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     });
     document.querySelectorAll("[data-cookie]").forEach(function(b){
       var n=cookieProductQty(b.dataset.cookie);
-      b.textContent=n>0?("تزادت في الطلبية ×"+n+" — زيد وحدة"):"اطلبها";
+      b.textContent=n>0?t("addedCookies",{n:n}):t("orderIt");
       b.classList.toggle("added",n>0);
     });
     document.querySelectorAll("[data-price]").forEach(function(el){
-      el.textContent=cookiePriceOf(cookieKey(el.dataset.price))+" دج";
+      el.textContent=cookiePriceOf(cookieKey(el.dataset.price))+" "+t("cur");
     });
-    if(size>0)$("sauceNote").textContent="علبتك فيها "+BOXES[size].s+" صوصات — اختارهم، وتقدر تزيد صوص إضافية من تحت";
+    if(size>0)$("sauceNote").textContent=t("sauceNote",{n:BOXES[size].s});
     document.querySelectorAll("[data-box-qty]").forEach(function(qc){
       var n=flavorBoxCount(qc.dataset.boxQty);
       qc.querySelector(".qv").textContent=n;
@@ -907,7 +1127,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     });
     document.querySelectorAll("[data-pick]").forEach(function(a){
       var n=flavorBoxCount(a.dataset.pick);
-      a.textContent=n>0?("تزادت ×"+n+" علبة — زيد وحدة"):"اطلب علبة كاملة";
+      a.textContent=n>0?t("addedBoxes",{n:n}):t("orderFullBox");
       a.classList.toggle("added",n>0);
     });
     var bw=$("boxesWrap"), bl=$("boxesList");
@@ -915,7 +1135,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     bl.innerHTML="";
     orderedBoxes().forEach(function(b){
       var chip=document.createElement("span");chip.className="chip on";
-      chip.innerHTML=boxLabel(b)+' <button type="button" aria-label="نحي العلبة" style="background:none;border:none;color:var(--gold2);font-size:16px;font-weight:800;padding:0 2px">×</button>';
+      chip.innerHTML=boxLabel(b)+' <button type="button" aria-label="'+t("removeBox")+'" style="background:none;border:none;color:var(--gold2);font-size:16px;font-weight:800;padding:0 2px">×</button>';
       chip.querySelector("button").addEventListener("click",function(){boxes.splice(boxes.indexOf(b),1);render();});
       bl.appendChild(chip);
     });
@@ -923,13 +1143,13 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     $("summary").textContent=summaryText();
     var bar=$("cartbar");
     var nb=boxes.length+(currentComplete()?1:0);
-    if(nb>0||t>0||ct>0){
+    if(nb>0||tp>0||ct>0){
       bar.classList.add("show");
       var txt="";
-      if(nb>0)txt="علباتك: <b>"+nb+"</b>";
-      else if(t>0)txt="علبة قيد التكوين: <b>"+t+"/"+size+"</b>";
-      if(ct>0)txt+=(txt?" + ":"طلبتك: ")+"كوكيز <b>×"+ct+"</b>";
-      if(orderTotal()>0)txt+=" — <b>"+orderTotal()+" دج</b>";
+      if(nb>0)txt=t("cartBoxes",{n:nb});
+      else if(tp>0)txt=t("cartBuilding",{t:tp,s:size});
+      if(ct>0)txt+=(txt?" + ":"")+t("cartCookies",{n:ct});
+      if(orderTotal()>0)txt+=" — <b>"+orderTotal()+" "+t("cur")+"</b>";
       $("cartText").innerHTML=txt;
     }
     else bar.classList.remove("show");
@@ -942,13 +1162,13 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var grid=$("collectionGrid");grid.innerHTML="";
     FLAVORS.forEach(function(f){
       var a=document.createElement("article");a.className="card rv";
-      a.innerHTML='<div class="ph"><img loading="lazy" decoding="async" src="'+(f.bowl||f.img)+'" alt="علبة بابلز '+f.n+'"></div><div class="bd"><h3>بابلز '+f.n+'</h3><div class="latname">'+f.lat+' Bubbles</div><div class="price">علبة '+CARD_BOX+' حبات · '+BOXES[CARD_BOX].p+' دج</div><button class="ord" type="button" data-pick="'+f.n+'">اطلب علبة كاملة</button></div>';
+      a.innerHTML='<div class="ph"><img loading="lazy" decoding="async" src="'+(f.bowl||f.img)+'" alt="'+t("boxWord")+' '+fname(f)+'"></div><div class="bd"><h3>'+(LANG==="ar"?("بابلز "+f.n):(f.lat+" Bubbles"))+'</h3><div class="latname">'+(LANG==="ar"?(f.lat+" Bubbles"):f.n)+'</div><div class="price">'+t("boxWord")+' '+CARD_BOX+' '+t("pieces")+' · '+BOXES[CARD_BOX].p+' '+t("cur")+'</div><button class="ord" type="button" data-pick="'+f.n+'">'+t("orderFullBox")+'</button></div>';
       grid.appendChild(a);
     });
     document.querySelectorAll("[data-pick]").forEach(function(a){
       var f=a.dataset.pick;
       var qc=document.createElement("div");qc.className="cqty";qc.dataset.boxQty=f;
-      qc.innerHTML='<button type="button" class="qb" data-dec aria-label="نقص علبة">−</button><span class="qv">0</span><button type="button" class="qb" data-inc aria-label="زيد علبة">+</button>';
+      qc.innerHTML='<button type="button" class="qb" data-dec aria-label="−">−</button><span class="qv">0</span><button type="button" class="qb" data-inc aria-label="+">+</button>';
       qc.querySelector("[data-inc]").addEventListener("click",function(){addFlavorBox(f);render();});
       qc.querySelector("[data-dec]").addEventListener("click",function(){removeFlavorBox(f);render();});
       a.parentNode.insertBefore(qc,a.nextSibling);
@@ -963,8 +1183,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function currentComplete(){return size>0&&totalPicks()===size;}
   function boxLabel(b){
     var fl=FLAVORS.filter(function(f){return b.picks[f.n]>0;});
-    if(fl.length===1)return "علبة "+fl[0].n+" "+b.size;
-    return "علبة ميكس "+b.size;
+    if(fl.length===1)return t("boxOf",{f:fname(fl[0]),s:b.size});
+    return t("mixBox",{s:b.size});
   }
   function flavorBoxCount(f){
     return boxes.filter(function(b){return b.size===CARD_BOX&&b.picks[f]===CARD_BOX;}).length;
@@ -1003,10 +1223,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     e.preventDefault();
     var phone=$("fPhone").value.replace(/[\s-]/g,"");
     if(currentComplete())commitCurrent();
-    if(boxes.length===0&&cookieTotal()===0){flashErr("اختار علبة ولا كوكيز باش تبعث الطلبية");return;}
-    if(!$("fName").value.trim()){flashErr("عمّر الاسم باش نعرفو لمن الطلبية");return;}
-    if(!/^(\+213|0)(5|6|7)[0-9]{8}$/.test(phone)){flashErr("رقم التيليفون ماشي صحيح — تأكد منو");return;}
-    if(!$("fDate").value){flashErr("اختار تاريخ التوصيل");return;}
+    if(boxes.length===0&&cookieTotal()===0){flashErr(t("errChooseToSend"));return;}
+    if(!$("fName").value.trim()){flashErr(t("errName"));return;}
+    if(!/^(\+213|0)(5|6|7)[0-9]{8}$/.test(phone)){flashErr(t("errPhone"));return;}
+    if(!$("fDate").value){flashErr(t("errDate"));return;}
     var url="https://ig.me/m/sweetts00?text="+encodeURIComponent(summaryText());
     window.open(url,"_blank");
   });
@@ -1032,10 +1252,10 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   }
   function applyData(){
     EXTRA_SAUCE=SETTINGS.extra_sauce_price||0;
-    $("extraSauceLbl").textContent="صوص إضافية"+(EXTRA_SAUCE>0?(" (+"+EXTRA_SAUCE+" دج)"):"");
+    $("extraSauceLbl").textContent=t("extraSauce")+(EXTRA_SAUCE>0?(" (+"+EXTRA_SAUCE+" "+t("cur")+")"):"");
     initState();buildMarquee();buildStrip();buildSizeChips();buildCollection();buildCookies();render();
   }
-  applyData();
+  applyLang();
   loadMenu();
 
   /* GSAP motion (guarded: content visible without it) */
@@ -1110,15 +1330,15 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   $("codeCancel").addEventListener("click",function(){$("codeModal").classList.remove("show");document.body.classList.remove("lock");});
   function tryCode(){
     var code=$("ownerCode").value.trim();
-    if(!code){$("codeErr").textContent="دخلي الكود أولاً";return;}
+    if(!code){$("codeErr").textContent=t("codeEmpty");return;}
     $("codeErr").textContent="…";
     rpc("bub_check_code",{p_project:"bubbles",p_code:code}).then(function(ok){
       if(ok===true){
         OWNER_CODE=code;
         $("codeModal").classList.remove("show");
         loadMenu().then(function(){renderOwner();$("ownerPanel").classList.add("show");});
-      }else{$("codeErr").textContent="الكود غلط — عاودي حاولي";}
-    }).catch(function(){$("codeErr").textContent="ما قدرناش نتحققو — شوفي الاتصال وعاودي";});
+      }else{$("codeErr").textContent=t("codeBad");}
+    }).catch(function(){$("codeErr").textContent=t("codeFail");});
   }
   $("codeGo").addEventListener("click",tryCode);
   $("ownerCode").addEventListener("keydown",function(e){if(e.key==="Enter")tryCode();});
@@ -1135,12 +1355,12 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   function pickPhoto(cb){uploadCb=cb;$("opFile").value="";$("opFile").click();}
   $("opFile").addEventListener("change",function(){
     var f=$("opFile").files[0];if(!f||!uploadCb)return;
-    toast("التصويرة راهي تترفع…");
+    toast(t("uploading"));
     var name="up-"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+(f.name.split(".").pop()||"jpg");
     fetch(SB_URL+"/storage/v1/object/bub-photos/"+name,{method:"POST",headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":f.type||"image/jpeg"},body:f})
       .then(function(r){if(!r.ok)throw new Error("up");return SB_URL+"/storage/v1/object/public/bub-photos/"+name;})
-      .then(function(url){uploadCb(url);toast("التصويرة ترفعت — اضغطي احفظ باش تثبت");})
-      .catch(function(){toast("الرفع فشل — عاودي حاولي");});
+      .then(function(url){uploadCb(url);toast(t("uploaded"));})
+      .catch(function(){toast(t("uploadFail"));});
   });
 
   function renderOwner(){
@@ -1154,12 +1374,12 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       var row=document.createElement("div");row.className="op-row"+(f.active?"":" off");
       row.innerHTML='<img class="op-thumb" src="'+esc(f.bowl||f.img)+'" alt="">'+
         '<div class="op-fields">'+
-        '<div><label>الاسم بالعربية</label><input data-k="ar" value="'+esc(f.ar)+'"></div>'+
-        '<div><label>الاسم بالإنجليزية</label><input data-k="lat" value="'+esc(f.lat)+'" dir="ltr" style="text-align:right"></div>'+
-        '<div class="op-actions"><label class="op-tgl"><input type="checkbox" data-k="active" '+(f.active?"checked":"")+'> متوفر في الموقع</label>'+
-        '<button class="op-btn" type="button" data-act="save">احفظ</button>'+
-        '<button class="op-btn ghost" type="button" data-act="photo">بدل تصويرة العلبة</button>'+
-        '<button class="op-btn danger" type="button" data-act="del">امحي الذوق</button></div></div>';
+        '<div><label>'+t("nameAr")+'</label><input data-k="ar" value="'+esc(f.ar)+'"></div>'+
+        '<div><label>'+t("nameEn")+'</label><input data-k="lat" value="'+esc(f.lat)+'" dir="ltr" style="text-align:right"></div>'+
+        '<div class="op-actions"><label class="op-tgl"><input type="checkbox" data-k="active" '+(f.active?"checked":"")+'> '+t("available")+'</label>'+
+        '<button class="op-btn" type="button" data-act="save">'+t("save")+'</button>'+
+        '<button class="op-btn ghost" type="button" data-act="photo">'+t("changeBowl")+'</button>'+
+        '<button class="op-btn danger" type="button" data-act="del">'+t("delFlavor")+'</button></div></div>';
       row.querySelector('[data-act="photo"]').addEventListener("click",function(){
         pickPhoto(function(url){f.bowl=url;row.querySelector(".op-thumb").src=url;});
       });
@@ -1168,24 +1388,24 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         f.lat=row.querySelector('[data-k="lat"]').value.trim();
         f.active=row.querySelector('[data-k="active"]').checked;
         rpc("bub_upsert_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_row:f}).then(function(){
-          toast("تخزن ✓ — الموقع تحدث");loadMenu().then(renderOwnerFlavors);
-        }).catch(function(){toast("الحفظ فشل — عاودي حاولي");});
+          toast(t("saved"));loadMenu().then(renderOwnerFlavors);
+        }).catch(function(){toast(t("saveFail"));});
       });
       row.querySelector('[data-act="del"]').addEventListener("click",function(){
-        if(!confirm("تمحي ذوق "+f.ar+" نهائياً؟"))return;
+        if(!confirm(t("delConfirm",{f:f.ar})))return;
         rpc("bub_delete_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_id:f.id}).then(function(){
-          toast("تمحى ✓");loadMenu().then(renderOwnerFlavors);
-        }).catch(function(){toast("المحو فشل — عاودي حاولي");});
+          toast(t("deleted"));loadMenu().then(renderOwnerFlavors);
+        }).catch(function(){toast(t("delFail"));});
       });
       w.appendChild(row);
     });
   }
   $("addFlavor").addEventListener("click",function(){
     var id="f"+Date.now().toString(36);
-    var nf={id:id,ar:"ذوق جديد",lat:"New Flavor",img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",sort:(ALL_FLAVORS?ALL_FLAVORS.length:0)+1,active:true};
+    var nf={id:id,ar:T.ar.newFlavorAr,lat:T.ar.newFlavorLat,img:"img/bite-strawberry.webp",bowl:"img/bowl-strawberry.webp",sort:(ALL_FLAVORS?ALL_FLAVORS.length:0)+1,active:true};
     rpc("bub_upsert_flavor",{p_project:"bubbles",p_code:OWNER_CODE,p_row:nf}).then(function(){
-      toast("تزاد ذوق جديد — بدلي اسمو وتصويرتو");loadMenu().then(renderOwnerFlavors);
-    }).catch(function(){toast("الزيادة فشلت — عاودي حاولي");});
+      toast(t("addedFlavor"));loadMenu().then(renderOwnerFlavors);
+    }).catch(function(){toast(t("addFail"));});
   });
   function renderOwnerBoxes(){
     var w=$("opBoxes");w.innerHTML="";
@@ -1193,15 +1413,15 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       var b=BOXES[k];
       var row=document.createElement("div");row.className="op-row";
       row.innerHTML='<div class="op-fields">'+
-        '<div><label>العلبة</label><input value="'+k+' حبات" disabled></div>'+
-        '<div><label>السعر (دج)</label><input data-k="price" type="number" min="0" step="50" value="'+b.p+'"></div>'+
-        '<div><label>عدد الصوصات معاها</label><input data-k="sauces" type="number" min="0" max="9" value="'+b.s+'"></div>'+
-        '<div class="op-actions"><button class="op-btn" type="button">احفظ</button></div></div>';
+        '<div><label>'+t("boxLabel")+'</label><input value="'+k+' '+t("pieces")+'" disabled></div>'+
+        '<div><label>'+t("priceL")+'</label><input data-k="price" type="number" min="0" step="50" value="'+b.p+'"></div>'+
+        '<div><label>'+t("saucesCount")+'</label><input data-k="sauces" type="number" min="0" max="9" value="'+b.s+'"></div>'+
+        '<div class="op-actions"><button class="op-btn" type="button">'+t("save")+'</button></div></div>';
       row.querySelector(".op-btn").addEventListener("click",function(){
         var p=+row.querySelector('[data-k="price"]').value, sc=+row.querySelector('[data-k="sauces"]').value;
         rpc("bub_upsert_box",{p_project:"bubbles",p_code:OWNER_CODE,p_row:{size:+k,price:p,sauces:sc}}).then(function(){
-          toast("تخزن ✓ — الموقع تحدث");loadMenu();
-        }).catch(function(){toast("الحفظ فشل — عاودي حاولي");});
+          toast(t("saved"));loadMenu();
+        }).catch(function(){toast(t("saveFail"));});
       });
       w.appendChild(row);
     });
@@ -1212,20 +1432,20 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     ALL_COOKIES.forEach(function(c){
       var row=document.createElement("div");row.className="op-row"+(c.active?"":" off");
       var vars=c.variants.map(function(v,i){
-        return '<div class="op-var full"><div class="grow"><label>النوع '+(i+1)+'</label><input data-vn="'+i+'" value="'+esc(v.v)+'" placeholder="خليه فارغ إذا نوع واحد"></div>'+
-          '<div class="grow"><label>السعر (دج)</label><input data-vp="'+i+'" type="number" min="0" step="50" value="'+v.p+'"></div>'+
-          '<button class="op-btn danger" type="button" data-vdel="'+i+'">امحي</button></div>';
+        return '<div class="op-var full"><div class="grow"><label>'+t("variant",{i:i+1})+'</label><input data-vn="'+i+'" value="'+esc(v.v)+'" placeholder="'+t("variantPh")+'"></div>'+
+          '<div class="grow"><label>'+t("priceL")+'</label><input data-vp="'+i+'" type="number" min="0" step="50" value="'+v.p+'"></div>'+
+          '<button class="op-btn danger" type="button" data-vdel="'+i+'">'+t("del")+'</button></div>';
       }).join("");
       row.innerHTML='<img class="op-thumb" src="'+esc(c.img)+'" alt="">'+
         '<div class="op-fields">'+
-        '<div><label>الاسم بالعربية</label><input data-k="ar" value="'+esc(c.ar)+'"></div>'+
-        '<div><label>الاسم بالإنجليزية</label><input data-k="lat" value="'+esc(c.lat)+'" dir="ltr" style="text-align:right"></div>'+
-        '<div class="full"><label>الوصف</label><input data-k="descr" value="'+esc(c.descr)+'"></div>'+
+        '<div><label>'+t("nameAr")+'</label><input data-k="ar" value="'+esc(c.ar)+'"></div>'+
+        '<div><label>'+t("nameEn")+'</label><input data-k="lat" value="'+esc(c.lat)+'" dir="ltr" style="text-align:right"></div>'+
+        '<div class="full"><label>'+t("descrL")+'</label><input data-k="descr" value="'+esc(c.descr)+'"></div>'+
         vars+
-        '<div class="op-actions"><button class="op-btn ghost" type="button" data-act="vadd">+ زيد نوع</button>'+
-        '<label class="op-tgl"><input type="checkbox" data-k="active" '+(c.active?"checked":"")+'> متوفر في الموقع</label>'+
-        '<button class="op-btn" type="button" data-act="save">احفظ</button>'+
-        '<button class="op-btn ghost" type="button" data-act="photo">بدل التصويرة</button></div></div>';
+        '<div class="op-actions"><button class="op-btn ghost" type="button" data-act="vadd">'+t("addVariant")+'</button>'+
+        '<label class="op-tgl"><input type="checkbox" data-k="active" '+(c.active?"checked":"")+'> '+t("available")+'</label>'+
+        '<button class="op-btn" type="button" data-act="save">'+t("save")+'</button>'+
+        '<button class="op-btn ghost" type="button" data-act="photo">'+t("changePhoto")+'</button></div></div>';
       function readVars(){
         var out=[];
         row.querySelectorAll("[data-vn]").forEach(function(inp){
@@ -1254,8 +1474,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
         c.active=row.querySelector('[data-k="active"]').checked;
         c.variants=readVars();
         rpc("bub_upsert_cookie",{p_project:"bubbles",p_code:OWNER_CODE,p_row:c}).then(function(){
-          toast("تخزن ✓ — الموقع تحدث");loadMenu().then(renderOwnerCookies);
-        }).catch(function(){toast("الحفظ فشل — عاودي حاولي");});
+          toast(t("saved"));loadMenu().then(renderOwnerCookies);
+        }).catch(function(){toast(t("saveFail"));});
       });
       w.appendChild(row);
     });
@@ -1268,8 +1488,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
   $("setSave").addEventListener("click",function(){
     var row={extra_sauce_price:+$("setExtra").value||0,instagram:$("setIg").value.trim()||"sweetts00",delivery_note:$("setNote").value.trim()};
     rpc("bub_upsert_settings",{p_project:"bubbles",p_code:OWNER_CODE,p_row:row}).then(function(){
-      toast("تخزن ✓ — الموقع تحدث");loadMenu();
-    }).catch(function(){toast("الحفظ فشل — عاودي حاولي");});
+      toast(t("saved"));loadMenu();
+    }).catch(function(){toast(t("saveFail"));});
   });
 
 })();
