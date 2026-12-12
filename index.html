@@ -163,18 +163,20 @@ section{padding:64px 0;scroll-margin-top:76px}
 .chip.on{background:var(--burg);color:var(--gold2)}
 .chip.on .n{background:var(--gold);color:var(--burg3)}
 .count-note{margin-top:12px;font-size:14.5px;color:var(--mutd)}
-/* flavor circles (no frames) + box */
-.fstrip-wrap{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:2px -6px 0;padding:12px 6px 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
-.fstrip-wrap::-webkit-scrollbar{display:none}
-.fstrip{display:flex;gap:16px;width:max-content;padding:2px 6px;cursor:grab}
-.fstrip:active{cursor:grabbing}
-.fbite{position:relative;width:104px;flex:0 0 auto;text-align:center;background:none;border:none;padding:0;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer}
-.fbite:active{cursor:grabbing}
-.fbite .circ{width:92px;height:92px;margin:0 auto;border-radius:22px;object-fit:cover;border:3px solid var(--gold);box-shadow:0 14px 26px rgba(58,10,20,.32),inset 0 -10px 18px rgba(0,0,0,.18);pointer-events:none}
-.fbite .fn{display:block;margin-top:7px;font-weight:800;font-size:14.5px;color:var(--burg);pointer-events:none}
-.fbite .cnt{position:absolute;top:-4px;inset-inline-end:2px;min-width:26px;height:26px;border-radius:50%;background:var(--burg);color:var(--gold2);font-weight:800;font-size:14px;display:none;place-items:center;border:2px solid var(--paper);pointer-events:none}
+/* 3D flavor carousel selector (option 2) + box */
+.flow3d{margin:4px auto 6px;max-width:640px}
+.flow3d-stage{position:relative;height:248px;perspective:1100px;direction:ltr;overflow:hidden;touch-action:pan-y}
+.fbite{position:absolute;top:6px;left:50%;width:196px;margin-left:-98px;border-radius:24px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 26px 46px rgba(51,9,15,.35);transition:transform .65s cubic-bezier(.22,.9,.3,1),opacity .65s;cursor:pointer;background:var(--burg3);will-change:transform;user-select:none;-webkit-user-select:none;padding:0}
+.fbite .circ{width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none}
+.fbite .cnt{position:absolute;top:8px;right:8px;z-index:3;min-width:30px;height:30px;border-radius:50%;background:var(--burg);color:var(--gold2);font-weight:800;font-size:15px;display:none;place-items:center;border:2px solid var(--paper);pointer-events:none}
 .fbite.has .cnt{display:grid}
-.fbite .gloss{position:absolute;top:3px;inset-inline-start:9px;width:86px;height:86px;border-radius:19px;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.45),rgba(255,255,255,0) 48%);pointer-events:none}
+.fbite .gloss{position:absolute;inset:0;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.38),rgba(255,255,255,0) 48%);pointer-events:none}
+.flow3d-name{text-align:center;font-family:'Amiri',serif;font-size:24px;color:var(--burg);margin-top:4px;min-height:38px}
+.flow3d-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:6px;direction:ltr}
+.flow3d-nav .arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(201,162,75,.12);color:var(--burg);font-size:22px;font-weight:800;line-height:1}
+.flow3d-nav .flow-add{border:1.5px solid var(--burg);background:var(--burg);color:var(--gold2);border-radius:999px;padding:12px 26px;font-size:16px;font-weight:800}
+@media (max-width:380px){.flow3d-stage{height:228px}.fbite{width:178px;margin-left:-89px}}
+@media (prefers-reduced-motion:reduce){.fbite{transition:none}}
 .boxzone{margin-top:20px;background:var(--cream);border:1.5px dashed var(--gold);padding:18px 16px 14px;text-align:center}
 .boxzone .bz-t{font-family:'Amiri',serif;font-size:21px;color:var(--burg)}
 .boxzone .bz-h{font-size:13px;color:var(--mutd);margin-top:2px}
@@ -293,16 +295,12 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 .pbox .hotb{position:absolute;top:-11px;inset-inline-start:50%;transform:translateX(50%);background:var(--gold);color:var(--burg3);font-size:11px;font-weight:800;padding:3px 12px}
 .sticky-cta{position:fixed;bottom:16px;left:calc(50% + 17px);transform:translate(-50%,90px);z-index:60;background:var(--gold);color:var(--burg3);font-weight:800;font-size:16px;padding:13px 34px;border:1px solid var(--gold);box-shadow:0 16px 34px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.22,.9,.3,1)}
 .sticky-cta.show{transform:translate(-50%,0)}
-/* 3D flavor carousel (option 2, replaces the marquee strip before YOUR BOX) */
-.flow3d{margin:0 auto 30px;max-width:640px}
-.flow3d-stage{position:relative;height:248px;perspective:1100px;direction:ltr;overflow:hidden;touch-action:pan-y}
-.flow3d-card{position:absolute;top:6px;left:50%;width:196px;margin-left:-98px;border-radius:24px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 26px 46px rgba(51,9,15,.35);transition:transform .65s cubic-bezier(.22,.9,.3,1),opacity .65s;cursor:pointer;background:var(--burg3);will-change:transform}
-.flow3d-card img{width:100%;aspect-ratio:1;object-fit:cover}
-.flow3d-name{text-align:center;font-family:'Amiri',serif;font-size:24px;color:var(--burg);margin-top:6px;min-height:38px}
-.flow3d-nav{display:flex;justify-content:center;gap:12px;margin-top:8px;direction:ltr}
-.flow3d-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(201,162,75,.12);color:var(--burg);font-size:22px;font-weight:800;line-height:1}
-@media (max-width:380px){.flow3d-stage{height:228px}.flow3d-card{width:178px;margin-left:-89px}}
-@media (prefers-reduced-motion:reduce){.flow3d-card{transition:none}}
+.openmq{overflow:hidden;margin:0 auto 26px;max-width:640px;direction:ltr;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.openmq .track{display:flex;width:max-content;direction:ltr;animation:openmq 55s linear infinite}
+.openmq:active .track{animation-play-state:paused}
+.openmq img{width:150px;height:112px;object-fit:cover;border-radius:12px;border:2px solid var(--gold);box-shadow:0 10px 22px rgba(0,0,0,.35);margin-right:10px;flex:0 0 auto}
+@keyframes openmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.openmq .track{animation:none}}
 .craftband{position:relative;height:min(52svh,420px);overflow:hidden;margin-bottom:56px}
 .craftband video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .craftband .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,5,10,.3),rgba(32,5,10,.68))}
@@ -477,11 +475,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 <!-- STEPS -->
 <section class="cream" id="build">
   <div class="wrap">
-    <div class="flow3d" id="flow3d">
-      <div class="flow3d-stage" id="flowStage"></div>
-      <div class="flow3d-name" id="flowName"></div>
-      <div class="flow3d-nav"><button type="button" id="flowPrev" aria-label="Previous flavor">&#8250;</button><button type="button" id="flowNext" aria-label="Next flavor">&#8249;</button></div>
-    </div>
+    <div class="openmq" aria-hidden="true"><div class="track"><img src="img/bite-strawberry-v2.webp" alt=""><img src="img/bite-blueberry-v2.webp" alt=""><img src="img/bite-raspberry-v2.webp" alt=""><img src="img/bite-cherry-v2.webp" alt=""><img src="img/bite-lemon-v2.webp" alt=""><img src="img/bite-mango-v2.webp" alt=""><img src="img/bite-kiwi-v2.webp" alt=""><img src="img/bite-tropical-v2.webp" alt=""><img src="img/bite-pineapple-v2.webp" alt=""><img src="img/bite-coconut-v2.webp" alt=""><img src="img/bite-pistachio-v2.webp" alt=""><img src="img/bite-bueno-v2.webp" alt=""><img src="img/bite-chocolate-v2.webp" alt=""><img src="img/bite-oreo-v2.webp" alt=""><img src="img/bite-lotus-v2.webp" alt=""><img src="img/bite-peanut-v2.webp" alt=""><img src="img/bite-coffee-v2.webp" alt=""><img src="img/bite-mojito-v2.webp" alt=""><img src="img/bite-strawberry-v2.webp" alt=""><img src="img/bite-blueberry-v2.webp" alt=""><img src="img/bite-raspberry-v2.webp" alt=""><img src="img/bite-cherry-v2.webp" alt=""><img src="img/bite-lemon-v2.webp" alt=""><img src="img/bite-mango-v2.webp" alt=""><img src="img/bite-kiwi-v2.webp" alt=""><img src="img/bite-tropical-v2.webp" alt=""><img src="img/bite-pineapple-v2.webp" alt=""><img src="img/bite-coconut-v2.webp" alt=""><img src="img/bite-pistachio-v2.webp" alt=""><img src="img/bite-bueno-v2.webp" alt=""><img src="img/bite-chocolate-v2.webp" alt=""><img src="img/bite-oreo-v2.webp" alt=""><img src="img/bite-lotus-v2.webp" alt=""><img src="img/bite-peanut-v2.webp" alt=""><img src="img/bite-coffee-v2.webp" alt=""><img src="img/bite-mojito-v2.webp" alt=""></div></div>
     <div class="shead rv">
       <span class="tag">Your Box</span>
       <h2>علبتك</h2>
@@ -493,11 +487,15 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="chips" id="sizeChips"></div>
       <p class="sauce-note"><span data-i18n="bulkNote">طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀</span></p>
       <div id="boxBlock" style="display:none">
-      <h3><span data-i18n="bStep2">2 — الأذواق</span> <span style="font-size:14px;color:var(--mutd)"><span data-i18n="stripHint">(اسحب الشريط بصباعك وارميه — واضغط على الحبة باش تزيدها)</span></span></h3>
-      <div class="fstrip-wrap" id="fstripWrap"><div class="fstrip" id="flavChips"></div></div>
+      <h3><span data-i18n="bStep2">2 — الأذواق</span> <span style="font-size:14px;color:var(--mutd)"><span data-i18n="stripHint">(دوّر بالأسهم ولا اسحب بصبعك — واضغط على الحبة اللي في الوسط باش تزيدها)</span></span></h3>
+      <div class="flow3d" id="flow3d">
+        <div class="flow3d-stage" id="flavChips"></div>
+        <div class="flow3d-name" id="flowName"></div>
+        <div class="flow3d-nav"><button type="button" class="arrow" id="flowPrev" aria-label="Previous flavor">&#8250;</button><button type="button" class="flow-add" id="flowAdd"><span data-i18n="flowAdd">زيد هاذي +</span></button><button type="button" class="arrow" id="flowNext" aria-label="Next flavor">&#8249;</button></div>
+      </div>
       <div class="boxzone" id="boxZone">
         <div class="bz-t"><span data-i18n="yourBoxTitle">علبتك 🎀</span></div>
-        <div class="bz-h"><span data-i18n="boxHint">اضغط على الحبة من الشريط باش تزيدها هنا</span></div>
+        <div class="bz-h"><span data-i18n="boxHint">اضغط على الحبة اللي في الوسط باش تزيدها هنا</span></div>
         <div class="slots" id="boxSlots"></div>
       </div>
       <p class="count-note" id="countNote"></p>
@@ -746,8 +744,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     collectionSub:"ثمانية عشر نكهة من قائمتها الحقيقية — اختر نكهة واطلب علبة كاملة، أو كوّن علبتك بنفسك في الأعلى.",
     stepsTitle:"الطلب في ثلاث خطوات",step1p:"اختر الحجم والنكهات والصلصات من هنا.",step2t:"أرسل الطلب",step2p:"ضغطة واحدة توصلك إلى إنستغرام والطلب جاهز.",step3t:"استلم وتذوّق",step3p:"نحضّره عند الطلب ويصلك إلى باب المنزل.",
     builderSub:"اختر الحجم والنكهات والصلصات، وسيصلك الطلب جاهزاً للإرسال عبر إنستغرام. التحضير يستغرق عادة من يوم إلى يومين.",
-    bStep1:"1 — العلبة",bulkNote:"طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀",bStep2:"2 — النكهات",stripHint:"(اسحب الشريط بإصبعك واتركه — واضغط على الحبة لإضافتها)",
-    yourBoxTitle:"علبتك 🎀",boxHint:"اضغط على الحبة من الشريط لإضافتها هنا",bStep3:"3 — الصلصات",extraSauce:"صلصة إضافية",
+    bStep1:"1 — العلبة",bulkNote:"طلبات أكثر من 100 حبة: عرض خاص وتخفيض 🎀",bStep2:"2 — النكهات",stripHint:"(دوّر بالأسهم أو اسحب بإصبعك — واضغط على الحبة في الوسط لإضافتها)",flowAdd:"زيد هاذي +",
+    yourBoxTitle:"علبتك 🎀",boxHint:"اضغط على الحبة في الوسط لإضافتها هنا",bStep3:"3 — الصلصات",extraSauce:"صلصة إضافية",
     boxesInOrder:"علبك في الطلب",addBox:"إضافة علبة أخرى +",confirmOrder:"تأكيد الطلب ←",confirmOrder2:"تأكيد الطلب",infoHint:"لن تُطلب معلوماتك إلا عند تأكيد الطلب.",
     cookiesTitle:"الجانب المقرمش",cookiesSub:"كوكيز طازج ولذيذ، مصنوع بأجود الزبدة والشوكولاتة — خصيصاً لك ♡",
     whyT1:"لماذا",why1t:"يُصنع عند الطلب",why1p:"لا مخزون قديم — علبتك تُصنع عند طلبها، والتحضير يستغرق عادة من يوم إلى يومين.",
@@ -804,8 +802,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     collectionSub:"Dix-huit parfums de son vrai menu — choisissez un parfum et commandez une boîte complète, ou composez votre boîte ci-dessus.",
     stepsTitle:"Commander en 3 étapes",step1p:"Choisissez la taille, les parfums et les sauces ici.",step2t:"Envoyez la commande",step2p:"Un seul geste vous mène à Instagram, commande prête.",step3t:"Recevez et savourez",step3p:"Nous la préparons sur commande et elle arrive à votre porte.",
     builderSub:"Choisissez la taille, les parfums et les sauces ; votre commande partira prête vers Instagram. Préparation en un à deux jours en général.",
-    bStep1:"1 — La boîte",bulkNote:"Plus de 100 pièces : offre spéciale et remise 🎀",bStep2:"2 — Les parfums",stripHint:"(faites glisser la bande et relâchez — touchez une bouchée pour l'ajouter)",
-    yourBoxTitle:"Votre boîte 🎀",boxHint:"Touchez une bouchée de la bande pour l'ajouter ici",bStep3:"3 — Les sauces",extraSauce:"Sauce supplémentaire",
+    bStep1:"1 — La boîte",bulkNote:"Plus de 100 pièces : offre spéciale et remise 🎀",bStep2:"2 — Les parfums",stripHint:"(tournez avec les flèches ou glissez — touchez la bouchée au centre pour l'ajouter)",flowAdd:"Ajouter +",
+    yourBoxTitle:"Votre boîte 🎀",boxHint:"Touchez la bouchée au centre pour l'ajouter ici",bStep3:"3 — Les sauces",extraSauce:"Sauce supplémentaire",
     boxesInOrder:"Vos boîtes dans la commande",addBox:"Ajouter une autre boîte +",confirmOrder:"Confirmer la commande ←",confirmOrder2:"Confirmer la commande",infoHint:"Vos informations ne sont demandées qu'à la confirmation.",
     cookiesTitle:"Le côté croustillant",cookiesSub:"Cookies frais et délicieux, au meilleur beurre et chocolat — rien que pour vous ♡",
     whyT1:"Pourquoi",why1t:"Fait sur commande",why1p:"Aucun vieux stock — votre boîte est préparée à la commande, en un à deux jours en général.",
@@ -862,8 +860,8 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     collectionSub:"Eighteen flavors from her real menu — pick a flavor and order a full box, or build your own box above.",
     stepsTitle:"Order in 3 steps",step1p:"Choose the size, flavors and sauces here.",step2t:"Send the order",step2p:"One tap takes you to Instagram with the order ready.",step3t:"Receive & taste",step3p:"We prepare it to order and deliver it to your door.",
     builderSub:"Choose the size, flavors and sauces, and your order will reach Instagram ready to send. Preparation usually takes one to two days.",
-    bStep1:"1 — The box",bulkNote:"Orders over 100 pieces: special offer and discount 🎀",bStep2:"2 — The flavors",stripHint:"(drag the strip and let it fly — tap a bite to add it)",
-    yourBoxTitle:"Your box 🎀",boxHint:"Tap a bite from the strip to add it here",bStep3:"3 — The sauces",extraSauce:"Extra sauce",
+    bStep1:"1 — The box",bulkNote:"Orders over 100 pieces: special offer and discount 🎀",bStep2:"2 — The flavors",stripHint:"(turn with the arrows or swipe — tap the center bite to add it)",flowAdd:"Add this +",
+    yourBoxTitle:"Your box 🎀",boxHint:"Tap the center bite to add it here",bStep3:"3 — The sauces",extraSauce:"Extra sauce",
     boxesInOrder:"Your boxes in the order",addBox:"Add another box +",confirmOrder:"Confirm order ←",confirmOrder2:"Confirm order",infoHint:"Your details are only asked when you confirm the order.",
     cookiesTitle:"The crunchy side",cookiesSub:"Fresh, delicious cookies made with the finest butter and chocolate — just for you ♡",
     whyT1:"Why",why1t:"Made to order",why1p:"No old stock — your box is made when you order it, usually within one to two days.",
@@ -1011,54 +1009,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     $("mtrack").innerHTML="<span>"+words+"</span><span>"+words+"</span>";
   }
 
-  /* 3D flavor carousel before YOUR BOX */
-  var flowCur=0,flowTimer=null,flowVisible=true;
-  function buildFlow(){
-    var stage=$("flowStage");if(!stage)return;
-    stage.innerHTML="";
-    var cards=FLAVORS.map(function(f,i){
-      var d=document.createElement("div");d.className="flow3d-card";
-      d.innerHTML='<img loading="lazy" decoding="async" src="'+f.img+'" alt="'+fname(f)+'">';
-      d.addEventListener("click",function(){flowGo(i);flowRestart();});
-      stage.appendChild(d);return d;
-    });
-    function render(){
-      if(flowCur>=FLAVORS.length)flowCur=0;
-      cards.forEach(function(c,i){
-        var off=i-flowCur,n=FLAVORS.length;
-        if(off>n/2)off-=n;if(off<-n/2)off+=n;
-        var a=Math.abs(off);
-        c.style.transform="translateX("+(off*118)+"px) translateZ("+(-a*150)+"px) rotateY("+(off*-32)+"deg) scale("+(1-a*.08)+")";
-        c.style.opacity=a>2?0:1-a*.22;
-        c.style.zIndex=10-a;
-        c.style.pointerEvents=a>2?"none":"auto";
-      });
-      $("flowName").textContent=FLAVORS[flowCur]?fname(FLAVORS[flowCur]):"";
-    }
-    window.flowGo=function(i){flowCur=(i+FLAVORS.length)%FLAVORS.length;render();};
-    window.flowRestart=function(){
-      clearInterval(flowTimer);
-      if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-      flowTimer=setInterval(function(){if(flowVisible&&!document.hidden)flowGo(flowCur+1);},3200);
-    };
-    render();flowRestart();
-  }
-  (function(){
-    var stage=$("flowStage");if(!stage)return;
-    $("flowNext").addEventListener("click",function(){flowGo(flowCur+1);flowRestart();});
-    $("flowPrev").addEventListener("click",function(){flowGo(flowCur-1);flowRestart();});
-    var sx=null;
-    stage.addEventListener("pointerdown",function(e){sx=e.clientX;});
-    stage.addEventListener("pointerup",function(e){
-      if(sx===null)return;
-      var dx=e.clientX-sx;sx=null;
-      if(Math.abs(dx)>42){flowGo(flowCur+(dx<0?1:-1));flowRestart();}
-    });
-    if(window.IntersectionObserver){
-      new IntersectionObserver(function(en){flowVisible=en[0].isIntersecting;},{threshold:.15}).observe($("flow3d"));
-    }
-  })();
-
   /* header */
   addEventListener("scroll",function(){$("hdr").classList.toggle("scrolled",scrollY>40);},{passive:true});
 
@@ -1069,7 +1019,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     if(totalPicks()>=size){flashBuildErr(t("errBoxFull"));return false;}
     picks[f.id]++;render();
     if(window.gsap&&fromEl){
-      gsap.fromTo(fromEl,{scale:.82},{scale:1,duration:.55,ease:"bubblePop"});
+      var im=fromEl.querySelector("img");if(im)gsap.fromTo(im,{scale:.86},{scale:1,duration:.55,ease:"bubblePop"});
       flyToBox(f,fromEl);
     }
     return true;
@@ -1081,30 +1031,63 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     document.body.appendChild(img);
     gsap.to(img,{left:z.left+z.width/2-28,top:z.top+z.height/2-28,scale:.35,opacity:.55,duration:.6,ease:"silk",onComplete:function(){img.remove();}});
   }
+  var flowCur=0,flowTimer=null,flowVisible=false,flowAuto=true,flowSuppress=0;
+  function flowStopAuto(){flowAuto=false;clearInterval(flowTimer);}
+  function flowRender(){
+    var cards=flavChips.children;
+    if(flowCur>=FLAVORS.length)flowCur=0;
+    for(var i=0;i<cards.length;i++){
+      var off=i-flowCur,n=FLAVORS.length;
+      if(off>n/2)off-=n;if(off<-n/2)off+=n;
+      var a=Math.abs(off),c=cards[i];
+      c.style.transform="translateX("+(off*118)+"px) translateZ("+(-a*150)+"px) rotateY("+(off*-32)+"deg) scale("+(1-a*.08)+")";
+      c.style.opacity=a>2?0:1-a*.22;
+      c.style.zIndex=10-a;
+      c.style.pointerEvents=a>2?"none":"auto";
+    }
+    $("flowName").textContent=FLAVORS[flowCur]?fname(FLAVORS[flowCur]):"";
+  }
+  function flowGo(i){flowCur=(i+FLAVORS.length)%FLAVORS.length;flowRender();}
+  function flowRestart(){
+    clearInterval(flowTimer);
+    if(!flowAuto||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    flowTimer=setInterval(function(){if(flowVisible&&!document.hidden)flowGo(flowCur+1);},3200);
+  }
   function buildStrip(){
     flavChips.innerHTML="";
-    FLAVORS.forEach(function(f){
+    FLAVORS.forEach(function(f,i){
       var b=document.createElement("div");b.className="fbite";b.dataset.f=f.id;b.setAttribute("role","button");b.setAttribute("aria-label",t("addBite",{f:fname(f)}));
-      b.innerHTML='<img class="circ" src="'+f.img+'" alt="'+fname(f)+'"><span class="gloss"></span><span class="cnt">0</span><span class="fn">'+fname(f)+'</span>';
+      b.innerHTML='<img class="circ" loading="lazy" decoding="async" src="'+f.img+'" alt="'+fname(f)+'"><span class="gloss"></span><span class="cnt">0</span>';
       b.addEventListener("contextmenu",function(e){e.preventDefault();if(picks[f.id]>0){picks[f.id]--;render();}});
-      var px=0,py=0,pt=0;
-      b.addEventListener("pointerdown",function(e){px=e.clientX;py=e.clientY;pt=Date.now();});
-      b.addEventListener("pointerup",function(e){
-        if(Math.abs(e.clientX-px)+Math.abs(e.clientY-py)<9&&Date.now()-pt<500){addPick(f,b);}
+      b.addEventListener("click",function(){
+        if(Date.now()<flowSuppress)return;
+        flowStopAuto();
+        if(i!==flowCur){flowGo(i);}
+        else{addPick(f,b);}
       });
       flavChips.appendChild(b);
     });
-    if(window.Draggable){var dg=Draggable.get("#flavChips");if(dg)dg.kill();}
-    setupDrag();
+    flowRender();flowRestart();
   }
-  function setupDrag(){
-    if(!(window.gsap&&window.Draggable&&window.InertiaPlugin))return;
-    gsap.registerPlugin(Draggable,InertiaPlugin);
-    if(window.CustomEase){gsap.registerPlugin(CustomEase);CustomEase.create("silk","M0,0 C0.22,0.9 0.3,1 1,1");CustomEase.create("bubblePop","M0,0 C0.34,1.4 0.64,1 1,1");}
-    var wrap=$("fstripWrap");
-    wrap.style.overflowX="hidden";
-    Draggable.create("#flavChips",{type:"x",inertia:true,bounds:wrap,edgeResistance:.7,throwResistance:1600,minDuration:.25,maxDuration:1.1});
-  }
+  (function(){
+    var stage=$("flavChips");if(!stage)return;
+    $("flowNext").addEventListener("click",function(){flowStopAuto();flowGo(flowCur+1);});
+    $("flowPrev").addEventListener("click",function(){flowStopAuto();flowGo(flowCur-1);});
+    $("flowAdd").addEventListener("click",function(){
+      flowStopAuto();
+      var f=FLAVORS[flowCur];if(f)addPick(f,flavChips.children[flowCur]);
+    });
+    var sx=null;
+    stage.addEventListener("pointerdown",function(e){sx=e.clientX;});
+    stage.addEventListener("pointerup",function(e){
+      if(sx===null)return;
+      var dx=e.clientX-sx;sx=null;
+      if(Math.abs(dx)>42){flowSuppress=Date.now()+350;flowStopAuto();flowGo(flowCur+(dx<0?1:-1));}
+    });
+    if(window.IntersectionObserver){
+      new IntersectionObserver(function(en){flowVisible=en[0].isIntersecting;},{threshold:.15}).observe($("flow3d"));
+    }
+  })();
   var sauceChips=$("sauceChips");
   SAUCES.forEach(function(s){
     var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=sname(s);b.dataset.s=s;
@@ -1507,7 +1490,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var fl=$("footIg");if(fl){fl.href="https://instagram.com/"+ig;fl.textContent="إنستغرام @"+ig;}
     var dn=$("delNote");if(dn)dn.textContent=SETTINGS.delivery_note?(" "+SETTINGS.delivery_note):"";
     $("extraSauceLbl").textContent=t("extraSauce")+(EXTRA_SAUCE>0?(" (+"+EXTRA_SAUCE+" "+t("cur")+")"):"");
-    initState();buildMarquee();buildFlow();buildStrip();buildSizeChips();buildCollection();buildCookies();render();
+    initState();buildMarquee();buildStrip();buildSizeChips();buildCollection();buildCookies();render();
   }
   applyLang();
   loadMenu();
