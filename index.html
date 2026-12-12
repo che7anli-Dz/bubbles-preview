@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bubbles 🎀 — تشيز كيك بابلز | براقي</title>
+<link rel="icon" type="image/webp" href="img/logo-profile.webp">
+<link rel="apple-touch-icon" href="img/logo-profile.webp">
 <meta name="description" content="Cheesecake Bubbles وكوكيز دوبل شوكولا يتصنعو بالطلب في براقي — اطلب دروك واطلب في إنستغرام.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -554,7 +556,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       <div class="oc rv"><div class="em">☕</div><h3><span data-i18n="occ3t">ضيافة</span></h3><p><span data-i18n="occ3p">علبة 20 حبة بأذواق مخلطة — ضيافة تليق بقهوة العائلة والصحاب.</span></p></div>
     </div>
     <div class="pathbox rv" id="pathbox">
-      <svg viewBox="0 0 400 300" width="100%" height="auto" aria-hidden="true">
+      <svg viewBox="0 0 400 300" width="100%" style="height:auto;display:block" aria-hidden="true">
         <path id="journeyPath" d="M30,260 C120,200 150,240 210,180 C260,130 300,150 370,60" fill="none" stroke="#e75480" stroke-width="3" stroke-dasharray="8 9" stroke-linecap="round"/>
         <circle cx="30" cy="260" r="8" fill="#c9a24b"/>
         <circle cx="370" cy="60" r="8" fill="#f7f0e3"/>
@@ -1493,7 +1495,6 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     initState();buildMarquee();buildStrip();buildSizeChips();buildCollection();buildCookies();render();
   }
   applyLang();
-  loadMenu();
 
   /* GSAP motion (guarded: content visible without it) */
   function animateSlide(slide){
@@ -1553,6 +1554,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
       return false;
     });
   }
+  loadMenu();
   function toast(msg){
     var t=$("opToast");t.textContent=msg;t.classList.add("show");
     setTimeout(function(){t.classList.remove("show");},2600);
