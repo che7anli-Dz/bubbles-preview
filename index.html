@@ -293,12 +293,16 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 .pbox .hotb{position:absolute;top:-11px;inset-inline-start:50%;transform:translateX(50%);background:var(--gold);color:var(--burg3);font-size:11px;font-weight:800;padding:3px 12px}
 .sticky-cta{position:fixed;bottom:16px;left:calc(50% + 17px);transform:translate(-50%,90px);z-index:60;background:var(--gold);color:var(--burg3);font-weight:800;font-size:16px;padding:13px 34px;border:1px solid var(--gold);box-shadow:0 16px 34px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.22,.9,.3,1)}
 .sticky-cta.show{transform:translate(-50%,0)}
-.openmq{overflow:hidden;margin:0 auto 26px;max-width:640px;direction:ltr;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.openmq .track{display:flex;width:max-content;direction:ltr;animation:openmq 55s linear infinite}
-.openmq:active .track{animation-play-state:paused}
-.openmq img{width:150px;height:112px;object-fit:cover;border-radius:12px;border:2px solid var(--gold);box-shadow:0 10px 22px rgba(0,0,0,.35);margin-right:10px;flex:0 0 auto}
-@keyframes openmq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.openmq .track{animation:none}}
+/* 3D flavor carousel (option 2, replaces the marquee strip before YOUR BOX) */
+.flow3d{margin:0 auto 30px;max-width:640px}
+.flow3d-stage{position:relative;height:248px;perspective:1100px;direction:ltr;overflow:hidden;touch-action:pan-y}
+.flow3d-card{position:absolute;top:6px;left:50%;width:196px;margin-left:-98px;border-radius:24px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 26px 46px rgba(51,9,15,.35);transition:transform .65s cubic-bezier(.22,.9,.3,1),opacity .65s;cursor:pointer;background:var(--burg3);will-change:transform}
+.flow3d-card img{width:100%;aspect-ratio:1;object-fit:cover}
+.flow3d-name{text-align:center;font-family:'Amiri',serif;font-size:24px;color:var(--burg);margin-top:6px;min-height:38px}
+.flow3d-nav{display:flex;justify-content:center;gap:12px;margin-top:8px;direction:ltr}
+.flow3d-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(201,162,75,.12);color:var(--burg);font-size:22px;font-weight:800;line-height:1}
+@media (max-width:380px){.flow3d-stage{height:228px}.flow3d-card{width:178px;margin-left:-89px}}
+@media (prefers-reduced-motion:reduce){.flow3d-card{transition:none}}
 .craftband{position:relative;height:min(52svh,420px);overflow:hidden;margin-bottom:56px}
 .craftband video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .craftband .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,5,10,.3),rgba(32,5,10,.68))}
@@ -473,7 +477,11 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
 <!-- STEPS -->
 <section class="cream" id="build">
   <div class="wrap">
-    <div class="openmq" aria-hidden="true"><div class="track"><img src="img/bite-strawberry-v2.webp" alt=""><img src="img/bite-blueberry-v2.webp" alt=""><img src="img/bite-raspberry-v2.webp" alt=""><img src="img/bite-cherry-v2.webp" alt=""><img src="img/bite-lemon-v2.webp" alt=""><img src="img/bite-mango-v2.webp" alt=""><img src="img/bite-kiwi-v2.webp" alt=""><img src="img/bite-tropical-v2.webp" alt=""><img src="img/bite-pineapple-v2.webp" alt=""><img src="img/bite-coconut-v2.webp" alt=""><img src="img/bite-pistachio-v2.webp" alt=""><img src="img/bite-bueno-v2.webp" alt=""><img src="img/bite-chocolate-v2.webp" alt=""><img src="img/bite-oreo-v2.webp" alt=""><img src="img/bite-lotus-v2.webp" alt=""><img src="img/bite-peanut-v2.webp" alt=""><img src="img/bite-coffee-v2.webp" alt=""><img src="img/bite-mojito-v2.webp" alt=""><img src="img/bite-strawberry-v2.webp" alt=""><img src="img/bite-blueberry-v2.webp" alt=""><img src="img/bite-raspberry-v2.webp" alt=""><img src="img/bite-cherry-v2.webp" alt=""><img src="img/bite-lemon-v2.webp" alt=""><img src="img/bite-mango-v2.webp" alt=""><img src="img/bite-kiwi-v2.webp" alt=""><img src="img/bite-tropical-v2.webp" alt=""><img src="img/bite-pineapple-v2.webp" alt=""><img src="img/bite-coconut-v2.webp" alt=""><img src="img/bite-pistachio-v2.webp" alt=""><img src="img/bite-bueno-v2.webp" alt=""><img src="img/bite-chocolate-v2.webp" alt=""><img src="img/bite-oreo-v2.webp" alt=""><img src="img/bite-lotus-v2.webp" alt=""><img src="img/bite-peanut-v2.webp" alt=""><img src="img/bite-coffee-v2.webp" alt=""><img src="img/bite-mojito-v2.webp" alt=""></div></div>
+    <div class="flow3d" id="flow3d">
+      <div class="flow3d-stage" id="flowStage"></div>
+      <div class="flow3d-name" id="flowName"></div>
+      <div class="flow3d-nav"><button type="button" id="flowPrev" aria-label="Previous flavor">&#8250;</button><button type="button" id="flowNext" aria-label="Next flavor">&#8249;</button></div>
+    </div>
     <div class="shead rv">
       <span class="tag">Your Box</span>
       <h2>علبتك</h2>
@@ -1003,6 +1011,54 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     $("mtrack").innerHTML="<span>"+words+"</span><span>"+words+"</span>";
   }
 
+  /* 3D flavor carousel before YOUR BOX */
+  var flowCur=0,flowTimer=null,flowVisible=true;
+  function buildFlow(){
+    var stage=$("flowStage");if(!stage)return;
+    stage.innerHTML="";
+    var cards=FLAVORS.map(function(f,i){
+      var d=document.createElement("div");d.className="flow3d-card";
+      d.innerHTML='<img loading="lazy" decoding="async" src="'+f.img+'" alt="'+fname(f)+'">';
+      d.addEventListener("click",function(){flowGo(i);flowRestart();});
+      stage.appendChild(d);return d;
+    });
+    function render(){
+      if(flowCur>=FLAVORS.length)flowCur=0;
+      cards.forEach(function(c,i){
+        var off=i-flowCur,n=FLAVORS.length;
+        if(off>n/2)off-=n;if(off<-n/2)off+=n;
+        var a=Math.abs(off);
+        c.style.transform="translateX("+(off*118)+"px) translateZ("+(-a*150)+"px) rotateY("+(off*-32)+"deg) scale("+(1-a*.08)+")";
+        c.style.opacity=a>2?0:1-a*.22;
+        c.style.zIndex=10-a;
+        c.style.pointerEvents=a>2?"none":"auto";
+      });
+      $("flowName").textContent=FLAVORS[flowCur]?fname(FLAVORS[flowCur]):"";
+    }
+    window.flowGo=function(i){flowCur=(i+FLAVORS.length)%FLAVORS.length;render();};
+    window.flowRestart=function(){
+      clearInterval(flowTimer);
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      flowTimer=setInterval(function(){if(flowVisible&&!document.hidden)flowGo(flowCur+1);},3200);
+    };
+    render();flowRestart();
+  }
+  (function(){
+    var stage=$("flowStage");if(!stage)return;
+    $("flowNext").addEventListener("click",function(){flowGo(flowCur+1);flowRestart();});
+    $("flowPrev").addEventListener("click",function(){flowGo(flowCur-1);flowRestart();});
+    var sx=null;
+    stage.addEventListener("pointerdown",function(e){sx=e.clientX;});
+    stage.addEventListener("pointerup",function(e){
+      if(sx===null)return;
+      var dx=e.clientX-sx;sx=null;
+      if(Math.abs(dx)>42){flowGo(flowCur+(dx<0?1:-1));flowRestart();}
+    });
+    if(window.IntersectionObserver){
+      new IntersectionObserver(function(en){flowVisible=en[0].isIntersecting;},{threshold:.15}).observe($("flow3d"));
+    }
+  })();
+
   /* header */
   addEventListener("scroll",function(){$("hdr").classList.toggle("scrolled",scrollY>40);},{passive:true});
 
@@ -1451,7 +1507,7 @@ footer .flinks a:hover{background:var(--gold);color:var(--burg3)}
     var fl=$("footIg");if(fl){fl.href="https://instagram.com/"+ig;fl.textContent="إنستغرام @"+ig;}
     var dn=$("delNote");if(dn)dn.textContent=SETTINGS.delivery_note?(" "+SETTINGS.delivery_note):"";
     $("extraSauceLbl").textContent=t("extraSauce")+(EXTRA_SAUCE>0?(" (+"+EXTRA_SAUCE+" "+t("cur")+")"):"");
-    initState();buildMarquee();buildStrip();buildSizeChips();buildCollection();buildCookies();render();
+    initState();buildMarquee();buildFlow();buildStrip();buildSizeChips();buildCollection();buildCookies();render();
   }
   applyLang();
   loadMenu();
